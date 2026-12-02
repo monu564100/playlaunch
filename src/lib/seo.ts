@@ -1,0 +1,162 @@
+import type { Metadata } from "next";
+import { SITE_URL, siteConfig } from "@/config/site";
+
+export const HOME_TITLE =
+  "PlayLaunch | Publish Your App on Google Play in 2-3 Days + Full Ownership Transfer";
+export const HOME_DESCRIPTION =
+  "Get your app live on Google Play in 2-3 days. App audit, ASO assets, publishing and full ownership transfer to your console in 48 hrs. Book on WhatsApp.";
+
+export function buildPageMetadata({
+  title,
+  description,
+  path = "/",
+  type = "website",
+  keywords,
+}: {
+  title: string;
+  description: string;
+  path?: string;
+  type?: "website" | "article";
+  keywords?: string[];
+}): Metadata {
+  const canonicalUrl = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+
+  return {
+    title,
+    description,
+    keywords: keywords ?? [
+      "publish app on Google Play",
+      "Play Store app publishing service",
+      "Google Play app launch service",
+      "app ownership transfer Google Play",
+      "transfer app to Play Console",
+      "Play Store ASO services",
+      "app audit before Play Store submission",
+      "app publishing service India",
+      "Play Store publishing agency India",
+      "app launch service Bengaluru",
+    ],
+    alternates: {
+      canonical: canonicalUrl,
+      languages: {
+        "en-IN": canonicalUrl,
+        en: canonicalUrl,
+        "x-default": canonicalUrl,
+      },
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+    openGraph: {
+      type,
+      url: canonicalUrl,
+      siteName: siteConfig.brand.name,
+      title,
+      description,
+      locale: "en_IN",
+      images: [
+        {
+          url: `${SITE_URL}/images/og-image.png`,
+          width: 1200,
+          height: 630,
+          alt: "PlayLaunch — Publish Your App on Google Play in 2-3 Days + Full Ownership Transfer",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [`${SITE_URL}/images/og-image.png`],
+    },
+  };
+}
+
+export function getHomeJsonLd() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: siteConfig.brand.name,
+      url: SITE_URL,
+      logo: `${SITE_URL}/images/icon-512.png`,
+      email: siteConfig.brand.email,
+      telephone: siteConfig.brand.whatsappNumber,
+      areaServed: "Worldwide",
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: siteConfig.brand.whatsappNumber,
+        contactType: "sales",
+        availableLanguage: ["English"],
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: siteConfig.brand.name,
+      description: HOME_DESCRIPTION,
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": `${SITE_URL}/#service`,
+      name: "Google Play App Publishing, ASO & Ownership Transfer Service",
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      serviceType: [
+        "App Audit Before Play Store Submission",
+        "Play Store ASO Asset Design",
+        "Google Play App Publishing",
+        "Google Play Console App Ownership Transfer",
+      ],
+      areaServed: {
+        "@type": "Place",
+        name: "Worldwide",
+      },
+      description: HOME_DESCRIPTION,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: siteConfig.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+    getBreadcrumbJsonLd([{ name: "Home", path: "/" }]),
+  ];
+}
+
+export function getBreadcrumbJsonLd(
+  items: Array<{ name: string; path: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.path === "/" ? SITE_URL : `${SITE_URL}${item.path}`,
+    })),
+  };
+}
