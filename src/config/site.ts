@@ -924,16 +924,17 @@ export const siteConfig = {
   blogPosts: [
     {
       slug: "google-play-app-rejection-reasons",
-      title: "Google Play App Rejection Reasons and How to Avoid Them",
+      title: "Why Was My App Rejected on Google Play? 12 Reasons and Fixes",
       excerpt:
-        "From Data Safety mismatches and unused sensitive permissions to incomplete login-wall instructions — see what triggers Play Store rejections and how to fix them upfront.",
+        "From Data Safety SDK mismatches and transitive permissions to broken demo login access and API 36 rules — see what triggers Play Store rejections and how to fix them.",
       date: "2026-12-01",
-      readTime: "5 min read",
+      readTime: "7 min read",
       category: "Policy & Compliance",
       keywords: [
-        "Play Store app review rejection fix",
         "why was my app rejected on Google Play",
-        "Google Play data safety form help",
+        "fix Play Store rejection",
+        "Google Play policy violation",
+        "app audit before Play Store submission",
       ],
       sections: [
         {
@@ -955,17 +956,18 @@ export const siteConfig = {
       ],
     },
     {
-      slug: "aso-checklist-new-android-apps",
-      title: "ASO Checklist for New Android Apps Launching on Google Play",
+      slug: "play-store-aso-checklist",
+      title: "Play Store ASO Checklist: 15 Fixes Before You Publish",
       excerpt:
-        "How to structure your app icon, 1024x500 feature graphic, annotated screenshots, and keyword metadata so users find and install your app from day one.",
-      date: "2026-11-28",
-      readTime: "6 min read",
+        "Complete Play Store listing optimization checklist covering 512x512 icons, opaque 1024x500 feature graphics, annotated screenshots, and keyword metadata rules.",
+      date: "2026-12-03",
+      readTime: "8 min read",
       category: "ASO & Growth",
       keywords: [
-        "best ASO assets for Play Store",
-        "Play Store ASO services",
-        "Play Store screenshots and feature graphic design",
+        "Play Store ASO checklist",
+        "Play Store listing optimization",
+        "app store optimization for Android",
+        "screenshots and feature graphic",
       ],
       sections: [
         {

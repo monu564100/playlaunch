@@ -1,0 +1,98 @@
+---
+title: "Google Play Policy Updates: What Developers Need to Know This Month"
+description: "December 2026 Google Play policy update briefing: Jan 2027 permission deadlines, Android developer verification expansion, and foldable screenshot rollout."
+slug: google-play-policy-updates-december-2026
+primaryKeyword: Google Play policy update
+secondaryKeywords:
+  - Play Console policy announcements
+  - Google Play compliance
+  - Android developer news
+category: Policy Updates
+tags:
+  - Google Play Policy
+  - Policy Deadlines
+  - Android Verification
+  - Foldables
+datePublished: "2026-12-03"
+dateModified: "2026-12-03"
+author: PlayLaunch Editorial Team
+heroImage: /images/blog/google-play-policy-updates-december-2026-960.webp
+imageCredit: PlayLaunch Studio Graphic
+imageSourceUrl: https://playlaunch.space/news/google-play-policy-updates-december-2026
+pillar: play-store-policy-compliance
+sources:
+  - title: Policy Deadlines — Google Play Console Help
+    url: https://support.google.com/googleplay/android-developer/answer/9934569
+    publisher: Google Play Console Help
+  - title: Expanding Android developer verification in 2027
+    url: https://developer.android.com/blog/posts/android-developer-verification-2027
+    publisher: Android Developers Blog
+  - title: Elevating apps — New adaptive quality standards on Google Play
+    url: https://developer.android.com/blog/posts/google-play-adaptive-quality-standards
+    publisher: Android Developers Blog
+faqs:
+  - question: What are the most urgent upcoming Google Play policy deadlines after December 2026?
+    answer: "Five major enforcement rules take effect on January 27, 2027: Contacts Permissions restrictions (requiring Android Contact Picker unless broad access is core), Location Permissions minimum-scope updates, removal of phone-call account verification for READ_CALL_LOG, removal of geofencing as an approved foreground service use case, and clear price/verification disclosures for ongoing eligibility-based subscription discounts."
+  - question: What changed in Google Play's November 2026 Adaptive Quality announcement?
+    answer: Developers can upload dedicated foldable screenshots (1:1, 4:3, and 10:16) starting November 2026 ahead of mandatory enforcement in April 2027 alongside Tier 3 adaptive-ready UI requirements. Google also announced that August 2027 will mandate targeting API level 37 (Android 17).
+  - question: How does the January 2027 Android developer verification expansion affect Google Play developers?
+    answer: Beginning January 2027, Android developer verification expands globally across seven partner app distributors (including Google Play, Galaxy Store, Honor, Oppo, Xiaomi, Transsion, and Vivo). Google Play developers should verify package registration status in Play Console—including builds also distributed outside Google Play.
+---
+
+## TL;DR
+
+With **December 2026** underway, Android product teams face both immediate compliance windows—including enforced [Android 16 API 36 targeting](/news/google-play-requires-android-16-api-36)—and major upcoming deadlines arriving on **January 27, 2027**. Here is your concise **Google Play policy update** briefing distilled directly from Play Console Policy Deadlines and late-November official **Android developer news**.
+
+## 1. Global Android Developer Verification Begins January 2027 (Nov 19 Announcement)
+
+Following an initial September 30, 2026 rollout across Brazil, Indonesia, Singapore, and Thailand, Android's November 19 blog update confirmed that global **Android developer verification** expansion begins in **January 2027** across seven app distributors: **Google Play, Galaxy Store, Honor, Oppo, Xiaomi, Transsion, and Vivo**.
+
+- **Action for Play developers:** Open your Google Play Console home page and verify package registration status for every app you ship—including APK/package variants you distribute outside Google Play so users on certified Android devices experience uninterrupted installs.
+- **New tooling:** Limited distribution accounts for students/hobbyists now support up to **50 authorized devices** (up from 20), and larger teams can automate package registration checks via the **Android Developer ID Status API** and **Android Developer Console API**.
+
+## 2. Foldable Screenshots Live Now Ahead of April 2027 Adaptive Gate (Nov 18 Announcement)
+
+Google Play's November 18 adaptive quality briefing introduced three milestone dates affecting mobile UI and [Play Store ASO visuals](/blog/play-store-aso-checklist):
+
+| Milestone Date | Requirement Taking Effect |
+| --- | --- |
+| **November 2026 (Live Now)** | Optional upload opened in Play Console for foldable screenshots (`1:1` inner, `4:3` inner, `10:16` folded outer) + Tier 1/Tier 2 adaptive badging applications |
+| **April 2027** | Mandatory **3 foldable screenshots** for new apps and updates + baseline **Tier 3 adaptive quality** compliance (no letterboxing, preserve UI state, multi-window support) |
+| **August 2027** | Mandatory **API level 37 (Android 17)** target SDK, eliminating remaining orientation/resizability opt-outs on large screens |
+
+## 3. Five Enforcement Deadlines Hitting on January 27, 2027
+
+Per Play Console's official [Policy Deadlines ledger](https://support.google.com/googleplay/android-developer/answer/9934569), prepare builds right now for five requirements enforcing on **January 27, 2027**:
+
+1. **Contacts Permissions:** Broad contacts permissions require core justification; most apps must migrate to the **Android Contact Picker**.
+2. **Location Permissions:** One-time and infrequent precise location access moves to Android's **location button** minimum-scope pattern.
+3. **`READ_CALL_LOG` Verification Removal:** Phone-call account verification is no longer an approved `READ_CALL_LOG` use case—migrate to the **Digital Credentials API** or **SMS Retriever API**.
+4. **Foreground Services (Geofencing):** Geofencing is removed as an approved foreground service category—switch to the platform **Geofence API**.
+5. **Eligibility-Based Subscriptions (Announced Oct 29, 2026):** Student plans and ongoing discounted subscriptions must explicitly disclose eligibility rules, verification steps, and post-eligibility renewal pricing.
+
+## 4. Longer-Horizon October 29 Declarations (April & August 2027)
+
+- **April 14, 2027 (AppFunctions API):** Implementations integrating Android AppFunctions must adhere strictly to Play rules prohibiting deception, AI-agent manipulation, or security bypasses.
+- **August 25, 2027 (Local Network & Manage Contacts):** New restricted **Local Network Permission** (API 37+) and **Manage Contacts Permission** require Play Console declarations unless covered by system pickers.
+
+## Recommended December Action Checklist
+
+- Verify `targetSdk = 36` cleanly via our [API 36 migration guide](/tech/update-targetsdk-to-api-36-android-16) and double-check permissions in a [pre-submission app audit](/app-audit).
+- Audit `READ_CALL_LOG`, contact-list reads, geofencing foreground services, and subscription screens **before January 27, 2027**.
+- Confirm your entity profile under [Personal vs Organization account rules](/blog/personal-vs-organization-play-console-account) and monitor [Play Console policy compliance](/blog/google-play-app-rejection-reasons) regularly via our [publishing guide](/blog/how-to-publish-an-app-on-google-play).
+
+<ServiceLinks />
+
+## Need Help Keeping Builds Compliant Ahead of Deadlines?
+
+Rather than scrambling right before a Play Console deadline locks updates, chat with **PlayLaunch** on WhatsApp for a fast **under-30-minute audit call**. We review your `.aab`, permissions, Data Safety declarations, and **ASO assets**, publish live via our established organization console targeting **2–3 days\***, and transfer ownership cleanly in **under 48 hours\***.
+
+[Message PlayLaunch on WhatsApp (+91 87896 01387)](https://wa.me/918789601387?text=Hi%20PlayLaunch!%20I%20read%20the%20December%202026%20Google%20Play%20policy%20updates%20and%20want%20to%20audit%20my%20app.)
+
+*\*Timelines depend on app readiness and Google review times. PlayLaunch is an independent service and is not affiliated with Google LLC.*
+
+## Sources
+
+- [Policy Deadlines — Google Play Console Help](https://support.google.com/googleplay/android-developer/answer/9934569)
+- [Expanding Android developer verification in 2027 — Android Developers Blog](https://developer.android.com/blog/posts/android-developer-verification-2027)
+- [Elevating apps: New adaptive quality standards on Google Play — Android Developers Blog](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards)

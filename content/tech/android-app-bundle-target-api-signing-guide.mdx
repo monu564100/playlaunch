@@ -2,11 +2,11 @@
 title: Android App Bundle, Target API Level, and Play App Signing Pre-Launch Guide
 description: Technical checklist for preparing a release .aab, targetSdkVersion compliance, Play App Signing keys, and R8 mapping files for Google Play.
 slug: android-app-bundle-target-api-signing-guide
-primaryKeyword: Play Store target API level requirement
+primaryKeyword: Android App Bundle release checklist
 secondaryKeywords:
-- Android app bundle release checklist
-- publish app on Google Play
-- app audit before Play Store submission
+  - Play App Signing guide
+  - build AAB for Google Play
+  - R8 mapping Play Console
 category: Build & Signing
 tags:
 - AAB
@@ -55,10 +55,10 @@ Google Play enforces annual `targetSdk` level updates for new apps and app updat
 
 ```kotlin
 android {
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
     }
 }
 ```
@@ -79,4 +79,5 @@ Under **Play App Signing**, Google securely holds your app signing key while you
 
 ## Related Reading
 
-- Related guide: [Android Update: Elevating apps: New adaptive quality](/news/android-update-elevating-apps-new-adaptive-quality)
+- Related guide: [How to Update targetSdk to API 36 Without Breaking Your App](/tech/update-targetsdk-to-api-36-android-16)
+- Related guide: [Google Play Now Requires Android 16 (API 36): What It Means for You](/news/google-play-requires-android-16-api-36)
