@@ -17,6 +17,7 @@ export interface ContentFaq {
 
 export interface ArticleFrontmatter {
   title: string;
+  metaTitle?: string;
   description: string;
   slug: string;
   primaryKeyword: string;
@@ -68,7 +69,7 @@ export const SECTION_META: Record<
     title: "Google Play Launch & ASO Guides | PlayLaunch Blog",
     shortTitle: "Blog",
     description:
-      "Evergreen step-by-step guides on publishing Android apps on Google Play, fixing policy rejections, ASO store optimization, and Play Console ownership transfer.",
+      "Evergreen guides on publishing Android apps on Google Play, fixing rejections, ASO store creatives, and Play Console ownership transfer.",
     eyebrow: "Evergreen SEO Guides",
     rssPath: "/blog/rss.xml",
     schemaType: "BlogPosting",
@@ -158,6 +159,7 @@ function validateFrontmatter(
   section: ContentSection
 ): ArticleFrontmatter {
   const title = String(raw.title ?? "").trim();
+  const metaTitle = raw.metaTitle ? String(raw.metaTitle).trim() : undefined;
   const description = String(raw.description ?? "").trim();
   const slug = String(raw.slug ?? fallbackSlug).trim() || fallbackSlug;
   const primaryKeyword = String(raw.primaryKeyword ?? "").trim();
@@ -186,6 +188,7 @@ function validateFrontmatter(
 
   return {
     title,
+    metaTitle,
     description,
     slug,
     primaryKeyword,

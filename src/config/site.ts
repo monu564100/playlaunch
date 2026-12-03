@@ -765,6 +765,9 @@ export const siteConfig = {
       {
         title: "Services",
         links: [
+          { label: "Website & App Catalogue", href: "/services" },
+          { label: "Quick-Commerce Apps", href: "/services/food-grocery-delivery-apps" },
+          { label: "Ecommerce Websites", href: "/services/ecommerce-websites" },
           { label: "App Audit", href: "/app-audit" },
           { label: "ASO Asset Design", href: "/aso-assets" },
           { label: "Play Store Publishing", href: "/play-store-publishing" },

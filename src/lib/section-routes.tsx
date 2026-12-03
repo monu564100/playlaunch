@@ -179,7 +179,7 @@ export function buildArticlePageMetadata(
       : `${SITE_URL}/images/og-image.png`;
 
   const baseMeta = buildPageMetadata({
-    title: article.title,
+    title: article.metaTitle ?? article.title,
     description: article.description,
     path: `/${section}/${article.slug}`,
     type: "article",

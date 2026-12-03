@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { SITE_URL, siteConfig } from "@/config/site";
 
 export const HOME_TITLE =
-  "PlayLaunch | Publish Your App on Google Play in 2-3 Days + Full Ownership Transfer";
+  "PlayLaunch | Google Play Publishing & Express App Delivery";
 export const HOME_DESCRIPTION =
-  "Get your app live on Google Play in 2-3 days. App audit, ASO assets, publishing and full ownership transfer to your console in 48 hrs. Book on WhatsApp.";
+  "Publish on Google Play in 2–3 days + own in <48h, or order prebuilt websites & apps delivered in <1 day* from ₹999. Audit, ASO & dev via WhatsApp.";
 
 export function buildPageMetadata({
   title,
@@ -34,6 +34,8 @@ export function buildPageMetadata({
       "app audit before Play Store submission",
       "app publishing service India",
       "Play Store publishing agency India",
+      "website development cost calculator india",
+      "quick commerce app development",
       "app launch service Bengaluru",
     ],
     alternates: {
@@ -123,7 +125,14 @@ export function getHomeJsonLd() {
         "Play Store ASO Asset Design",
         "Google Play App Publishing",
         "Google Play Console App Ownership Transfer",
+        "Express Website & Mobile App Development",
+        "Quick-Commerce & Hyperlocal Delivery Apps",
       ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "PlayLaunch Website & Mobile App Service Catalogue",
+        url: `${SITE_URL}/services`,
+      },
       areaServed: {
         "@type": "Place",
         name: "Worldwide",

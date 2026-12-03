@@ -15,24 +15,23 @@ import { ServiceCatalogueClient } from "@/components/catalogue/ServiceCatalogueC
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
-    title:
-      "Website & Mobile App Service Catalogue with INR Pricing | PlayLaunch",
+    title: "Website & App Service Catalogue (INR Pricing) | PlayLaunch",
     description:
-      "Explore 170+ website, Android app, ecommerce, quick-commerce delivery, SaaS, and AI mobile app services in India starting at ₹999 with an instant quote calculator.",
+      "Browse 170+ website, Android app, quick-commerce, SaaS & AI builds in India from ₹999 with an instant INR cost calculator & <1 day express delivery.",
     path: "/services",
     keywords: [
-      "website development pricing India",
-      "Android app development cost India",
-      "Play Store publishing service",
+      "website development cost india",
+      "website development cost calculator india",
+      "android app development cost india",
       "quick commerce app development",
       "ecommerce website and app bundle India",
-      "AI mobile app pricing INR",
+      "AI mobile app development india",
     ],
   }),
   openGraph: {
-    title: "Website & Mobile App Service Catalogue with INR Pricing | PlayLaunch",
+    title: "Website & App Service Catalogue (INR Pricing) | PlayLaunch",
     description:
-      "Compare Low Budget, Mid-Range, and Advanced custom development across 15 website and mobile app categories—plus Play Store publishing & ownership transfer.",
+      "Compare Low Budget, Mid-Range, and Advanced custom development across 15 website and mobile app categories—plus Play Store publishing & transfer.",
     url: `${SITE_URL}/services`,
     siteName: siteConfig.brand.name,
     images: [

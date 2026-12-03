@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, ChevronRight, ArrowLeft } from "lucide-react";
+import { Check, ChevronRight, ArrowLeft, ArrowRight } from "lucide-react";
 import {
   CATALOGUE_CATEGORIES,
   formatInr,
@@ -95,6 +95,43 @@ export default async function ServiceCategoryPage({
     },
   };
 
+  const catIndex = CATALOGUE_CATEGORIES.findIndex((c) => c.slug === cat.slug);
+  const siblingCategories = CATALOGUE_CATEGORIES.filter(
+    (c) => c.slug !== cat.slug
+  )
+    .slice(catIndex % Math.max(1, CATALOGUE_CATEGORIES.length - 4), (catIndex % Math.max(1, CATALOGUE_CATEGORIES.length - 4)) + 3);
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: `How much does ${cat.title.toLowerCase()} development cost in India?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `${cat.title} start at ${formatInr(minPrice)} for template-based Low Budget builds and scale into Mid-Range customized designs, backend dashboards, and API integrations, or scoped Advanced custom systems.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `How fast can PlayLaunch deliver ${cat.shortTitle} projects?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Prebuilt, tested ${cat.shortTitle} solutions with client content ready can ship in under 1 day* to 2–4 days, while custom Mid-Range builds and Google Play Store publishing target 2–3 days* for store review.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can PlayLaunch also publish my mobile app on Google Play and transfer ownership?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. We provide a complete pre-submission app audit, ASO assets, live Google Play Store launch via our established organization console targeting 2–3 days*, and complete Play Console ownership transfer in under 48 hours*.",
+        },
+      },
+    ],
+  };
+
   return (
     <>
       <script
@@ -104,6 +141,10 @@ export default async function ServiceCategoryPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
       <Navbar />
@@ -181,6 +222,52 @@ export default async function ServiceCategoryPage({
             initialCategorySlug={cat.slug}
             hidePublicPackages
           />
+
+          {/* Horizontal SEO Internal Links */}
+          <section
+            aria-labelledby="related-categories-heading"
+            className="mt-16 border-t border-[#E6EAF2] pt-12"
+          >
+            <h2
+              id="related-categories-heading"
+              className="font-heading text-2xl font-extrabold text-[#0B1220]"
+            >
+              Explore Related Development &amp; Play Store Services
+            </h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {siblingCategories.map((sib) => (
+                <Link
+                  key={sib.slug}
+                  href={`/services/${sib.slug}`}
+                  className="flex items-center justify-between rounded-2xl border border-[#E6EAF2] bg-white p-5 transition-colors hover:border-[#2F6BFF]"
+                >
+                  <div>
+                    <span className="text-[11px] font-bold text-[#1D56E0]">
+                      {sib.code}
+                    </span>
+                    <p className="mt-1 font-heading text-base font-bold text-[#0B1220]">
+                      {sib.title}
+                    </p>
+                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-[#5B6577]" />
+                </Link>
+              ))}
+              <Link
+                href="/play-store-publishing"
+                className="flex items-center justify-between rounded-2xl border border-[#A7F3D0] bg-[#ECFDF5]/60 p-5 transition-colors hover:border-[#00C07F]"
+              >
+                <div>
+                  <span className="text-[11px] font-bold text-[#00754B]">
+                    PLAY LAUNCH 2–3 DAYS*
+                  </span>
+                  <p className="mt-1 font-heading text-base font-bold text-[#0B1220]">
+                    Google Play Publishing + Ownership Transfer
+                  </p>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#00754B]" />
+              </Link>
+            </div>
+          </section>
         </div>
 
         <FinalCtaSection />

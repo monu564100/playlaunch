@@ -119,7 +119,7 @@ export const CATALOGUE_CATEGORIES: ServiceCategory[] = [
     shortTitle: "Business Websites",
     tagline:
       "High-volume responsive websites for individuals, startups, clinics, schools, law firms, and agencies.",
-    seoTitle: "Business & Professional Website Development Pricing India | PlayLaunch",
+    seoTitle: "Business Website Pricing India (From ₹999) | PlayLaunch",
     seoDescription:
       "Affordable business, portfolio, startup, agency, clinic, hospital, and corporate websites in India starting at ₹999 (Low Budget) and ₹1,999+ (Mid-Range).",
     keywords: [
@@ -161,7 +161,7 @@ export const CATALOGUE_CATEGORIES: ServiceCategory[] = [
     shortTitle: "Ecommerce Websites",
     tagline:
       "D2C storefronts, quick-commerce grocery shops, B2B wholesale portals, and multi-vendor marketplaces.",
-    seoTitle: "Ecommerce Website & Multi-Vendor Store Pricing India | PlayLaunch",
+    seoTitle: "Ecommerce & Multi-Vendor Website Pricing | PlayLaunch",
     seoDescription:
       "Launch D2C, fashion, grocery, electronics, B2B wholesale, or multi-vendor ecommerce websites in India from ₹3,999 with cart, checkout & admin panel.",
     keywords: [
@@ -242,7 +242,7 @@ export const CATALOGUE_CATEGORIES: ServiceCategory[] = [
     shortTitle: "Education & LMS",
     tagline:
       "LMS portals, coaching institutes, online exam engines, tutor marketplaces, and certificate systems.",
-    seoTitle: "LMS & Education Website Development Pricing India | PlayLaunch",
+    seoTitle: "LMS & Education Website Pricing India | PlayLaunch",
     seoDescription:
       "Coaching institute, online course platform, LMS, school management, and exam portal websites starting at ₹3,999 in India.",
     keywords: [
@@ -279,7 +279,7 @@ export const CATALOGUE_CATEGORIES: ServiceCategory[] = [
     shortTitle: "Industry Websites",
     tagline:
       "Tailored web platforms for real estate, restaurants, logistics, job boards, news portals, and manufacturing.",
-    seoTitle: "Industry-Specific Website Development Packages India | PlayLaunch",
+    seoTitle: "Industry Website Packages India (20 Niches) | PlayLaunch",
     seoDescription:
       "Real estate listings, restaurant ordering, food delivery, job portal, logistics, and news magazine websites built in India from ₹2,999.",
     keywords: [
@@ -326,7 +326,7 @@ export const CATALOGUE_CATEGORIES: ServiceCategory[] = [
     shortTitle: "Web Apps & SaaS",
     tagline:
       "Higher-value operational software: CRM, ERP, POS, billing, HR/payroll, analytics, and SaaS dashboards.",
-    seoTitle: "CRM, ERP, POS & SaaS Web Application Pricing India | PlayLaunch",
+    seoTitle: "CRM, ERP, POS & SaaS Web App Pricing | PlayLaunch",
     seoDescription:
       "Build CRM, ERP, POS, billing software, HR payroll, inventory, and SaaS subscription web apps in India from ₹2,999 with role-based admin panels.",
     keywords: [
@@ -371,7 +371,7 @@ export const CATALOGUE_CATEGORIES: ServiceCategory[] = [
     shortTitle: "Business Apps",
     tagline:
       "Android & cross-platform Flutter/React Native apps for field teams, attendance, billing, CRM, and delivery tracking.",
-    seoTitle: "Business & Utility Android App Development Pricing India | PlayLaunch",
+    seoTitle: "Business & Utility Android App Pricing | PlayLaunch",
     seoDescription:
       "Affordable Android & Flutter business apps in India: attendance, CRM, billing, field sales, expense tracker, and delivery tracking from ₹4,999.",
     keywords: [
@@ -411,7 +411,7 @@ export const CATALOGUE_CATEGORIES: ServiceCategory[] = [
     shortTitle: "Shopping Apps",
     tagline:
       "Core revenue mobile commerce apps for fashion, grocery, electronics, B2B wholesale, and multi-vendor stores.",
-    seoTitle: "Ecommerce & Shopping App Development Pricing India | PlayLaunch",
+    seoTitle: "Ecommerce & Shopping App Pricing India | PlayLaunch",
     seoDescription:
       "Build Android shopping apps for fashion, grocery, jewellery, D2C brands, and multi-vendor marketplaces in India starting at ₹7,999.",
     keywords: [
@@ -452,7 +452,7 @@ export const CATALOGUE_CATEGORIES: ServiceCategory[] = [
     shortTitle: "Booking Apps",
     tagline:
       "On-demand service, doctor appointment, salon, taxi, bike-taxi, hotel, and home-service mobile apps.",
-    seoTitle: "Booking & On-Demand Service App Development India | PlayLaunch",
+    seoTitle: "Booking & On-Demand Service App Pricing | PlayLaunch",
     seoDescription:
       "Doctor appointment, salon booking, taxi, home services, and hotel booking Android apps in India starting at ₹7,999.",
     keywords: [
@@ -493,14 +493,14 @@ export const CATALOGUE_CATEGORIES: ServiceCategory[] = [
     shortTitle: "Quick-Delivery Apps",
     tagline:
       "First-mile quick-commerce & hyperlocal delivery apps engineered to deliver faster than Flipkart and Amazon.",
-    seoTitle: "Hyperlocal Food, Grocery & Quick Delivery App Pricing India | PlayLaunch",
+    seoTitle: "Quick-Commerce & Food Delivery App Pricing | PlayLaunch",
     seoDescription:
-      "Build hyperlocal quick-commerce, grocery, food, medicine, milk & courier delivery apps in India engineered to deliver faster than Flipkart and Amazon.",
+      "Build hyperlocal quick-commerce, grocery, food, medicine & courier delivery apps in India engineered to deliver faster than Flipkart and Amazon.",
     keywords: [
-      "quick commerce app development India",
-      "hyperlocal delivery app cost",
+      "quick commerce app development",
+      "quick commerce app development cost",
+      "hyperlocal delivery app cost India",
       "grocery delivery app India",
-      "faster than Flipkart Amazon delivery app",
     ],
     heroImage: "/images/catalogue/food-grocery-delivery-apps-960.webp",
     ogImage: "/og/services-food-grocery-delivery-apps.png",
@@ -571,7 +571,7 @@ export const CATALOGUE_CATEGORIES: ServiceCategory[] = [
     shortTitle: "Social & Community",
     tagline:
       "Community feeds, real-time chat, forums, creator platforms, short-video, dating MVPs, and live-stream apps.",
-    seoTitle: "Social, Chat & Community Mobile App Pricing India | PlayLaunch",
+    seoTitle: "Social, Chat & Community App Pricing | PlayLaunch",
     seoDescription:
       "Community, real-time chat, discussion forum, creator platform, and dating/streaming MVP Android apps in India starting at ₹7,999.",
     keywords: [
@@ -608,7 +608,7 @@ export const CATALOGUE_CATEGORIES: ServiceCategory[] = [
     shortTitle: "Industry Apps",
     tagline:
       "Vertical Android apps for real estate, fitness, logistics, agriculture, jobs, news, weddings, and travel.",
-    seoTitle: "Industry-Specific Mobile App Development Pricing India | PlayLaunch",
+    seoTitle: "Industry Mobile App Pricing (19 Apps) | PlayLaunch",
     seoDescription:
       "Real estate, fitness, transport, logistics, news, job search, wedding, and NGO donation mobile apps in India starting at ₹7,999.",
     keywords: [

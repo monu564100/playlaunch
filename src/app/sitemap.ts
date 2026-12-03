@@ -10,7 +10,7 @@ import {
 } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const defaultMod = new Date("2026-12-03T00:00:00Z");
+  const defaultMod = new Date("2026-12-04T00:00:00Z");
 
   const staticRoutes = [
     { path: "", priority: 1.0, changeFrequency: "weekly" as const },
