@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { ExpressDeliveryHook } from "@/components/sections/ExpressDeliveryHook";
 
 export function HeroSection() {
   return (
@@ -82,6 +83,10 @@ export function HeroSection() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-7 max-w-2xl">
+            <ExpressDeliveryHook compact />
+          </div>
 
           <p className="mt-5 text-xs text-[#5B6577]">
             * {siteConfig.brand.timelineFootnote}

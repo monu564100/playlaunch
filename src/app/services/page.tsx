@@ -5,6 +5,7 @@ import { SITE_URL, siteConfig } from "@/config/site";
 import { buildPageMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
 import { CATALOGUE_CATEGORIES, PUBLIC_PACKAGES } from "@/config/catalogue";
 import { Navbar } from "@/components/sections/Navbar";
+import { ExpressDeliveryHook } from "@/components/sections/ExpressDeliveryHook";
 import {
   FinalCtaSection,
   FloatingWhatsApp,
@@ -126,30 +127,36 @@ export default function ServicesCataloguePage() {
               <span className="text-[#0B1220]">Service Catalogue</span>
             </nav>
 
-            <div className="mt-6 max-w-3xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1 text-xs font-semibold text-[#00754B]">
-                <Zap className="h-3.5 w-3.5" />
-                Hyperlocal Speed · Reusable Foundations · 15 Categories
-              </span>
-              <h1 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B1220] sm:text-5xl">
-                Complete Website &amp; Mobile App Service Catalogue
-              </h1>
-              <p className="mt-4 text-base leading-relaxed text-[#5B6577] sm:text-lg">
-                From ₹999 portfolio websites and quick-commerce delivery apps
-                engineered to deliver faster than Flipkart and Amazon, to AI
-                assistants and full Play Store launch + ownership transfer.
-              </p>
+            <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1 text-xs font-semibold text-[#00754B]">
+                  <Zap className="h-3.5 w-3.5" />
+                  Hyperlocal Speed · Reusable Foundations · 15 Categories
+                </span>
+                <h1 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B1220] sm:text-5xl">
+                  Complete Website &amp; Mobile App Service Catalogue
+                </h1>
+                <p className="mt-4 text-base leading-relaxed text-[#5B6577] sm:text-lg">
+                  From ₹999 portfolio websites and quick-commerce delivery apps
+                  engineered to deliver faster than Flipkart and Amazon, to AI
+                  assistants and full Play Store launch + ownership transfer.
+                </p>
 
-              <div className="mt-6 flex flex-wrap gap-2">
-                {PUBLIC_PACKAGES.map((p) => (
-                  <a
-                    key={p.id}
-                    href="#quotation-calculator"
-                    className="rounded-full border border-[#E6EAF2] bg-white px-3 py-1 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]"
-                  >
-                    {p.name}: {p.startingPrice}
-                  </a>
-                ))}
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {PUBLIC_PACKAGES.map((p) => (
+                    <a
+                      key={p.id}
+                      href="#quotation-calculator"
+                      className="rounded-full border border-[#E6EAF2] bg-white px-3 py-1 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]"
+                    >
+                      {p.name}: {p.startingPrice}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <ExpressDeliveryHook />
               </div>
             </div>
           </div>
