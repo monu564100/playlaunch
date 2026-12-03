@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, MessageCircle, Send } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, MessageCircle, Send } from "lucide-react";
 import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 import { trackWhatsAppClick } from "@/lib/analytics";
 import {
@@ -60,6 +61,15 @@ export function PackagesAndLeadSection() {
             <p className="mt-4 text-base leading-relaxed text-[#5B6577] sm:text-lg">
               {siteConfig.packages.subtitle}
             </p>
+            <div className="mt-5">
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-2 text-xs font-semibold text-[#1D56E0] transition-colors hover:bg-[#DBEAFE]"
+              >
+                Explore Complete Website &amp; App Catalogue (170+ Categories)
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </Reveal>
 
           <StaggerContainer className="mt-12 grid gap-6 lg:grid-cols-3">

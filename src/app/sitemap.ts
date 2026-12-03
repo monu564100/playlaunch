@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/site";
+import { CATALOGUE_CATEGORIES } from "@/config/catalogue";
 import {
   ARTICLES_PER_PAGE,
   getArticlesForSection,
@@ -13,6 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = [
     { path: "", priority: 1.0, changeFrequency: "weekly" as const },
+    { path: "/services", priority: 0.95, changeFrequency: "weekly" as const },
+    ...CATALOGUE_CATEGORIES.map((c) => ({
+      path: `/services/${c.slug}`,
+      priority: 0.85,
+      changeFrequency: "monthly" as const,
+    })),
     { path: "/app-audit", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/aso-assets", priority: 0.9, changeFrequency: "monthly" as const },
     {

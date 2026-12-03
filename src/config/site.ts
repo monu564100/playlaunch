@@ -63,6 +63,7 @@ export const siteConfig = {
 
   navigation: [
     { label: "Services", href: "/#services" },
+    { label: "Catalogue", href: "/services" },
     { label: "How it works", href: "/#how-it-works" },
     { label: "Blog", href: "/blog" },
     { label: "News", href: "/news" },
