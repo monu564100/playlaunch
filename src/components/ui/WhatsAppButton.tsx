@@ -48,7 +48,7 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick(location, label)}
-      className={`btn-shine inline-flex items-center justify-center whitespace-nowrap transition-[transform,background-color,border-color,box-shadow] duration-200 active:scale-[0.98] ${sizeClasses} ${variantClasses} ${className}`}
+      className={`btn-shine inline-flex max-w-full items-center justify-center text-center sm:whitespace-nowrap transition-[transform,background-color,border-color,box-shadow] duration-200 active:scale-[0.98] ${sizeClasses} ${variantClasses} ${className}`}
     >
       <MessageCircle
         className={size === "sm" ? "h-4 w-4 shrink-0" : "h-5 w-5 shrink-0"}

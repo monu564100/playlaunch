@@ -32,6 +32,21 @@ export const metadata: Metadata = {
     description: HOME_DESCRIPTION,
     path: "/",
   }),
+  alternates: {
+    canonical: SITE_URL,
+    languages: {
+      "en-IN": SITE_URL,
+      en: SITE_URL,
+      "x-default": SITE_URL,
+    },
+    types: {
+      "application/rss+xml": [
+        { url: "/blog/rss.xml", title: "PlayLaunch Blog RSS" },
+        { url: "/news/rss.xml", title: "PlayLaunch News RSS" },
+        { url: "/tech/rss.xml", title: "PlayLaunch Tech RSS" },
+      ],
+    },
+  },
   icons: {
     icon: [
       { url: "/images/icon-192.png", sizes: "192x192", type: "image/png" },

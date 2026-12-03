@@ -62,11 +62,12 @@ export const siteConfig = {
   },
 
   navigation: [
-    { label: "How it works", href: "/#how-it-works" },
     { label: "Services", href: "/#services" },
-    { label: "Why us", href: "/#why-us" },
-    { label: "FAQ", href: "/#faq" },
+    { label: "How it works", href: "/#how-it-works" },
     { label: "Blog", href: "/blog" },
+    { label: "News", href: "/news" },
+    { label: "Tech", href: "/tech" },
+    { label: "FAQ", href: "/#faq" },
   ],
 
   hero: {
@@ -770,20 +771,24 @@ export const siteConfig = {
         ],
       },
       {
-        title: "Resources",
+        title: "Resources & Guides",
         links: [
-          { label: "How it works", href: "/#how-it-works" },
-          { label: "ASO Showcase", href: "/#aso-showcase" },
-          { label: "Packages", href: "/#packages" },
-          { label: "Launch Blog", href: "/blog" },
+          { label: "SEO Launch Blog", href: "/blog" },
+          { label: "Play Store News", href: "/news" },
+          { label: "Tech Guides", href: "/tech" },
+          { label: "About the Team", href: "/about-the-team" },
+          { label: "Editorial Policy", href: "/editorial-policy" },
         ],
       },
       {
-        title: "Legal & Policies",
+        title: "Legal & Feeds",
         links: [
           { label: "Privacy Policy", href: "/privacy-policy" },
           { label: "Terms of Service", href: "/terms" },
           { label: "Refund Policy", href: "/refund-policy" },
+          { label: "Blog RSS", href: "/blog/rss.xml" },
+          { label: "News RSS", href: "/news/rss.xml" },
+          { label: "Tech RSS", href: "/tech/rss.xml" },
         ],
       },
     ],

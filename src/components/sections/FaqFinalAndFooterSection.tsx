@@ -122,13 +122,13 @@ export function FinalCtaSection() {
               {siteConfig.finalCta.subheadline}
             </p>
 
-            <div className="relative mt-9 inline-flex items-center justify-center">
+            <div className="relative mt-9 inline-flex max-w-full items-center justify-center">
               <span
                 aria-hidden="true"
-                className="animate-pulse-ring pointer-events-none absolute -inset-2 rounded-3xl border-2 border-[#25D366]/60"
+                className="animate-pulse-ring pointer-events-none absolute -inset-2 hidden rounded-3xl border-2 border-[#25D366]/60 sm:block"
               />
               <WhatsAppButton
-                label={`${siteConfig.finalCta.ctaLabel} (${siteConfig.brand.whatsappDisplay})`}
+                label={siteConfig.finalCta.ctaLabel}
                 message={siteConfig.whatsappMessages.finalCta}
                 location="final_cta"
                 size="lg"
@@ -136,7 +136,10 @@ export function FinalCtaSection() {
               />
             </div>
 
-            <p className="mt-5 text-xs text-[#5B6577]">
+            <p className="mt-4 text-xs font-semibold text-[#0B1220]">
+              WhatsApp: {siteConfig.brand.whatsappDisplay}
+            </p>
+            <p className="mt-2 text-xs text-[#5B6577]">
               * {siteConfig.brand.timelineFootnote}
             </p>
           </div>

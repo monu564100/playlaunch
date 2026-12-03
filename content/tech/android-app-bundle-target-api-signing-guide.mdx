@@ -1,0 +1,82 @@
+---
+title: Android App Bundle, Target API Level, and Play App Signing Pre-Launch Guide
+description: Technical checklist for preparing a release .aab, targetSdkVersion compliance, Play App Signing keys, and R8 mapping files for Google Play.
+slug: android-app-bundle-target-api-signing-guide
+primaryKeyword: Play Store target API level requirement
+secondaryKeywords:
+- Android app bundle release checklist
+- publish app on Google Play
+- app audit before Play Store submission
+category: Build & Signing
+tags:
+- AAB
+- Target API
+- Play App Signing
+- Android
+datePublished: '2026-12-03'
+dateModified: '2026-12-03'
+author: PlayLaunch Editorial Team
+heroImage: /images/security-shield.webp
+imageCredit: PlayLaunch 3D Illustration
+imageSourceUrl: https://playlaunch.space/app-audit
+pillar: publish-app-on-google-play
+sources:
+- title: Target API level requirements for Google Play apps
+  url: https://developer.android.com/google/play/requirements/target-sdk
+  publisher: Android Developers
+- title: About Android App Bundles
+  url: https://developer.android.com/guide/app-bundle
+  publisher: Android Developers
+- title: Use Play App Signing
+  url: https://support.google.com/googleplay/android-developer/answer/9842756
+  publisher: Google Play Console Help
+faqs:
+- question: Can I still upload a release APK instead of an AAB for a new app?
+  answer: No. Since August 2021, Google Play requires new apps to be published using the Android App Bundle (.aab) format.
+- question: What happens to my Play App Signing key if I transfer ownership later?
+  answer: Play App Signing keys are managed securely inside Google Play infrastructure and remain associated with your app record across official Play Console transfers.
+---
+
+## TL;DR
+
+Before uploading a build to Google Play, verify three engineering fundamentals: build a signed **Android App Bundle (`.aab`)** rather than an `.apk`, confirm `targetSdk` meets current Android Developers API-level mandates, and retain your upload keystore safely under **Play App Signing**.
+
+## 1. Confirm Android App Bundle (`.aab`) Build Output
+
+All new apps published on Google Play require the Android App Bundle format so Play can generate optimized per-device APKs cleanly.
+
+- Generate a release bundle via Gradle (`./gradlew bundleRelease`), Flutter (`flutter build appbundle --release`), or EAS/React Native release pipelines.
+- Inspect the generated bundle size and verify 64-bit native library support (`arm64-v8a`) when using native C/C++ or engine dependencies.
+- Keep your `versionCode` strictly incrementing for every Play Console upload.
+
+## 2. Verify Target API Level Requirements
+
+Google Play enforces annual `targetSdk` level updates for new apps and app updates so users receive modern privacy, permission, and security protections.
+
+```kotlin
+android {
+    compileSdk = 35
+    defaultConfig {
+        minSdk = 24
+        targetSdk = 35
+    }
+}
+```
+
+Check your exact framework config (`app/build.gradle.kts`, `gradle.properties`, or `app.json` in Expo) and test runtime permissions on an Android emulator or physical device matching the targeted API level.
+
+## 3. Include ProGuard / R8 Deobfuscation Mapping
+
+If `isMinifyEnabled = true` is set for release builds, upload the generated `mapping.txt` alongside your bundle (automatically included in standard AAB outputs when configured) so Play Console Android Vitals symbolicates stack traces cleanly.
+
+## 4. Protect Upload Keystores & Play App Signing
+
+Under **Play App Signing**, Google securely holds your app signing key while your team signs `.aab` uploads with an upload key that can be rotated via Play Console support if ever compromised. Store the upload `.jks` / `.keystore` file and credentials in an encrypted vault—never inside source control.
+
+<ServiceLinks />
+
+*Timelines depend on app readiness and Google review times.*
+
+## Related Reading
+
+- Related guide: [Android Update: Elevating apps: New adaptive quality](/news/android-update-elevating-apps-new-adaptive-quality)

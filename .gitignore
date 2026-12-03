@@ -32,6 +32,17 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+!pipeline/.env.example
+
+# pipeline runtime & logs
+/logs/
+/.venv/
+/pipeline/.venv/
+/pipeline/pipeline.lock
+/pipeline/__pycache__/
+**/__pycache__/
+/content/_drafts/
 
 # vercel
 .vercel

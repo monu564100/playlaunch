@@ -1,8 +1,15 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, siteConfig } from "@/config/site";
+import { SITE_URL } from "@/config/site";
+import {
+  ARTICLES_PER_PAGE,
+  getArticlesForSection,
+  getCategoriesForSection,
+  getTagsForSection,
+  type ContentSection,
+} from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-02T00:00:00Z");
+  const defaultMod = new Date("2026-12-03T00:00:00Z");
 
   const staticRoutes = [
     { path: "", priority: 1.0, changeFrequency: "weekly" as const },
@@ -18,7 +25,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       changeFrequency: "monthly" as const,
     },
-    { path: "/blog", priority: 0.8, changeFrequency: "weekly" as const },
+    {
+      path: "/about-the-team",
+      priority: 0.6,
+      changeFrequency: "monthly" as const,
+    },
+    {
+      path: "/editorial-policy",
+      priority: 0.6,
+      changeFrequency: "monthly" as const,
+    },
     {
       path: "/privacy-policy",
       priority: 0.3,
@@ -32,20 +48,69 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const blogRoutes = siteConfig.blogPosts.map((post) => ({
-    url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
+  const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
+    url: `${SITE_URL}${route.path}`,
+    lastModified: defaultMod,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
 
-  return [
-    ...staticRoutes.map((route) => ({
-      url: `${SITE_URL}${route.path}`,
-      lastModified,
-      changeFrequency: route.changeFrequency,
-      priority: route.priority,
-    })),
-    ...blogRoutes,
-  ];
+  const sections: ContentSection[] = ["blog", "news", "tech"];
+
+  for (const section of sections) {
+    const articles = getArticlesForSection(section);
+    const latestMod =
+      articles.length > 0
+        ? new Date(articles[0].dateModified || articles[0].datePublished)
+        : defaultMod;
+
+    entries.push({
+      url: `${SITE_URL}/${section}`,
+      lastModified: latestMod,
+      changeFrequency: section === "news" ? "daily" : "weekly",
+      priority: 0.85,
+    });
+
+    const totalPages = Math.max(
+      1,
+      Math.ceil(articles.length / ARTICLES_PER_PAGE)
+    );
+    for (let p = 2; p <= totalPages; p++) {
+      entries.push({
+        url: `${SITE_URL}/${section}/page/${p}`,
+        lastModified: latestMod,
+        changeFrequency: "weekly",
+        priority: 0.6,
+      });
+    }
+
+    for (const cat of getCategoriesForSection(section)) {
+      entries.push({
+        url: `${SITE_URL}/${section}/category/${cat.slug}`,
+        lastModified: latestMod,
+        changeFrequency: "weekly",
+        priority: 0.65,
+      });
+    }
+
+    for (const tag of getTagsForSection(section)) {
+      entries.push({
+        url: `${SITE_URL}/${section}/tag/${tag.slug}`,
+        lastModified: latestMod,
+        changeFrequency: "weekly",
+        priority: 0.55,
+      });
+    }
+
+    for (const post of articles) {
+      entries.push({
+        url: `${SITE_URL}/${section}/${post.slug}`,
+        lastModified: new Date(post.dateModified || post.datePublished),
+        changeFrequency: "monthly",
+        priority: 0.8,
+      });
+    }
+  }
+
+  return entries;
 }

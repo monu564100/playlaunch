@@ -1,0 +1,207 @@
+site:
+  name: "PlayLaunch"
+  domain: "playlaunch.space"
+  url: "https://playlaunch.space"
+  whatsapp_digits: "918789601387"
+  whatsapp_display: "+91 87896 01387"
+  author_default: "PlayLaunch Editorial Team"
+  git_main_branch: "main"
+
+publishing:
+  # "review" pushes to content/daily-YYYY-MM-DD; switch to "direct" after 14 trusted runs
+  publish_mode: "review"
+  review_runs_threshold: 14
+  default_count: 5
+  default_slots:
+    - "news"
+    - "tech"
+    - "blog"
+    - "blog"
+    - "bofu"
+
+limits:
+  word_counts:
+    blog: [1200, 2000]
+    tech: [1200, 2000]
+    news: [400, 800]
+    bofu: [1200, 2000]
+  meta_title_max: 60
+  meta_description_max: 155
+  max_quote_words: 15
+  max_quotes_per_source: 1
+  max_self_similarity: 0.60
+  max_source_ngram_overlap: 0.15
+  max_backlink_opportunities: 10
+  min_internal_links: 3
+  max_internal_links: 5
+  min_external_links: 2
+
+policy_watch:
+  closed_testing_url: "https://support.google.com/googleplay/android-developer/answer/14151465"
+  closed_testing_keywords:
+    - "closed test"
+    - "closed testing"
+    - "12 testers"
+    - "14 days"
+    - "personal developer"
+
+pillars:
+  - id: "publish-app-on-google-play"
+    title: "Publish App on Google Play"
+    target_url: "/play-store-publishing"
+    primary_keywords:
+      - "publish app on Google Play"
+      - "Play Store app publishing service"
+      - "Google Play app launch service"
+      - "launch Android app fast"
+  - id: "app-ownership-transfer"
+    title: "App Ownership Transfer"
+    target_url: "/app-ownership-transfer"
+    primary_keywords:
+      - "app ownership transfer Google Play"
+      - "transfer app between Play Console accounts"
+  - id: "play-store-aso"
+    title: "Play Store ASO"
+    target_url: "/aso-assets"
+    primary_keywords:
+      - "Play Store ASO services"
+      - "Play Store listing optimization"
+      - "Play Store screenshots and feature graphic design"
+  - id: "play-store-policy-compliance"
+    title: "Play Store Policy Compliance"
+    target_url: "/app-audit"
+    primary_keywords:
+      - "Google Play policy compliance check"
+      - "Google Play data safety form help"
+      - "why was my app rejected on Google Play"
+      - "fix Play Store rejection"
+      - "Play Store target API level requirement"
+      - "Google Play closed testing requirement"
+      - "Google Play developer account verification"
+      - "organization vs personal Play Console account"
+  - id: "app-launch-for-teams"
+    title: "App Launch for Startups, Freelancers & Agencies"
+    target_url: "/#packages"
+    primary_keywords:
+      - "app publishing service India"
+      - "Play Store publishing agency India"
+      - "app launch service Bengaluru"
+      - "publishing service for startups, freelancers and agencies"
+
+keyword_seeds:
+  - "publish app on Google Play"
+  - "Play Store app publishing service"
+  - "Google Play app launch service"
+  - "app ownership transfer Google Play"
+  - "transfer app between Play Console accounts"
+  - "Play Store ASO services"
+  - "Play Store listing optimization"
+  - "Play Store screenshots and feature graphic design"
+  - "Google Play policy compliance check"
+  - "Google Play data safety form help"
+  - "why was my app rejected on Google Play"
+  - "fix Play Store rejection"
+  - "Play Store target API level requirement"
+  - "Google Play developer account verification"
+  - "organization vs personal Play Console account"
+  - "Play Store closed testing requirement"
+  - "launch Android app fast"
+  - "app publishing service India"
+  - "Play Store publishing agency India"
+  - "app launch service Bengaluru"
+  - "publishing service for startups, freelancers and agencies"
+
+official_sources:
+  android_blog_rss: "https://android-developers.googleblog.com/feeds/posts/default"
+  google_play_policy_pages:
+    - title: "Google Play Developer Program Policy Center"
+      url: "https://support.google.com/googleplay/android-developer/topic/9858052"
+      publisher: "Google Play Console Help"
+    - title: "App testing requirements for new personal developer accounts"
+      url: "https://support.google.com/googleplay/android-developer/answer/14151465"
+      publisher: "Google Play Console Help"
+    - title: "Transfer apps to a different developer account"
+      url: "https://support.google.com/googleplay/android-developer/answer/6230247"
+      publisher: "Google Play Console Help"
+    - title: "Provide information for Google Play's Data safety section"
+      url: "https://support.google.com/googleplay/android-developer/answer/10787469"
+      publisher: "Google Play Console Help"
+    - title: "Target API level requirements for Google Play apps"
+      url: "https://developer.android.com/google/play/requirements/target-sdk"
+      publisher: "Android Developers"
+    - title: "Add preview assets to showcase your app"
+      url: "https://support.google.com/googleplay/android-developer/answer/9866151"
+      publisher: "Google Play Console Help"
+    - title: "Choose a developer account type"
+      url: "https://support.google.com/googleplay/android-developer/answer/13628312"
+      publisher: "Google Play Console Help"
+
+community_sources:
+  subreddits:
+    - "androiddev"
+    - "FlutterDev"
+    - "AppIdeas"
+    - "indiehackers"
+  hn_queries:
+    - "Google Play review"
+    - "Play Console"
+    - "Android app publishing"
+  devto_tags:
+    - "android"
+    - "flutter"
+    - "googleplay"
+
+banned_phrases:
+  - "guaranteed ranking"
+  - "guarantee ranking"
+  - "bypass google"
+  - "bypass play store"
+  - "loophole"
+  - "skip google review"
+  - "skip review"
+  - "google partner"
+  - "google approved"
+  - "endorsed by google"
+  - "no testing needed"
+  - "100% guaranteed approval"
+
+banned_domains:
+  - "bit.ly"
+  - "tinyurl.com"
+  - "clickbait"
+  - "spam-link-farm.example"
+
+backlinks:
+  directories:
+    - name: "Google Business Profile (Bengaluru)"
+      url: "https://www.google.com/business/"
+      notes: "List PlayLaunch under Software / App Publishing Consultancy in Bengaluru."
+    - name: "Product Hunt"
+      url: "https://www.producthunt.com/"
+      notes: "Launch PlayLaunch + free Play Store Readiness Checklist tool."
+    - name: "Indie Hackers"
+      url: "https://www.indiehackers.com/"
+      notes: "Create PlayLaunch product profile with honest story."
+    - name: "Clutch"
+      url: "https://clutch.co/"
+      notes: "Mobile App Marketing / ASO & Launch service directory."
+    - name: "GoodFirms"
+      url: "https://www.goodfirms.co/"
+      notes: "Android App Development & Publishing Services profile."
+    - name: "Crunchbase"
+      url: "https://www.crunchbase.com/"
+      notes: "Company profile linking to playlaunch.space."
+    - name: "LinkedIn Company Page"
+      url: "https://www.linkedin.com/"
+      notes: "Official PlayLaunch page publishing delayed canonical articles."
+    - name: "GitHub Organization"
+      url: "https://github.com/"
+      notes: "Public checklists / open-source Play Store manifest validator scripts."
+  broken_link_scan_pages:
+    - "https://developer.android.com/distribute/best-practices/launch"
+    - "https://github.com/topics/android-publishing"
+  linkable_assets_weekly:
+    - "Play Store Pre-Submission Readiness Checker (interactive AAB/permission checklist)"
+    - "Downloadable Google Play Data Safety SDK Audit Worksheet (PDF / Sheet)"
+    - "Android ASO Store Asset Dimension & Character Counter Tool (free web utility)"
+    - "Play Console Account-to-Account App Transfer Readiness Checklist"

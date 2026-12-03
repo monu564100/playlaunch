@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-02T23:01:02.794720+00:00",
+  "sitemap_url": "https://playlaunch.space/sitemap.xml",
+  "rss_feeds": [
+    "https://playlaunch.space/blog/rss.xml",
+    "https://playlaunch.space/news/rss.xml",
+    "https://playlaunch.space/tech/rss.xml"
+  ],
+  "total_urls": 18,
+  "changed_urls": [
+    "https://playlaunch.space/news/android-update-elevating-apps-new-adaptive-quality",
+    "https://playlaunch.space/tech/google-play-store-target-api-level-requirements",
+    "https://playlaunch.space/blog/app-store-optimization-aso-services",
+    "https://playlaunch.space/blog/transfer-app-between-play-console-accounts",
+    "https://playlaunch.space/blog/play-store-publishing-agency-india"
+  ],
+  "urls": [
+    "https://playlaunch.space/",
+    "https://playlaunch.space/blog",
+    "https://playlaunch.space/news",
+    "https://playlaunch.space/tech",
+    "https://playlaunch.space/app-audit",
+    "https://playlaunch.space/aso-assets",
+    "https://playlaunch.space/play-store-publishing",
+    "https://playlaunch.space/app-ownership-transfer",
+    "https://playlaunch.space/blog/app-store-optimization-aso-services",
+    "https://playlaunch.space/blog/aso-checklist-new-android-apps",
+    "https://playlaunch.space/blog/google-play-app-rejection-reasons",
+    "https://playlaunch.space/blog/how-play-console-app-transfer-works",
+    "https://playlaunch.space/blog/play-store-publishing-agency-india",
+    "https://playlaunch.space/blog/transfer-app-between-play-console-accounts",
+    "https://playlaunch.space/news/android-update-elevating-apps-new-adaptive-quality",
+    "https://playlaunch.space/news/google-play-testing-requirements-personal-vs-organization",
+    "https://playlaunch.space/tech/android-app-bundle-target-api-signing-guide",
+    "https://playlaunch.space/tech/google-play-store-target-api-level-requirements"
+  ]
+}

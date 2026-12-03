@@ -1,0 +1,85 @@
+---
+title: Google Play App Rejection Reasons and How to Avoid Them
+description: Why Android apps get rejected on Google Play — Data Safety mismatches, permissions, login instructions — and a practical audit checklist.
+slug: google-play-app-rejection-reasons
+primaryKeyword: why was my app rejected on Google Play
+secondaryKeywords:
+- Play Store app review rejection fix
+- Google Play data safety form help
+- app audit before Play Store submission
+category: Policy & Compliance
+tags:
+- Google Play Policy
+- App Audit
+- Data Safety
+- Rejection Fix
+datePublished: '2026-12-01'
+dateModified: '2026-12-03'
+author: PlayLaunch Editorial Team
+heroImage: /images/step-audit.webp
+imageCredit: PlayLaunch 3D Illustration
+imageSourceUrl: https://playlaunch.space/app-audit
+pillar: play-store-policy-compliance
+sources:
+- title: Google Play Developer Program Policy Center
+  url: https://support.google.com/googleplay/android-developer/topic/9858052
+  publisher: Google Play Console Help
+- title: Provide information for Google Play's Data safety section
+  url: https://support.google.com/googleplay/android-developer/answer/10787469
+  publisher: Google Play Console Help
+faqs:
+- question: What is the fastest way to fix a Google Play rejection?
+  answer: Read the exact policy header in your Play Console notification, audit your AndroidManifest permissions and third-party SDK data collection against your Data Safety form, fix the root build or store declaration, and upload a fresh release version.
+- question: Can PlayLaunch audit my Android app before submission?
+  answer: Yes. Every PlayLaunch engagement starts with a pre-submission audit covering target API level, manifest permissions, Data Safety accuracy, privacy policy links, and login access.
+---
+
+## TL;DR
+
+Most Android rejections on Google Play trace back to four preventable issues: Data Safety declarations that disagree with bundled SDK behavior, overly broad sensitive permissions, missing reviewer login credentials, and broken Privacy Policy or account-deletion links. Running a structured [pre-submission app audit](/app-audit) catches these blockers before review begins.
+
+## 1. Data Safety Form Mismatches
+
+One of the most common reasons developers ask **why was my app rejected on Google Play** is a mismatch between the Data Safety declaration and what bundled libraries actually transmit.
+
+Even if your own backend stores minimal data, third-party analytics, crash-reporting, advertising, or authentication SDKs frequently collect device identifiers, diagnostics, or approximate location.
+
+### How to verify before submitting
+
+- Inspect every dependency inside your Gradle `dependencies` block, including transitive plugins.
+- Cross-check each SDK's official Google Play Data Safety disclosure documentation.
+- Declare encryption in transit, deletion support, and collected data types accurately in Play Console.
+
+## 2. Overly Broad Sensitive Permissions
+
+Requesting restricted permissions such as background location, `READ_SMS`, call logs, `MANAGE_EXTERNAL_STORAGE`, or broad media read access triggers strict policy review unless your app's core user-facing feature genuinely depends on them.
+
+- Audit the merged `AndroidManifest.xml` inside your final `.aab` build, not only your source manifest—library dependencies often merge permissions silently.
+- Remove unused permissions or replace broad storage permissions with the Android Photo Picker where appropriate.
+- Add clear in-app disclosure dialogs before requesting sensitive runtime permissions.
+
+## 3. Broken or Missing App Access Instructions
+
+If your app opens onto an email, phone OTP, or subscription wall, Google Play reviewers must be able to test the full app without creating paid accounts or passing live SMS verification.
+
+- Provide non-expiring demo credentials under **App content -> App access** in Google Play Console.
+- Include clear step-by-step login notes if your app uses a role selector or two-step screen.
+
+## 4. Broken Privacy Policy & Account Deletion Links
+
+Apps that allow users to create an account inside the app must support straightforward account deletion both inside the app and through a public web URL. Make sure:
+
+- Your Privacy Policy URL loads over HTTPS with HTTP `200`, names your app and entity clearly, and matches your Data Safety form.
+- Your account deletion URL works without requiring an internal support ticket or dead redirect.
+
+## Need a Pre-Submission Audit Before Publishing?
+
+If you want to launch cleanly without losing weeks to review rejections, PlayLaunch audits your `.aab`, preps ASO store assets, publishes via our established Play Console in 2–3 days*, and transfers complete ownership to your account in under 48 hours*.
+
+<ServiceLinks />
+
+*Timelines depend on app readiness and Google review times.*
+
+## Related Reading
+
+- Related guide: [Google Play Store Target Api Level Requirements](/tech/google-play-store-target-api-level-requirements)

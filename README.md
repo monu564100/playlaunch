@@ -71,3 +71,45 @@ Search for `TODO` inside `src/config/site.ts`:
 1. Install `@opennextjs/cloudflare` or configure Next.js adapter in Cloudflare Workers / Pages.
 2. Alternatively, if deploying purely static HTML without Next Image Optimization server, add `images: { unoptimized: true }` and `output: "export"` in `next.config.ts` and configure `_headers` in `/public` for security headers.
 3. Add `playlaunch.space` under Cloudflare Custom Domains and enable **Always Use HTTPS** + **Auto-minify / Brotli**.
+
+
+---
+
+## Automated Daily SEO & Content Pipeline (`/pipeline`)
+
+See [pipeline/README.md](pipeline/README.md) for architecture details.
+
+### First-time setup
+
+1. **Run the Windows installer**:
+   ```cmd
+   setup_once.bat
+   ```
+   Verifies Python 3.11+, Node.js, and Git; creates `pipeline\.venv`; installs Python dependencies; copies `pipeline\.env.example` to `.env`; checks `git remote`; and optionally creates a `09:00` daily Windows Task Scheduler entry (`PlayLaunchDailySEO`).
+
+2. **Add required API keys & accounts in `.env`** (never committed to Git):
+   - **LLM Provider** (`LLM_PROVIDER=gemini|anthropic|openai`):
+     - `GEMINI_API_KEY` (or `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`)
+   - **Legal Stock Image APIs** (at least one key recommended; branded studio fallback built in):
+     - `UNSPLASH_ACCESS_KEY` (calls Unsplash's required download tracking endpoint automatically)
+     - `PEXELS_API_KEY`
+     - `PIXABAY_API_KEY`
+   - **Google Search Console Service Account**:
+     - Create a Google Cloud Service Account, save its JSON key file, set `GSC_SERVICE_ACCOUNT_JSON` and `GSC_SITE_URL=https://playlaunch.space/`.
+     - Add the Service Account email address as an **Owner** of `playlaunch.space` in Google Search Console.
+   - **IndexNow Key**:
+     - Generate a 32-character hex key and set `INDEXNOW_KEY=...` in `.env` (auto-writes `/public/<key>.txt`).
+   - **Optional Keyword & SERP APIs**:
+     - `SERPAPI_KEY`, `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`
+   - **GitHub Credentials**:
+     - Ensure `git push` works non-interactively against `origin`.
+
+3. **Run a safe end-to-end dry run**:
+   ```cmd
+   run_daily.bat --dry-run
+   ```
+
+4. **Switching from `review` mode to `direct` mode**:
+   - By default (`pipeline/config.yaml`), `publishing.publish_mode` is `"review"` (for the first 14 runs), pushing articles to `content/daily-YYYY-MM-DD` for your approval.
+   - Once ready for automatic production deployment on `main`, edit `pipeline/config.yaml` and change `publish_mode: "review"` to `publish_mode: "direct"` (or set `PUBLISH_MODE=direct` in `.env`).
+   - Use `run_daily.bat --review` anytime to force a review branch for an individual run.
