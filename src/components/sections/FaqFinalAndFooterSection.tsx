@@ -185,7 +185,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
             {siteConfig.footer.columns.map((col) => (
               <div key={col.title}>
                 <h3 className="font-heading text-sm font-bold text-[#0B1220]">

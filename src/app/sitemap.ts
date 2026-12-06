@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/site";
 import { CATALOGUE_CATEGORIES } from "@/config/catalogue";
+import { REGION_CONFIGS } from "@/config/regions";
 import {
   ARTICLES_PER_PAGE,
   getArticlesForSection,
@@ -10,11 +11,16 @@ import {
 } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const defaultMod = new Date("2026-12-04T00:00:00Z");
+  const defaultMod = new Date("2026-12-07T00:00:00Z");
 
   const staticRoutes = [
     { path: "", priority: 1.0, changeFrequency: "weekly" as const },
     { path: "/services", priority: 0.95, changeFrequency: "weekly" as const },
+    ...REGION_CONFIGS.map((r) => ({
+      path: `/${r.slug}`,
+      priority: 0.9,
+      changeFrequency: "monthly" as const,
+    })),
     ...CATALOGUE_CATEGORIES.map((c) => ({
       path: `/services/${c.slug}`,
       priority: 0.85,

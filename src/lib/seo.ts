@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { SITE_URL, siteConfig } from "@/config/site";
+import {
+  getRegionBySlug,
+  getRegionalHreflangCluster,
+} from "@/config/regions";
 
 export const HOME_TITLE =
   "PlayLaunch | Google Play Publishing & Express App Delivery";
@@ -153,6 +157,44 @@ export function getHomeJsonLd() {
     },
     getBreadcrumbJsonLd([{ name: "Home", path: "/" }]),
   ];
+}
+
+export function buildRegionMetadata(slug: string): Metadata {
+  const region = getRegionBySlug(slug);
+  if (!region) {
+    return buildPageMetadata({
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      path: "/",
+    });
+  }
+
+  const base = buildPageMetadata({
+    title: region.seoTitle,
+    description: region.seoDescription,
+    path: `/${region.slug}`,
+    keywords: region.keywords,
+  });
+
+  return {
+    ...base,
+    alternates: {
+      canonical: `${SITE_URL}/${region.slug}`,
+      languages: getRegionalHreflangCluster(),
+    },
+    openGraph: {
+      ...base.openGraph,
+      locale: region.hreflang.replace("-", "_"),
+      images: [
+        {
+          url: `${SITE_URL}${region.ogImage}`,
+          width: 1200,
+          height: 630,
+          alt: region.h1,
+        },
+      ],
+    },
+  };
 }
 
 export function getBreadcrumbJsonLd(

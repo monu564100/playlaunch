@@ -785,6 +785,17 @@ export const siteConfig = {
         ],
       },
       {
+        title: "Global Launch Desks",
+        links: [
+          { label: "Nigeria (Lagos / Abuja)", href: "/publish-app-nigeria" },
+          { label: "Pakistan (Lahore / Karachi)", href: "/publish-app-pakistan" },
+          { label: "Bangladesh (Dhaka)", href: "/publish-app-bangladesh" },
+          { label: "Philippines (Manila)", href: "/publish-app-philippines" },
+          { label: "UAE (Dubai / Abu Dhabi)", href: "/publish-app-uae" },
+          { label: "Kenya (Nairobi)", href: "/publish-app-kenya" },
+        ],
+      },
+      {
         title: "Legal & Feeds",
         links: [
           { label: "Privacy Policy", href: "/privacy-policy" },

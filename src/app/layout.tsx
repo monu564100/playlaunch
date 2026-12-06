@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { GA4_MEASUREMENT_ID, SITE_URL } from "@/config/site";
+import { getRegionalHreflangCluster } from "@/config/regions";
 import { HOME_DESCRIPTION, HOME_TITLE, buildPageMetadata } from "@/lib/seo";
 import "./globals.css";
 
@@ -34,11 +35,7 @@ export const metadata: Metadata = {
   }),
   alternates: {
     canonical: SITE_URL,
-    languages: {
-      "en-IN": SITE_URL,
-      en: SITE_URL,
-      "x-default": SITE_URL,
-    },
+    languages: getRegionalHreflangCluster(),
     types: {
       "application/rss+xml": [
         { url: "/blog/rss.xml", title: "PlayLaunch Blog RSS" },
