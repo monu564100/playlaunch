@@ -1,0 +1,221 @@
+import { SITE_URL } from "@/config/site";
+import { CATALOGUE_CATEGORIES } from "@/config/catalogue";
+import { REGION_CONFIGS } from "@/config/regions";
+import { getProgrammaticCatalog } from "@/config/seo/programmatic";
+import {
+  ARTICLES_PER_PAGE,
+  getArticlesForSection,
+  getCategoriesForSection,
+  getTagsForSection,
+  type ContentSection,
+} from "@/lib/content";
+
+export interface SitemapUrlItem {
+  url: string;
+  lastModified: string;
+  changeFrequency: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  priority: number;
+}
+
+export const SITEMAP_PARTITIONS = [
+  "core.xml",
+  "solutions.xml",
+  "fixes-and-stacks.xml",
+  "playbooks.xml",
+  "markets.xml",
+] as const;
+
+export type SitemapPartition = (typeof SITEMAP_PARTITIONS)[number];
+
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function isoDate(val: string | Date): string {
+  const d = typeof val === "string" ? new Date(val) : val;
+  if (Number.isNaN(d.getTime())) return "2026-12-13T00:00:00.000Z";
+  return d.toISOString();
+}
+
+export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem[] {
+  const catalog = getProgrammaticCatalog();
+  const freshMod = "2026-12-13T00:00:00.000Z";
+  const catalogMod = "2026-12-07T00:00:00.000Z";
+  const legalMod = "2026-12-02T00:00:00.000Z";
+
+  if (partition === "core.xml") {
+    const urls: SitemapUrlItem[] = [
+      { url: `${SITE_URL}/`, lastModified: freshMod, changeFrequency: "weekly", priority: 1.0 },
+      { url: `${SITE_URL}/services`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.95 },
+      { url: `${SITE_URL}/sitemap`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/solutions`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/play-store-fixes`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/deploy`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/launch-desk`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/aso-for`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/playbooks`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/markets`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/compare/testerscommunity-vs-playlaunch`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.92 },
+      { url: `${SITE_URL}/compare/testers-community-alternatives`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.92 },
+      { url: `${SITE_URL}/app-audit`, lastModified: freshMod, changeFrequency: "monthly", priority: 0.9 },
+      { url: `${SITE_URL}/aso-assets`, lastModified: freshMod, changeFrequency: "monthly", priority: 0.9 },
+      { url: `${SITE_URL}/play-store-publishing`, lastModified: freshMod, changeFrequency: "monthly", priority: 0.9 },
+      { url: `${SITE_URL}/app-ownership-transfer`, lastModified: freshMod, changeFrequency: "monthly", priority: 0.9 },
+      ...REGION_CONFIGS.map((r) => ({
+        url: `${SITE_URL}/${r.slug}`,
+        lastModified: catalogMod,
+        changeFrequency: "monthly" as const,
+        priority: 0.88,
+      })),
+      ...CATALOGUE_CATEGORIES.map((c) => ({
+        url: `${SITE_URL}/services/${c.slug}`,
+        lastModified: catalogMod,
+        changeFrequency: "monthly" as const,
+        priority: 0.85,
+      })),
+      { url: `${SITE_URL}/about-the-team`, lastModified: catalogMod, changeFrequency: "monthly", priority: 0.6 },
+      { url: `${SITE_URL}/editorial-policy`, lastModified: catalogMod, changeFrequency: "monthly", priority: 0.6 },
+      { url: `${SITE_URL}/privacy-policy`, lastModified: legalMod, changeFrequency: "yearly", priority: 0.3 },
+      { url: `${SITE_URL}/terms`, lastModified: legalMod, changeFrequency: "yearly", priority: 0.3 },
+      { url: `${SITE_URL}/refund-policy`, lastModified: legalMod, changeFrequency: "yearly", priority: 0.3 },
+    ];
+
+    const sections: ContentSection[] = ["blog", "news", "tech"];
+    for (const section of sections) {
+      const articles = getArticlesForSection(section);
+      const latestMod =
+        articles.length > 0
+          ? isoDate(articles[0].dateModified || articles[0].datePublished)
+          : freshMod;
+
+      urls.push({
+        url: `${SITE_URL}/${section}`,
+        lastModified: latestMod,
+        changeFrequency: section === "news" ? "daily" : "weekly",
+        priority: 0.85,
+      });
+
+      const totalPages = Math.max(1, Math.ceil(articles.length / ARTICLES_PER_PAGE));
+      for (let p = 2; p <= totalPages; p++) {
+        urls.push({
+          url: `${SITE_URL}/${section}/page/${p}`,
+          lastModified: latestMod,
+          changeFrequency: "weekly",
+          priority: 0.6,
+        });
+      }
+
+      for (const cat of getCategoriesForSection(section)) {
+        urls.push({
+          url: `${SITE_URL}/${section}/category/${cat.slug}`,
+          lastModified: latestMod,
+          changeFrequency: "weekly",
+          priority: 0.65,
+        });
+      }
+
+      for (const tag of getTagsForSection(section)) {
+        urls.push({
+          url: `${SITE_URL}/${section}/tag/${tag.slug}`,
+          lastModified: latestMod,
+          changeFrequency: "weekly",
+          priority: 0.55,
+        });
+      }
+
+      for (const post of articles) {
+        urls.push({
+          url: `${SITE_URL}/${section}/${post.slug}`,
+          lastModified: isoDate(post.dateModified || post.datePublished),
+          changeFrequency: "monthly",
+          priority: 0.82,
+        });
+      }
+    }
+
+    return urls;
+  }
+
+  if (partition === "solutions.xml") {
+    return catalog.byKind.solutions.map((p) => ({
+      url: `${SITE_URL}${p.path}`,
+      lastModified: freshMod,
+      changeFrequency: "monthly" as const,
+      priority: 0.78,
+    }));
+  }
+
+  if (partition === "fixes-and-stacks.xml") {
+    return [
+      ...catalog.byKind["play-store-fixes"],
+      ...catalog.byKind.deploy,
+      ...catalog.byKind["launch-desk"],
+      ...catalog.byKind["aso-for"],
+    ].map((p) => ({
+      url: `${SITE_URL}${p.path}`,
+      lastModified: freshMod,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    }));
+  }
+
+  if (partition === "playbooks.xml") {
+    return catalog.byKind.playbooks.map((p) => ({
+      url: `${SITE_URL}${p.path}`,
+      lastModified: freshMod,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    }));
+  }
+
+  return catalog.byKind.markets.map((p) => ({
+    url: `${SITE_URL}${p.path}`,
+    lastModified: freshMod,
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+  }));
+}
+
+export function renderUrlsetXml(items: SitemapUrlItem[]): string {
+  const rows = items
+    .map(
+      (item) =>
+        `  <url>\n` +
+        `    <loc>${escapeXml(item.url)}</loc>\n` +
+        `    <lastmod>${escapeXml(item.lastModified)}</lastmod>\n` +
+        `    <changefreq>${item.changeFrequency}</changefreq>\n` +
+        `    <priority>${item.priority.toFixed(2)}</priority>\n` +
+        `  </url>`
+    )
+    .join("\n");
+
+  return (
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    `${rows}\n` +
+    `</urlset>\n`
+  );
+}
+
+export function renderSitemapIndexXml(): string {
+  const lastMod = "2026-12-13T00:00:00.000Z";
+  const children = SITEMAP_PARTITIONS.map(
+    (part) =>
+      `  <sitemap>\n` +
+      `    <loc>${escapeXml(`${SITE_URL}/sitemaps/${part}`)}</loc>\n` +
+      `    <lastmod>${lastMod}</lastmod>\n` +
+      `  </sitemap>`
+  ).join("\n");
+
+  return (
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    `${children}\n` +
+    `</sitemapindex>\n`
+  );
+}

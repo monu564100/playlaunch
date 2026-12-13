@@ -67,6 +67,25 @@ export default function RootLayout({
       <body className="min-h-full bg-white text-[#0B1220] antialiased selection:bg-[#00C07F]/20 selection:text-[#0B1220]">
         {children}
 
+        <script
+          type="speculationrules"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              prefetch: [
+                {
+                  where: {
+                    and: [
+                      { href_matches: "/*" },
+                      { not: { href_matches: "/api/*" } },
+                    ],
+                  },
+                  eagerness: "conservative",
+                },
+              ],
+            }),
+          }}
+        />
+
         {GA4_MEASUREMENT_ID ? (
           <>
             <Script

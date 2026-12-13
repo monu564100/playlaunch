@@ -1,4 +1,4 @@
-export const SITE_URL = "https://playlaunch.space";
+export const SITE_URL = "https://www.playlaunch.space";
 export const WHATSAPP_NUMBER = "+918789601387";
 export const WHATSAPP_DIGITS = "918789601387";
 export const WHATSAPP_DISPLAY = "+91 87896 01387";
@@ -807,6 +807,9 @@ export const siteConfig = {
           { label: "News RSS", href: "/news/rss.xml" },
           { label: "Tech RSS", href: "/tech/rss.xml" },
           { label: "AI Discovery (llm.md)", href: "/llm.md" },
+          { label: "HTML Site Directory", href: "/sitemap" },
+          { label: "Play Store Error Fixes", href: "/play-store-fixes" },
+          { label: "Framework Deploy Guides", href: "/deploy" },
         ],
       },
     ],
