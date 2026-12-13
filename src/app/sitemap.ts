@@ -11,62 +11,86 @@ import {
 } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const defaultMod = new Date("2026-12-07T00:00:00Z");
+  const freshMod = new Date("2026-12-13T00:00:00Z");
+  const catalogMod = new Date("2026-12-07T00:00:00Z");
+  const legalMod = new Date("2026-12-02T00:00:00Z");
 
   const staticRoutes = [
-    { path: "", priority: 1.0, changeFrequency: "weekly" as const },
-    { path: "/services", priority: 0.95, changeFrequency: "weekly" as const },
+    { path: "", priority: 1.0, changeFrequency: "weekly" as const, lastMod: freshMod },
+    { path: "/services", priority: 0.95, changeFrequency: "weekly" as const, lastMod: freshMod },
+    {
+      path: "/compare/testerscommunity-vs-playlaunch",
+      priority: 0.92,
+      changeFrequency: "weekly" as const,
+      lastMod: freshMod,
+    },
+    {
+      path: "/compare/testers-community-alternatives",
+      priority: 0.92,
+      changeFrequency: "weekly" as const,
+      lastMod: freshMod,
+    },
     ...REGION_CONFIGS.map((r) => ({
       path: `/${r.slug}`,
       priority: 0.9,
       changeFrequency: "monthly" as const,
+      lastMod: catalogMod,
     })),
     ...CATALOGUE_CATEGORIES.map((c) => ({
       path: `/services/${c.slug}`,
       priority: 0.85,
       changeFrequency: "monthly" as const,
+      lastMod: catalogMod,
     })),
-    { path: "/app-audit", priority: 0.9, changeFrequency: "monthly" as const },
-    { path: "/aso-assets", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/app-audit", priority: 0.9, changeFrequency: "monthly" as const, lastMod: freshMod },
+    { path: "/aso-assets", priority: 0.9, changeFrequency: "monthly" as const, lastMod: freshMod },
     {
       path: "/play-store-publishing",
       priority: 0.9,
       changeFrequency: "monthly" as const,
+      lastMod: freshMod,
     },
     {
       path: "/app-ownership-transfer",
       priority: 0.9,
       changeFrequency: "monthly" as const,
+      lastMod: freshMod,
     },
     {
       path: "/about-the-team",
       priority: 0.6,
       changeFrequency: "monthly" as const,
+      lastMod: catalogMod,
     },
     {
       path: "/editorial-policy",
       priority: 0.6,
       changeFrequency: "monthly" as const,
+      lastMod: catalogMod,
     },
     {
       path: "/privacy-policy",
       priority: 0.3,
       changeFrequency: "yearly" as const,
+      lastMod: legalMod,
     },
-    { path: "/terms", priority: 0.3, changeFrequency: "yearly" as const },
+    { path: "/terms", priority: 0.3, changeFrequency: "yearly" as const, lastMod: legalMod },
     {
       path: "/refund-policy",
       priority: 0.3,
       changeFrequency: "yearly" as const,
+      lastMod: legalMod,
     },
   ];
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${SITE_URL}${route.path}`,
-    lastModified: defaultMod,
+    lastModified: route.lastMod,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
+
+  const defaultMod = catalogMod;
 
   const sections: ContentSection[] = ["blog", "news", "tech"];
 

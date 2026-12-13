@@ -775,11 +775,13 @@ export const siteConfig = {
         ],
       },
       {
-        title: "Resources & Guides",
+        title: "Resources & Compare",
         links: [
           { label: "SEO Launch Blog", href: "/blog" },
           { label: "Play Store News", href: "/news" },
           { label: "Tech Guides", href: "/tech" },
+          { label: "Testers Community vs PlayLaunch", href: "/compare/testerscommunity-vs-playlaunch" },
+          { label: "Closed Testing Alternatives", href: "/compare/testers-community-alternatives" },
           { label: "About the Team", href: "/about-the-team" },
           { label: "Editorial Policy", href: "/editorial-policy" },
         ],
@@ -796,7 +798,7 @@ export const siteConfig = {
         ],
       },
       {
-        title: "Legal & Feeds",
+        title: "Legal, Feeds & AI",
         links: [
           { label: "Privacy Policy", href: "/privacy-policy" },
           { label: "Terms of Service", href: "/terms" },
@@ -804,6 +806,7 @@ export const siteConfig = {
           { label: "Blog RSS", href: "/blog/rss.xml" },
           { label: "News RSS", href: "/news/rss.xml" },
           { label: "Tech RSS", href: "/tech/rss.xml" },
+          { label: "AI Discovery (llm.md)", href: "/llm.md" },
         ],
       },
     ],

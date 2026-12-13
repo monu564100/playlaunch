@@ -1,0 +1,113 @@
+---
+title: "Publish a Website or WebView App on Google Play (2026 Rules)"
+metaTitle: "Website to Android App on Google Play | PlayLaunch"
+description: "Convert your website to an Android app without Minimum Functionality rejection: compare WebView vs TWA, Digital Asset Links, and Play Store rules."
+slug: convert-website-to-android-app-google-play
+primaryKeyword: convert website to Android app Google Play
+secondaryKeywords:
+  - WebView app Google Play rejection
+  - Minimum Functionality policy Android
+  - Trusted Web Activity Google Play
+  - turn website into Play Store app
+category: Policy & Engineering
+tags:
+  - WebView
+  - TWA
+  - Minimum Functionality
+  - Android Publishing
+datePublished: "2026-12-13"
+dateModified: "2026-12-13"
+author: PlayLaunch Editorial Team
+heroImage: /images/blog/convert-website-to-android-app-google-play-960.webp
+imageCredit: PlayLaunch Studio Graphic
+imageSourceUrl: https://playlaunch.space/blog/convert-website-to-android-app-google-play
+pillar: play-store-policy-compliance
+sources:
+  - title: Minimum Functionality & Repetitive Content policy
+    url: https://support.google.com/googleplay/android-developer/answer/9898783
+    publisher: Google Play Console Help
+  - title: Trusted Web Activity quick start guide
+    url: https://developer.chrome.com/docs/android/trusted-web-activity/quick-start
+    publisher: Chrome for Developers
+  - title: Target API level requirements for Google Play apps
+    url: https://support.google.com/googleplay/android-developer/answer/11926878
+    publisher: Google Play Console Help
+faqs:
+  - question: Does Google Play still allow WebView apps that wrap a website?
+    answer: Only if the Android app delivers an engaging, stable mobile experience beyond simply loading a bare URL inside an iframe or fullscreen browser window. Google Play's Minimum Functionality policy (answer/9898783) rejects plain static website wrappers that lack native controls, offline handling, or mobile-specific utility.
+  - question: Should I use Trusted Web Activity (TWA) or WebView for a PWA?
+    answer: If your site is a fast installable Progressive Web App (PWA) with a valid service worker, Digital Asset Links verification, and HTTPS manifest, Trusted Web Activity (TWA) renders cleanly using Chrome Custom Tabs without browser bars and avoids raw WebView cookie and session bugs.
+  - question: Can PlayLaunch build a compliant Android app from my existing website?
+    answer: Yes. PlayLaunch offers prebuilt business, ecommerce, booking, and restaurant web + Android app packages starting at INR 4,999–17,999 with <1-day* express options for scoped ready templates, plus full Play Store audit, ASO assets, and publishing.
+---
+
+## TL;DR
+
+Trying to **convert a website to an Android app for Google Play** with a bare three-line WebView wrapper almost always triggers a **Minimum Functionality** or **Broken Functionality** rejection today. Google reviewers expect native Android utility—offline retry screens, hardware back-button navigation, deep linking, file upload/download handling, or push notifications—alongside **Android 16 (API 36)** compliance and accurate **Data Safety** disclosures. Before shipping, pick either a verified **Trusted Web Activity (TWA)**, an enhanced **Kotlin/Flutter WebView shell**, or an API-backed **native mobile app** audited through [PlayLaunch App Audit](/app-audit).
+
+## Why Google Play Rejects Naive Website Wrappers
+
+Under Google Play's **Minimum Functionality** policy ([`Play Console Help answer/9898783`](https://support.google.com/googleplay/android-developer/answer/9898783)), apps must provide a clear, purposeful mobile experience rather than acting solely as a shortcut to a standard webpage or marketing brochure. Common rejection triggers include:
+
+| Rejection Signal | What Triggers Google Review | Fix Required Before Submission |
+| --- | --- | --- |
+| **Blank / White Screen Offline** | Opening the app in Airplane Mode reveals an ugly Android `net::ERR_INTERNET_DISCONNECTED` page | Render a branded offline screen with a **Retry** button and cached state |
+| **External Links Break Navigation** | Tapping social links, Razorpay/Stripe checkout, or WhatsApp `wa.me` opens error URIs | Intercept `tel:`, `mailto:`, `whatsapp:`, and UPI/intent schemes properly via `Intent` |
+| **Hardware Back Exits Instantly** | Pressing Android's system back gesture closes the entire app from deep pages | Handle `OnBackPressedDispatcher` (`canGoBack()`) and API 36 predictive back cleanly |
+| **Repetitive Content / Web Shortcut** | App merely wraps an untouched public blog or static brochure site | Add mobile-native features: push alerts, biometric/session persistence, bottom bar, saved favorites |
+| **Missing File Chooser / Camera Hooks** | `<input type="file">` inside support or KYC forms fails silently inside WebView | Implement `onShowFileChooser` + scoped runtime permissions cleanly |
+
+If your wrapped build already received a policy email, match its exact error wording against our breakdown of [12 Google Play app rejection reasons and fixes](/blog/google-play-app-rejection-reasons).
+
+## WebView vs Trusted Web Activity (TWA) vs Native API Shell
+
+Choosing the right mobile architecture depends on whether your codebase is already a fast Progressive Web App (PWA) or an ecommerce/SaaS backend:
+
+### Option 1: Trusted Web Activity (TWA via Bubblewrap)
+If your domain passes Lighthouse PWA checks with `https://`, a valid `manifest.webmanifest`, `512x512` maskable icons, and an active Service Worker offline fallback, Chrome's [Trusted Web Activity quick start guide](https://developer.chrome.com/docs/android/trusted-web-activity/quick-start) shows how to host your site full-screen inside an official Android container verified by `.well-known/assetlinks.json`.
+- **Verification Snippet Matters:** You must serve a valid `assetlinks.json` containing the exact **SHA-256 fingerprint of Google Play's App Signing key** (found in Play Console under **Setup > App signing**, NOT merely your local upload keystore!). Without matching Play Signing SHA-256 hashes, TWA displays a distracting Chrome URL bar across every screen.
+- **Strengths:** Inherits logged-in Chrome credentials seamlessly, supports Web Push + payment sheets natively, zero WebView security vulnerabilities.
+- **Watchouts:** Opening external payment gateways outside verified origins reveals a subtle Custom Tab bar unless configured with verified origins cleanly. Also note: on **personal** Play accounts registered after Nov 13, 2023, you must STILL complete the [12 testers for 14 days rule](/blog/12-testers-for-14-days-google-play-guide) unless publishing via an Organization account.
+
+### Option 2: Native-Enhanced WebView Container (Kotlin or Flutter)
+When converting web portals with complex local storage, custom JavaScript bridges, PDF invoices, or native bottom tabs, build a purpose-designed Kotlin container (`targetSdk = 36` matching [Google Play target API rules](https://support.google.com/googleplay/android-developer/answer/11926878)) incorporating:
+- Native Splash Screen API (`androidx.core.splashscreen`) and **edge-to-edge system bar insets** required on API 36 ([migration checklist](/tech/update-targetsdk-to-api-36-android-16)).
+- Pull-to-refresh gesture + native shimmer loader + offline connectivity monitor (`ConnectivityManager`) so dropped Wi-Fi triggers a clean retry state instead of crashing.
+- Explicit WebView safety defaults: `setAllowFileAccess(false)`, mixed content disabled, HTTPS-only URL allowlist, safe external scheme routing (`shouldOverrideUrlLoading`), and clear payment-gateway intent handling for UPI, Razorpay, Stripe, or WhatsApp `wa.me` deep links.
+- **Important Ownership Notice:** Never distribute copyrighted third-party websites you do not legally own! Keep written **domain ownership proof** (DNS TXT record or Play Console domain match + Advance Notice) ready for Google Play reviewers.
+
+### Option 3: Reusable Prebuilt Native Mobile App + Website Backend
+For ecommerce stores, salons, coaching portals, restaurant ordering, and quick-commerce brands, converting a responsive site is often slower—and converts worse—than shipping a prebuilt Flutter/React Native app connected to the same backend. Responsive web wrappers rarely match native gesture smoothness, instant cart persistence, Firebase cloud push deep-links, or clean biometric auth flows expected by returning shoppers. Browse [PlayLaunch's 200+ Website & Mobile App Catalogue](/services) (starting from **INR 4,999** for Android business apps and **INR 9,999–17,999** for ecommerce website + app bundles, with **<1-day*** express options on scoped ready builds).
+
+## Mandatory Compliance Checklist Before Converting Your Site
+
+Before exporting your signed `.aab` bundle, check every box reviewers test within their first 60 seconds:
+
+1. **Account Deletion Workflow (Required for Account Creation Apps):** If users sign up inside your web portal, provide a working **in-app Delete Account** option AND a matching **web deletion URL** listed inside Play Console Data Safety.
+2. **Sync Web Cookies/Trackers with Play Data Safety:** Google's automated analyzer inspects network calls inside your WebView/TWA too! Any Meta Pixel, Firebase, Google Analytics, or Razorpay SDK firing inside the wrapped pages must match your [Google Play Data Safety disclosures](/tech/google-play-data-safety-form-guide).
+3. **Working Demo Credentials:** Provide non-OTP reviewer credentials inside Play Console **App Content > App access** so reviewers aren't blocked by login walls or regional IP locks.
+4. **Target Android 16 (API 36):** Double check Gradle `targetSdk = 36`, 64-bit ABIs, and `16 KB page size` alignment rules for native plugins before building release bundles ([AAB release checklist](/tech/android-app-bundle-target-api-signing-guide)).
+5. **Storefront Creatives & ASO Copy:** Screenshot actual Android UI inside crisp phone frames—never paste raw desktop webpage captures! See our [Play Store ASO checklist](/blog/play-store-aso-checklist).
+
+## What to Include Inside a Policy-Safe Kotlin or Flutter Container
+
+Whether wrapping an e-commerce storefront, clinic portal, coaching dashboard, or SaaS booking console, reviewers look for immediate cues that your Android build belongs on Google Play rather than only in mobile Chrome:
+
+- **Native Top/Bottom App Chrome:** Include a bottom tab bar or side navigation drawer linking directly to Account, Orders/Bookings, Notifications, and Help so users navigate inside Android cleanly.
+- **System Integration Touchpoints:** Wire Android Share Sheets (`Intent.ACTION_SEND`), push notifications via Firebase Cloud Messaging (`FCM`), pull-to-refresh indicators, and automatic deep-link handling (`App Links`) back to key routes.
+- **Graceful Keyboard & File Input Handling:** Test login OTP autofill, PDF statement downloads, camera KYC uploads, external file attachments, and `windowSoftInputMode="adjustResize"` across narrow 360dp phones and wide tablet layouts so inputs never disappear behind the on-screen keyboard during signup or checkout. Remember also to keep your [Google Play developer identity verification](/news/google-play-developer-verification-2026-update) and Privacy Policy host domain cleanly aligned.
+
+## Publishing Fast Without the 14-Day Personal Testing Loop
+
+Building the `.aab` is half the journey. Many founders finish packaging their website into an Android app only to discover their new personal Play Console account is stuck waiting for 12 testers across 14 days—and facing higher scrutiny on WebView minimum-functionality submissions.
+
+With **PlayLaunch**, you avoid guesswork across both engineering compliance and Play Console timing:
+- **Day 0 [App Audit](/app-audit):** We test your WebView/TWA or hybrid `.aab` against Minimum Functionality, API 36, intents, and Data Safety before upload.
+- **Day 1 [ASO Assets](/aso-assets):** Custom icon, `1024x500` feature banner, annotated phone screenshots, and optimized Play Store listing copy.
+- **Day 2–3* [Live Publishing](/play-store-publishing) + <48h* [Ownership Transfer](/app-ownership-transfer):** Launched cleanly via our verified Organization Play Console and transferred directly into your developer account once ready.
+
+Compare all options side by side in [Testers Community vs PlayLaunch](/compare/testerscommunity-vs-playlaunch) or message `+91 87896 01387` on WhatsApp for a fast under-30-minute scoping review.
+
+<ServiceLinks />
+
+*Timelines depend on app readiness and official Google Play review times.*

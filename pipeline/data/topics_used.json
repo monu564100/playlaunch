@@ -1,15 +1,39 @@
 [
   {
+    "primaryKeyword": "12 testers for 14 days Google Play",
+    "slug": "12-testers-for-14-days-google-play-guide",
+    "section": "blog",
+    "date": "2026-12-13"
+  },
+  {
     "primaryKeyword": "app publishing service India",
     "slug": "choose-app-publishing-service-india",
     "section": "blog",
     "date": "2026-12-03"
   },
   {
+    "primaryKeyword": "convert website to Android app Google Play",
+    "slug": "convert-website-to-android-app-google-play",
+    "section": "blog",
+    "date": "2026-12-13"
+  },
+  {
     "primaryKeyword": "why was my app rejected on Google Play",
     "slug": "google-play-app-rejection-reasons",
     "section": "blog",
     "date": "2026-12-01"
+  },
+  {
+    "primaryKeyword": "Google Play production access rejected",
+    "slug": "google-play-production-access-rejected-fixes",
+    "section": "blog",
+    "date": "2026-12-13"
+  },
+  {
+    "primaryKeyword": "how long does it take to publish an app on Google Play",
+    "slug": "how-long-does-google-play-review-take",
+    "section": "blog",
+    "date": "2026-12-13"
   },
   {
     "primaryKeyword": "app ownership transfer Google Play",
@@ -42,6 +66,12 @@
     "date": "2026-12-02"
   },
   {
+    "primaryKeyword": "Google Play developer verification 2026",
+    "slug": "google-play-developer-verification-2026-update",
+    "section": "news",
+    "date": "2026-12-13"
+  },
+  {
     "primaryKeyword": "Google Play policy update",
     "slug": "google-play-policy-updates-december-2026",
     "section": "news",
@@ -64,6 +94,12 @@
     "slug": "android-app-bundle-target-api-signing-guide",
     "section": "tech",
     "date": "2026-12-03"
+  },
+  {
+    "primaryKeyword": "Google Play closed testing setup",
+    "slug": "google-play-closed-testing-setup-troubleshooting",
+    "section": "tech",
+    "date": "2026-12-13"
   },
   {
     "primaryKeyword": "Google Play data safety form",
