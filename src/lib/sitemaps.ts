@@ -219,3 +219,17 @@ export function renderSitemapIndexXml(): string {
     `</sitemapindex>\n`
   );
 }
+
+export function getAllSitemapUrls(): SitemapUrlItem[] {
+  const seen = new Set<string>();
+  const combined: SitemapUrlItem[] = [];
+  for (const part of SITEMAP_PARTITIONS) {
+    for (const item of getUrlsForPartition(part)) {
+      if (!seen.has(item.url)) {
+        seen.add(item.url);
+        combined.push(item);
+      }
+    }
+  }
+  return combined;
+}
