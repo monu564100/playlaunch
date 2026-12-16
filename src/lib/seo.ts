@@ -6,9 +6,9 @@ import {
 } from "@/config/regions";
 
 export const HOME_TITLE =
-  "PlayLaunch | Google Play Publishing & Express App Delivery";
+  "PlayLaunch | Google Play Launch 2–3 Days* (<48h Transfer)";
 export const HOME_DESCRIPTION =
-  "Publish on Google Play in 2–3 days + own in <48h, or order prebuilt websites & apps delivered in <1 day* from ₹999. Audit, ASO & dev via WhatsApp.";
+  "PlayLaunch (Play Launch) gets your Android app live on Google Play in 2–3 days* with Day 0 audit, ASO assets & <48h ownership transfer. Book on WhatsApp.";
 
 export function buildPageMetadata({
   title,

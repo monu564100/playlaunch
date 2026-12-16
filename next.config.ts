@@ -51,6 +51,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/blog/aso-checklist-new-android-apps",
+        destination: "/blog/play-store-aso-checklist",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -483,11 +483,24 @@ function buildIndustryRecord(ind: IndustryAsoRecord, idx: number): ProgrammaticP
   };
 }
 
+const SHORT_FW_LABELS: Record<string, string> = {
+  "twa-bubblewrap-pwa": "TWA Bubblewrap",
+  "kotlin-webview-wrapper": "Kotlin WebView",
+  "shopify-store-to-android": "Shopify Android",
+  "woocommerce-android-app": "WooCommerce App",
+  "html5-wordpress-webview": "WordPress WebView",
+  "kotlin-jetpack-compose": "Kotlin Compose",
+  "react-native-cli": "React Native CLI",
+};
+
 function buildPlaybookPair(fw: FrameworkRecord, stage: DeploymentStage, pairIdx: number, allPairs: Array<{ fw: FrameworkRecord; stage: DeploymentStage }>): ProgrammaticPageData {
   const slug = `${fw.slug}-${stage.slug}`;
-  const title = fitTitle(`${fw.name}: ${stage.name}`);
+  const fwLabel = `${fw.name}: ${stage.name}`.length > 56 && SHORT_FW_LABELS[fw.slug]
+    ? SHORT_FW_LABELS[fw.slug]
+    : fw.name;
+  const title = fitTitle(`${fwLabel}: ${stage.name}`);
   const desc = fitDesc(
-    `Execute ${stage.name} on ${fw.name} (${fw.language}): verify '${fw.buildCommand}', satisfy ${stage.consoleArea}, and prevent avoidable rejections.`
+    `Fix ${stage.name} on ${fwLabel}: satisfy ${stage.consoleArea}, prevent Play rejections & ship via ${fw.buildCommand.split(" ").slice(0, 3).join(" ")}.`
   );
 
   const siblings = [1, 2, 3].map((o) => {

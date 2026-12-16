@@ -44,7 +44,7 @@ function isoDate(val: string | Date): string {
 
 export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem[] {
   const catalog = getProgrammaticCatalog();
-  const freshMod = "2026-12-13T00:00:00.000Z";
+  const freshMod = "2026-12-16T00:00:00.000Z";
   const catalogMod = "2026-12-07T00:00:00.000Z";
   const legalMod = "2026-12-02T00:00:00.000Z";
 

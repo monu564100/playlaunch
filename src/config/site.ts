@@ -818,9 +818,9 @@ export const siteConfig = {
   servicePages: {
     "app-audit": {
       slug: "app-audit",
-      title: "App Audit Before Play Store Submission | PlayLaunch",
+      title: "Google Play App Audit: Catch Rejections Day 0 | PlayLaunch",
       metaDescription:
-        "Catch Google Play policy violations, Data Safety gaps, and permission risks before submission. Fast pre-launch Android app audit by PlayLaunch.",
+        "Fix broken Data Safety, API 36, background permissions & reviewer login walls before upload. Prevent Play Console strikes with a fast Day 0 app audit.",
       h1: "Google Play App Audit Before Submission",
       eyebrow: "Step 01 · Pre-Launch App Audit",
       intro:
@@ -880,9 +880,9 @@ export const siteConfig = {
     },
     "play-store-publishing": {
       slug: "play-store-publishing",
-      title: "Play Store App Publishing Service in 2–3 Days | PlayLaunch",
+      title: "Publish App on Google Play in 2–3 Days* | PlayLaunch",
       metaDescription:
-        "Get your Android app published live on Google Play in 2–3 days with audit, ASO setup, and full Play Console configuration. Book on WhatsApp.",
+        "Skip 14-day personal tester loops safely: Day 0 compliance audit, ASO store kit, live Org Console launch in 2–3 days* & <48h* transfer.",
       h1: "Fast Google Play Store App Publishing Service",
       eyebrow: "Step 03 · Guided Play Store Release",
       intro:
@@ -911,9 +911,9 @@ export const siteConfig = {
     },
     "app-ownership-transfer": {
       slug: "app-ownership-transfer",
-      title: "Google Play Console App Ownership Transfer | PlayLaunch",
+      title: "Play Console App Transfer (<48h*): Keep Reviews & Package",
       metaDescription:
-        "Transfer your published Android app cleanly to your own Google Play Console account in under 48 hours with 100% ownership.",
+        "Transfer apps between Google Play Console accounts in <48h* without losing package ID, downloads, or ratings. Verify Transaction ID & Account ID rules.",
       h1: "Google Play App Ownership Transfer in Under 48 Hours",
       eyebrow: "Step 04 · Complete Play Console Handoff",
       intro:
