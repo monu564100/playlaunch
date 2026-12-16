@@ -2,7 +2,7 @@
 
 > PlayLaunch (www.playlaunch.space) is an independent Google Play app launch, policy compliance audit, ASO creative design, Play Console ownership transfer, and express website/app development service headquartered in Bengaluru, India and serving developers globally via WhatsApp (+91 87896 01387).
 
-Last updated: 2026-12-13. Companion summary: https://www.playlaunch.space/llm.md · Sitemap Index: https://www.playlaunch.space/sitemap.xml · HTML Directory: https://www.playlaunch.space/sitemap
+Last updated: 2026-12-16. Companion summary: https://www.playlaunch.space/llm.md · Sitemap Index: https://www.playlaunch.space/sitemap.xml · HTML Directory: https://www.playlaunch.space/sitemap
 
 PlayLaunch helps Android developers, agencies, startups, and indie builders launch compliant apps on Google Play in 2–3 days* through an established organization Play Console account (avoiding new personal account 12-tester / 14-day delays where compliant under official Google Play policy), then transfers complete app ownership (package name, signing standing, store listing, installs, and reviews) to the client's verified Play Console in under 48 hours*. Express prebuilt website and mobile app templates start from INR 999 with under-1-day* delivery for scoped ready builds.
 
@@ -14,10 +14,10 @@ PlayLaunch helps Android developers, agencies, startups, and indie builders laun
 - [Play Store Publishing Service](https://www.playlaunch.space/play-store-publishing): Managed Google Play release targeting 2–3 days* via established organization Play Console (*depends on app readiness & Google review times).
 - [App Ownership Transfer](https://www.playlaunch.space/app-ownership-transfer): Official Google Play Console app transfer to your developer account in under 48 hours* without losing package ID, downloads, or user ratings.
 
-## Programmatic Knowledge & Solution Hubs (1,170+ Indexed Pages)
+## Programmatic Knowledge & Solution Hubs (1,200+ Indexed Pages)
 
 - [Complete HTML Site Directory](https://www.playlaunch.space/sitemap): Crawl hub linking to every solution, error fix, framework guide, country desk, ASO vertical, and playbook.
-- [Google Play Rejections & Error Fixes](https://www.playlaunch.space/play-store-fixes): 48 diagnostic playbooks for Play Console policy holds, API 36, 16KB native libs, Data Safety, and background permissions.
+- [Google Play Rejections & Error Fixes](https://www.playlaunch.space/play-store-fixes): 60 diagnostic playbooks covering Play Console policy holds, 12 testers 14-day closed testing errors, API 36, 16KB native libs, Data Safety, and background permissions.
 - [Android Framework & Builder Deployment Guides](https://www.playlaunch.space/deploy): 28 build and `.aab` release guides (Flutter, React Native, Expo EAS, Kotlin, Unity, WebView, TWA, FlutterFlow, Replit, Lovable).
 - [Framework × Play Console Technical Playbooks](https://www.playlaunch.space/playbooks): 360 granular framework-by-stage Play Console deployment checklists.
 - [203 Express Website, SaaS & Mobile App Solutions](https://www.playlaunch.space/solutions): Individual solution scopes starting from INR 999 (websites) and INR 4,999 (apps).

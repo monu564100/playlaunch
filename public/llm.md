@@ -18,7 +18,7 @@
 
 ## Major Knowledge & Programmatic Silos
 
-- **Play Store Rejections & Fixes (48 guides):** https://www.playlaunch.space/play-store-fixes
+- **Play Store Rejections & Fixes (60 guides):** https://www.playlaunch.space/play-store-fixes
 - **Framework Deployment Guides (28 stacks):** https://www.playlaunch.space/deploy
 - **Framework × Play Console Playbooks (360 guides):** https://www.playlaunch.space/playbooks
 - **Express Website & App Solutions (203 solutions):** https://www.playlaunch.space/solutions

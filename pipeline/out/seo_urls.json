@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T12:24:23.366233+00:00",
+  "generated_at": "2026-12-16T13:27:20.951452+00:00",
   "sitemap_url": "https://www.playlaunch.space/sitemap.xml",
-  "total_urls": 30,
+  "total_urls": 35,
   "urls": [
     "https://www.playlaunch.space/",
     "https://www.playlaunch.space/services",
@@ -15,13 +15,17 @@
     "https://www.playlaunch.space/play-store-publishing",
     "https://www.playlaunch.space/app-ownership-transfer",
     "https://www.playlaunch.space/blog/12-testers-for-14-days-google-play-guide",
+    "https://www.playlaunch.space/blog/can-you-skip-12-testers-14-days-google-play",
     "https://www.playlaunch.space/blog/choose-app-publishing-service-india",
     "https://www.playlaunch.space/blog/convert-website-to-android-app-google-play",
     "https://www.playlaunch.space/blog/google-play-app-rejection-reasons",
     "https://www.playlaunch.space/blog/google-play-production-access-rejected-fixes",
     "https://www.playlaunch.space/blog/how-long-does-google-play-review-take",
     "https://www.playlaunch.space/blog/how-play-console-app-transfer-works",
+    "https://www.playlaunch.space/blog/how-to-get-12-testers-for-google-play-free-vs-service",
+    "https://www.playlaunch.space/blog/how-to-make-app-live-on-play-store",
     "https://www.playlaunch.space/blog/how-to-publish-an-app-on-google-play",
+    "https://www.playlaunch.space/blog/how-to-publish-app-on-google-play-for-free",
     "https://www.playlaunch.space/blog/personal-vs-organization-play-console-account",
     "https://www.playlaunch.space/blog/play-store-aso-checklist",
     "https://www.playlaunch.space/blog/transfer-app-between-play-console-accounts",
@@ -32,6 +36,7 @@
     "https://www.playlaunch.space/tech/android-app-bundle-target-api-signing-guide",
     "https://www.playlaunch.space/tech/google-play-closed-testing-setup-troubleshooting",
     "https://www.playlaunch.space/tech/google-play-data-safety-form-guide",
+    "https://www.playlaunch.space/tech/publish-app-on-play-store-in-24-hours-reality",
     "https://www.playlaunch.space/tech/update-targetsdk-to-api-36-android-16"
   ]
 }
