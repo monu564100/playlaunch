@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T13:27:20.951452+00:00",
+  "generated_at": "2026-12-16T13:59:43.986047+00:00",
   "sitemap_url": "https://www.playlaunch.space/sitemap.xml",
-  "total_urls": 35,
+  "total_urls": 39,
   "urls": [
     "https://www.playlaunch.space/",
     "https://www.playlaunch.space/services",
@@ -19,6 +19,7 @@
     "https://www.playlaunch.space/blog/choose-app-publishing-service-india",
     "https://www.playlaunch.space/blog/convert-website-to-android-app-google-play",
     "https://www.playlaunch.space/blog/google-play-app-rejection-reasons",
+    "https://www.playlaunch.space/blog/google-play-console-account-price-india-registration",
     "https://www.playlaunch.space/blog/google-play-production-access-rejected-fixes",
     "https://www.playlaunch.space/blog/how-long-does-google-play-review-take",
     "https://www.playlaunch.space/blog/how-play-console-app-transfer-works",
@@ -26,6 +27,7 @@
     "https://www.playlaunch.space/blog/how-to-make-app-live-on-play-store",
     "https://www.playlaunch.space/blog/how-to-publish-an-app-on-google-play",
     "https://www.playlaunch.space/blog/how-to-publish-app-on-google-play-for-free",
+    "https://www.playlaunch.space/blog/how-to-upload-app-on-google-play-store-console",
     "https://www.playlaunch.space/blog/personal-vs-organization-play-console-account",
     "https://www.playlaunch.space/blog/play-store-aso-checklist",
     "https://www.playlaunch.space/blog/transfer-app-between-play-console-accounts",
@@ -34,9 +36,11 @@
     "https://www.playlaunch.space/news/google-play-requires-android-16-api-36",
     "https://www.playlaunch.space/news/google-play-testing-requirements-personal-vs-organization",
     "https://www.playlaunch.space/tech/android-app-bundle-target-api-signing-guide",
+    "https://www.playlaunch.space/tech/google-admob-play-console-setup-policy-guide",
     "https://www.playlaunch.space/tech/google-play-closed-testing-setup-troubleshooting",
     "https://www.playlaunch.space/tech/google-play-data-safety-form-guide",
     "https://www.playlaunch.space/tech/publish-app-on-play-store-in-24-hours-reality",
+    "https://www.playlaunch.space/tech/publish-supabase-ai-built-android-app-google-play",
     "https://www.playlaunch.space/tech/update-targetsdk-to-api-36-android-16"
   ]
 }

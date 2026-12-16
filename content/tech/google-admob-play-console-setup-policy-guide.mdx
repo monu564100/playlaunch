@@ -1,0 +1,121 @@
+---
+title: "Google AdMob + Play Console Setup, app-ads.txt & Policy Guide"
+metaTitle: "Google AdMob + Play Console: app-ads.txt & Policy Fix"
+description: "Fix Google AdMob Play Console issues cleanly: publish app-ads.txt, declare AD_ID & Data Safety disclosures, prevent interstitial bans & keep revenue."
+slug: google-admob-play-console-setup-policy-guide
+primaryKeyword: google admob play console setup
+secondaryKeywords:
+  - google play console admob linking
+  - app-ads.txt play console verification
+  - admob data safety ad_id declaration
+  - admob policy rejection google play
+category: Technical Compliance
+tags:
+  - Google AdMob
+  - Play Console
+  - app-ads.txt
+  - Data Safety
+datePublished: "2026-12-16"
+dateModified: "2026-12-16"
+author: PlayLaunch Editorial Team
+heroImage: /images/blog/google-admob-play-console-setup-policy-guide-960.webp
+imageCredit: PlayLaunch Studio Graphic
+imageSourceUrl: https://www.playlaunch.space/tech/google-admob-play-console-setup-policy-guide
+pillar: play-store-policy-compliance
+sources:
+  - title: Ads policy — Google Play Developer Program Policy
+    url: https://support.google.com/googleplay/android-developer/answer/9857753
+    publisher: Google Play Console Help
+  - title: Advertising ID (AD_ID) declaration guidance
+    url: https://support.google.com/googleplay/android-developer/answer/6048248
+    publisher: Google Play Console Help
+  - title: Set up an app-ads.txt file for your app — AdMob Help
+    url: https://support.google.com/admob/answer/9363762
+    publisher: Google AdMob Help
+faqs:
+  - question: Does linking Google AdMob automatically approve my app on Google Play Console?
+    answer: No. Linking your AdMob App ID and uploading app-ads.txt strictly connects AdMob crawling and store verification. You must still declare 'Contains ads = Yes' inside App Content, disclose AD_ID permission on API 33+, match AdMob SDK telemetry in Data Safety, and follow Better Ads placement rules.
+  - question: Where must app-ads.txt be hosted for AdMob + Play Console crawlers to verify it?
+    answer: AdMob crawlers inspect the exact root Developer Website domain listed inside your Google Play Console Main Store Listing (such as https://yourdomain.com/app-ads.txt). It must load publicly at HTTP 200 OK with text/plain content and match your exact Google AdMob publisher ID.
+  - question: What happens to AdMob revenue and app-ads.txt when I transfer an app between Play Consoles?
+    answer: AdMob reporting and payouts remain linked to the AdMob publisher account configured inside your build's AdMob App ID. When transferring your app inside Play Console, make sure your receiving console's Store Listing Developer Website keeps hosting the matching app-ads.txt publisher line so ad fill never dips.
+  - question: Why did my app get rejected for AdMob Advertising ID or interstitial placement?
+    answer: Common triggers include targeting child audiences under Families Policy without Google-certified Ad SDK flags, failing to declare com.google.android.gms.permission.AD_ID inside App Content Advertising ID, or displaying full-screen interstitial ads unexpectedly before the app home screen loads cleanly.
+---
+
+## TL;DR
+
+**Google AdMob** monetization trips up hundreds of Indian Android developers inside **Google Play Console** because the AdMob Mobile Ads SDK merges **Advertising ID (`AD_ID`)**, **Device ID telemetry**, and **child-directed compliance flags** automatically into release `.aab` builds. To keep ads filling cleanly and pass Play Store review first try: **declare `"Contains ads: Yes"` inside App Content**, complete the **Advertising ID (`AD_ID`) declaration cleanly**, sync **AdMob SDK data collection in Data Safety**, host a clean root **`app-ads.txt`** matching your Play Console Developer Website, and trigger **interstitial ads strictly at natural screen transitions** ([Better Ads Play rules `answer/9857753`](https://support.google.com/googleplay/android-developer/answer/9857753)).
+
+## The 5-Step AdMob + Play Console Sync Checklist
+
+Every time you bundle `com.google.android.gms:play-services-ads` into Gradle, Flutter (`google_mobile_ads`), or React Native, complete all five steps across AdMob and Play Console together:
+
+| Configuration Step | Where You Set It | Exact Requirement to Avoid Rejection or Revenue Freeze |
+| --- | --- | --- |
+| **1. Contains Ads Declaration** | **Play Console > App content > Ads** | Select *"Yes, my app contains ads"* cleanly (false "No" triggers metadata violation) |
+| **2. Advertising ID (`AD_ID`) Form** | **Play Console > App content > Advertising ID** | Select *"Yes"* + check **Advertising or marketing / Analytics** (`tools:node="remove"` only if stripped) |
+| **3. Data Safety Ad SDK Audit** | **Play Console > App content > Data safety** | Declare **Device or other IDs**, **Approximate location**, and **App interactions** collected/shared by AdMob SDK |
+| **4. Root `app-ads.txt` Hosting** | **Store settings > Website + `/app-ads.txt`** | Publish exact `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0` at root HTTPS domain |
+| **5. AdMob App Store Link** | **AdMob > App settings > App store details** | Search your live Play Store package once published so AdMob enables high-eCPM demand sources |
+
+Need step-by-step verification fixes for each error? Open our [AdMob AD_ID declaration guide](/play-store-fixes/admob-ad-id-permission-api33-36-fix) and [app-ads.txt verification fix](/play-store-fixes/admob-app-ads-txt-not-verified-play).
+
+## Common AdMob Play Store Rejection #1: Disruptive Interstitial Placement
+
+Per [Google Play's Ads policy (`answer/9857753`)](https://support.google.com/googleplay/android-developer/answer/9857753), Google reviewers actively monitor unexpected full-screen ads. **Four UI patterns draw near-instant Play rejections:**
+1. **Cold-Start Splash Traps:** Displaying an interstitial ad *during* app launch before the user sees any real home screen functionality (use strictly compliant `AppOpenAd` limits or post-splash delays cleanly).
+2. **Exit / Back-Button Interception:** Popping a surprise interstitial ad right as the user hits Android Back intending to exit a page cleanly.
+3. **Clickjacking Ad Placement:** Placing AdMob banner containers directly over sticky action buttons, checkout rows, or pagination icons where thumbs mis-tap continuously ([disruptive interstitial fix](/play-store-fixes/ads-policy-interstitial-frequency)).
+4. **Mixed Child Audiences (`Under 13`) Without Certified SDK Tagging:** If **Target audience** includes users under 13, you MUST configure Google Mobile Ads `tagForChildDirectedTreatment(true)` and remove personalized behavioral ad targeting—or narrow your store age audience accurately to 13+ / 18+ if the product isn't kid-targeted ([Families policy conflict guide](/play-store-fixes/families-policy-target-audience)).
+
+## Common AdMob Setup Issue #2: `AD_ID` & `Data Safety` Mismatch
+
+When targeting API 33 through Android 16 (`API 36`), Google requires explicit declaration whenever your merged release manifest contains `com.google.android.gms.permission.AD_ID` ([Advertising ID guidance `answer/6048248`](https://support.google.com/googleplay/android-developer/answer/6048248)):
+
+```xml
+<!-- Merged automatically by play-services-ads; verify inside merged release manifest -->
+<uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+```
+
+Also remember: the Google Mobile Ads SDK collects **Device or other IDs**, **Approximate location (IP-derived)**, and **Diagnostics/App interactions** cleanly in the background. Leaving Play Console **Data safety** set to *"No, we do not collect or share user data"* while bundling AdMob causes immediate Data Safety policy blocks! Verify your full SDK map inside our [section-by-section Data Safety guide](/tech/google-play-data-safety-form-guide).
+
+## Publishing `app-ads.txt` Properly (Even on Custom Domains)
+
+Under [Google AdMob `app-ads.txt` rules (`answer/9363762`)](https://support.google.com/admob/answer/9363762), AdMob crawlers inspect **only the exact domain stored in your Play Console listing's Website URL**. Avoid putting `app-ads.txt` at `/blog/app-ads.txt` or on a generic free Linktree URL you don't control:
+1. Ensure your custom domain (`https://yourdomain.com`) is listed inside **Grow > Store presence > Store settings > Website**.
+2. Deploy one plain text file at `https://yourdomain.com/app-ads.txt` returning `HTTP 200 OK` without cookie banners or Cloudflare JS challenges blocking `Google-AdWords-Express` / `Googlebot`:
+
+```text
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+```
+
+3. Verify inside **AdMob > Apps > View all apps > app-ads.txt** (crawling can take 24–72 hours cleanly after listing live on Google Play).
+
+## Troubleshooting AdMob Policy Holds Before Scaling Ads
+
+Before pushing a live AdMob campaign or enabling paid user acquisition, audit three technical failure patterns that trigger **Ad Serving Limited** warnings or Google Play store rejection loops:
+
+1. **Test Ads (`ca-app-pub-3940256099942544`) vs Live Ad Unit IDs:** Never submit Play Console Pre-Launch testing tracks with your production interstitial IDs left live without adding AdMob Test Device hashes. Pre-Launch automated crawls simulate dozens of taps per minute—inflating invalid traffic flags or even flagging self-clicks before real users install. Swap live IDs cleanly ONLY via release build variants paired with official `RequestConfiguration.Builder().setTestDeviceIds(...)`.
+2. **EU / UK Consent (UMP SDK + GDPR Banner):** When shipping across European territories, Google requires integrating the **Google User Messaging Platform (`UMP`) SDK** so personalized ads obtain clean consent prior to loading AdRequest payloads cleanly inside your Android initialization lifecycle.
+3. **Mediation SDK Hidden Permissions (AppLovin / Unity / Meta):** Adding third-party AdMob mediation adapters pulls external Gradle manifests into your `.aab` that sometimes reintroduce legacy storage or fine-location requests. Inspect merged manifests (`./gradlew :app:processReleaseManifest`) before every release upload so third-party adapters never break your clean permission profile.
+
+## Quick 5-Point AdMob Release Check Before Uploading
+
+- Confirm `Contains ads` is checked **Yes** inside **App content > Ads** and Advertising ID usage matches `AD_ID` inside your merged manifest.
+- Verify `https://yourdomain.com/app-ads.txt` returns **HTTP 200** cleanly without Cloudflare bot verification screens or trailing redirects.
+- Validate Google User Messaging Platform (`UMP`) consent loading cleanly across EU/EEA test simulations cleanly on startup.
+- Verify no interstitial opens prior to main navigation rendering or on hardware Back-button exit interactions cleanly.
+- Double-check **Data safety** includes Device IDs, approximate IP location, and crash diagnostics collected by the Mobile Ads SDK.
+
+## What Happens to AdMob During PlayLaunch Org Publishing & Transfer?
+
+Developers launching through [PlayLaunch's 2–3 day\* Organization publishing service](/play-store-publishing) frequently ask whether AdMob revenue stays 100% theirs:
+- **Yes—use YOUR AdMob App ID inside your `.aab` build from Day 0.** AdMob impressions and payouts flow straight into your own publisher account!
+- When we complete your **under-48-hour\* [Play Console Ownership Transfer](/app-ownership-transfer)** (`answer/6230247`), simply verify that your receiving Play Console **Store settings > Website** continues pointing cleanly to the domain hosting your `app-ads.txt` file ([how console transfers affect AdMob & Firebase](/blog/how-play-console-app-transfer-works)).
+
+Want engineers to audit your AdMob integration, AD_ID declarations, Data Safety form, and `.aab` before uploading—and go live cleanly in 2–3 days\*? [Book on WhatsApp (+91 87896 01387)](https://wa.me/918789601387?text=Hi%20PlayLaunch!%20I%20need%20an%20audit%20for%20my%20AdMob%20Android%20app%20before%20Play%20Store%20launch.).
+
+<ServiceLinks />
+
+*Timelines depend on app readiness and official Google Play review times.*
