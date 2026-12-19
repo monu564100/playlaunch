@@ -7,55 +7,130 @@ import { Reveal } from "@/components/ui/MotionPrimitives";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 export function TestimonialsAndSecuritySection() {
-  const loopItems = [
-    ...siteConfig.testimonials.items,
-    ...siteConfig.testimonials.items,
+  const verifiedItems = siteConfig.testimonials.items.filter(
+    (item) => !("isPlaceholder" in item && item.isPlaceholder)
+  );
+  const loopItems =
+    verifiedItems.length > 0 ? [...verifiedItems, ...verifiedItems] : [];
+
+  const deliveryStandards = [
+    {
+      badge: "Step 01 · Day 0 Audit",
+      title: "Full Pre-Submission Compliance Audit",
+      detail:
+        "Every AAB is inspected for Android 16 (API 36), merged permissions, Data Safety accuracy, and login-wall demo credentials before Console upload.",
+      tag: "Policy Safety",
+    },
+    {
+      badge: "Step 02 · Day 1 ASO",
+      title: "Store-Ready Icon, Banner & Screenshots",
+      detail:
+        "Custom 512x512 icon, 1024x500 feature graphic, annotated 1080p phone frames, and keyword-aligned 80c/4000c Play Store copy included.",
+      tag: "Conversion Assets",
+    },
+    {
+      badge: "Step 03 · 2–3 Days*",
+      title: "Established Org Console Publishing",
+      detail:
+        "Launched cleanly through PlayLaunch's verified organization developer account so compliant releases avoid solo personal testing queues.",
+      tag: "Fast Release*",
+    },
+    {
+      badge: "Step 04 · <48 Hours*",
+      title: "Zero Lock-In Console Ownership Transfer",
+      detail:
+        "Once published and your Play Console is active, full ownership, package ID, store listing, and metrics transfer directly to your account.",
+      tag: "100% Client IP",
+    },
   ];
 
   return (
     <>
-      {/* Testimonials Marquee (Honest Placeholder Slots) */}
-      <section className="section-defer overflow-hidden border-t border-[#E6EAF2] bg-white py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold text-[#5B6577]">
-              {siteConfig.testimonials.eyebrow}
-            </p>
-            <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#0B1220] sm:text-4xl">
-              {siteConfig.testimonials.title}
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#5B6577] sm:text-base">
-              {siteConfig.testimonials.subtitle}
-            </p>
-          </Reveal>
-        </div>
-
-        <div className="marquee-container relative mt-12 w-full overflow-hidden">
-          <div className="marquee-track gap-6 px-4">
-            {loopItems.map((item, idx) => (
-              <article
-                key={`${item.id}-${idx}`}
-                className="card-surface flex w-[320px] shrink-0 flex-col justify-between bg-[#F8FAFC]/70 p-6 sm:w-[370px]"
-              >
-                <div>
-                  <span className="inline-flex items-center rounded-full border border-[#E6EAF2] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#5B6577]">
-                    {item.badge}
-                  </span>
-                  <p className="mt-4 text-sm leading-relaxed text-[#0B1220]">
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
-                </div>
-                <div className="mt-6 border-t border-[#E6EAF2] pt-4">
-                  <p className="text-sm font-bold text-[#0B1220]">
-                    {item.author}
-                  </p>
-                  <p className="text-xs text-[#5B6577]">{item.role}</p>
-                </div>
-              </article>
-            ))}
+      {loopItems.length > 0 ? (
+        <section className="section-defer overflow-hidden border-t border-[#E6EAF2] bg-white py-20 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal className="mx-auto max-w-2xl text-center">
+              <p className="text-sm font-semibold text-[#5B6577]">
+                {siteConfig.testimonials.eyebrow}
+              </p>
+              <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#0B1220] sm:text-4xl">
+                {siteConfig.testimonials.title}
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-[#5B6577] sm:text-base">
+                {siteConfig.testimonials.subtitle}
+              </p>
+            </Reveal>
           </div>
-        </div>
-      </section>
+
+          <div className="marquee-container relative mt-12 w-full overflow-hidden">
+            <div className="marquee-track gap-6 px-4">
+              {loopItems.map((item, idx) => (
+                <article
+                  key={`${item.id}-${idx}`}
+                  className="card-surface flex w-[320px] shrink-0 flex-col justify-between bg-[#F8FAFC]/70 p-6 sm:w-[370px]"
+                >
+                  <div>
+                    <span className="inline-flex items-center rounded-full border border-[#E6EAF2] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#5B6577]">
+                      {item.badge}
+                    </span>
+                    <p className="mt-4 text-sm leading-relaxed text-[#0B1220]">
+                      &ldquo;{item.quote}&rdquo;
+                    </p>
+                  </div>
+                  <div className="mt-6 border-t border-[#E6EAF2] pt-4">
+                    <p className="text-sm font-bold text-[#0B1220]">
+                      {item.author}
+                    </p>
+                    <p className="text-xs text-[#5B6577]">{item.role}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="section-defer border-t border-[#E6EAF2] bg-white py-20 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal className="mx-auto max-w-2xl text-center">
+              <p className="text-sm font-semibold text-[#00754B]">
+                Launch Standards &amp; Service SLA
+              </p>
+              <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#0B1220] sm:text-4xl">
+                Every milestone documented before you pay or ship
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-[#5B6577] sm:text-base">
+                Clear written audit checkpoints, real ASO deliverables, and zero developer account lock-in. Verified public case studies are added only with founder permission.
+              </p>
+            </Reveal>
+
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {deliveryStandards.map((card) => (
+                <article
+                  key={card.badge}
+                  className="card-surface flex flex-col justify-between bg-[#F8FAFC]/70 p-6"
+                >
+                  <div>
+                    <span className="inline-flex items-center rounded-full border border-[#E6EAF2] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#1D56E0]">
+                      {card.badge}
+                    </span>
+                    <h3 className="mt-4 font-heading text-base font-bold text-[#0B1220]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#5B6577]">
+                      {card.detail}
+                    </p>
+                  </div>
+                  <div className="mt-5 border-t border-[#E6EAF2] pt-3">
+                    <span className="text-xs font-semibold text-[#00754B]">
+                      {card.tag}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Security & Ownership Promise */}
       <section className="section-defer border-t border-[#E6EAF2] bg-[#F8FAFC] py-20 sm:py-24">

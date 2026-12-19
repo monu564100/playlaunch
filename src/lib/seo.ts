@@ -23,7 +23,7 @@ export function buildPageMetadata({
   type?: "website" | "article";
   keywords?: string[];
 }): Metadata {
-  const canonicalUrl = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+  const canonicalUrl = path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
 
   return {
     title,
@@ -93,8 +93,12 @@ export function getHomeJsonLd() {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: siteConfig.brand.name,
-      url: SITE_URL,
+      alternateName: ["PlayLaunch India", "playlaunch.space"],
+      disambiguatingDescription:
+        "Independent Google Play app audit, ASO creative design, Organization Play Console publishing, and app ownership transfer service at playlaunch.space (headquartered in Bengaluru, India).",
+      url: `${SITE_URL}/`,
       logo: `${SITE_URL}/images/icon-512.png`,
+      sameAs: ["https://github.com/monu564100/playlaunch"],
       email: siteConfig.brand.email,
       telephone: siteConfig.brand.whatsappNumber,
       areaServed: "Worldwide",
@@ -207,7 +211,7 @@ export function getBreadcrumbJsonLd(
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: item.path === "/" ? SITE_URL : `${SITE_URL}${item.path}`,
+      item: item.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${item.path}`,
     })),
   };
 }

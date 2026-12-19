@@ -42,24 +42,35 @@ function isoDate(val: string | Date): string {
   return d.toISOString();
 }
 
+function staggeredIso(seed: string, windowDays = 16): string {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  const offsetDays = hash % windowDays;
+  const baseMs = Date.UTC(2026, 11, 19, 6, 0, 0); // 2026-12-19T06:00:00Z
+  return new Date(baseMs - offsetDays * 86_400_000).toISOString();
+}
+
 export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem[] {
   const catalog = getProgrammaticCatalog();
+  const todayMod = "2026-12-19T00:00:00.000Z";
   const freshMod = "2026-12-16T00:00:00.000Z";
   const catalogMod = "2026-12-07T00:00:00.000Z";
   const legalMod = "2026-12-02T00:00:00.000Z";
 
   if (partition === "core.xml") {
     const urls: SitemapUrlItem[] = [
-      { url: `${SITE_URL}/`, lastModified: freshMod, changeFrequency: "weekly", priority: 1.0 },
+      { url: `${SITE_URL}/`, lastModified: todayMod, changeFrequency: "weekly", priority: 1.0 },
       { url: `${SITE_URL}/services`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.95 },
-      { url: `${SITE_URL}/sitemap`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
-      { url: `${SITE_URL}/solutions`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/sitemap`, lastModified: todayMod, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/solutions`, lastModified: todayMod, changeFrequency: "weekly", priority: 0.9 },
       { url: `${SITE_URL}/play-store-fixes`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
-      { url: `${SITE_URL}/deploy`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/deploy`, lastModified: todayMod, changeFrequency: "weekly", priority: 0.9 },
       { url: `${SITE_URL}/launch-desk`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
       { url: `${SITE_URL}/aso-for`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
-      { url: `${SITE_URL}/playbooks`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
-      { url: `${SITE_URL}/markets`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/playbooks`, lastModified: todayMod, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/markets`, lastModified: todayMod, changeFrequency: "weekly", priority: 0.9 },
       { url: `${SITE_URL}/compare/testerscommunity-vs-playlaunch`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.92 },
       { url: `${SITE_URL}/compare/testers-community-alternatives`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.92 },
       { url: `${SITE_URL}/app-audit`, lastModified: freshMod, changeFrequency: "monthly", priority: 0.9 },
@@ -68,21 +79,21 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
       { url: `${SITE_URL}/app-ownership-transfer`, lastModified: freshMod, changeFrequency: "monthly", priority: 0.9 },
       ...REGION_CONFIGS.map((r) => ({
         url: `${SITE_URL}/${r.slug}`,
-        lastModified: catalogMod,
+        lastModified: staggeredIso(r.slug, 10),
         changeFrequency: "monthly" as const,
         priority: 0.88,
       })),
       ...CATALOGUE_CATEGORIES.map((c) => ({
         url: `${SITE_URL}/services/${c.slug}`,
-        lastModified: catalogMod,
+        lastModified: todayMod,
         changeFrequency: "monthly" as const,
         priority: 0.85,
       })),
       { url: `${SITE_URL}/about-the-team`, lastModified: catalogMod, changeFrequency: "monthly", priority: 0.6 },
       { url: `${SITE_URL}/editorial-policy`, lastModified: catalogMod, changeFrequency: "monthly", priority: 0.6 },
-      { url: `${SITE_URL}/privacy-policy`, lastModified: legalMod, changeFrequency: "yearly", priority: 0.3 },
+      { url: `${SITE_URL}/privacy-policy`, lastModified: todayMod, changeFrequency: "yearly", priority: 0.3 },
       { url: `${SITE_URL}/terms`, lastModified: legalMod, changeFrequency: "yearly", priority: 0.3 },
-      { url: `${SITE_URL}/refund-policy`, lastModified: legalMod, changeFrequency: "yearly", priority: 0.3 },
+      { url: `${SITE_URL}/refund-policy`, lastModified: todayMod, changeFrequency: "yearly", priority: 0.3 },
     ];
 
     const sections: ContentSection[] = ["blog", "news", "tech"];
@@ -110,24 +121,6 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
         });
       }
 
-      for (const cat of getCategoriesForSection(section)) {
-        urls.push({
-          url: `${SITE_URL}/${section}/category/${cat.slug}`,
-          lastModified: latestMod,
-          changeFrequency: "weekly",
-          priority: 0.65,
-        });
-      }
-
-      for (const tag of getTagsForSection(section)) {
-        urls.push({
-          url: `${SITE_URL}/${section}/tag/${tag.slug}`,
-          lastModified: latestMod,
-          changeFrequency: "weekly",
-          priority: 0.55,
-        });
-      }
-
       for (const post of articles) {
         urls.push({
           url: `${SITE_URL}/${section}/${post.slug}`,
@@ -144,7 +137,7 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
   if (partition === "solutions.xml") {
     return catalog.byKind.solutions.map((p) => ({
       url: `${SITE_URL}${p.path}`,
-      lastModified: freshMod,
+      lastModified: staggeredIso(p.path, 14),
       changeFrequency: "monthly" as const,
       priority: 0.78,
     }));
@@ -158,7 +151,7 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
       ...catalog.byKind["aso-for"],
     ].map((p) => ({
       url: `${SITE_URL}${p.path}`,
-      lastModified: freshMod,
+      lastModified: staggeredIso(p.path, 14),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     }));
@@ -167,7 +160,7 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
   if (partition === "playbooks.xml") {
     return catalog.byKind.playbooks.map((p) => ({
       url: `${SITE_URL}${p.path}`,
-      lastModified: freshMod,
+      lastModified: staggeredIso(p.path, 14),
       changeFrequency: "monthly" as const,
       priority: 0.75,
     }));
@@ -175,7 +168,7 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
 
   return catalog.byKind.markets.map((p) => ({
     url: `${SITE_URL}${p.path}`,
-    lastModified: freshMod,
+    lastModified: staggeredIso(p.path, 14),
     changeFrequency: "monthly" as const,
     priority: 0.75,
   }));

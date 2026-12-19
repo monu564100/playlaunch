@@ -187,7 +187,7 @@ export default function HtmlSitemapPage() {
               </div>
             </div>
 
-            {/* All 7 Programmatic Taxonomies */}
+            {/* All 7 Programmatic Taxonomies (Featured Preview + Hub Directory Links) */}
             {sections.map((sec) => (
               <div key={sec.hub} className="rounded-[24px] border border-[#E6EAF2] bg-white p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6EAF2] pb-4">
@@ -196,11 +196,11 @@ export default function HtmlSitemapPage() {
                     <span>{sec.title} ({sec.items.length})</span>
                   </h2>
                   <Link href={sec.hub} className="text-xs font-bold text-[#1D56E0] hover:underline">
-                    Open {sec.hub} Hub →
+                    Browse all {sec.items.length} guides in {sec.hub} →
                   </Link>
                 </div>
                 <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                  {sec.items.map((item) => (
+                  {sec.items.slice(0, 12).map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}

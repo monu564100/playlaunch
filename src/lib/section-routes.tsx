@@ -24,9 +24,11 @@ export function buildSectionIndexMetadata(
 ): Metadata {
   const meta = SECTION_META[section];
   const suffix = pageNum > 1 ? ` — Page ${pageNum}` : "";
+  const description =
+    pageNum > 1 ? `Page ${pageNum}: ${meta.description}` : meta.description;
   return buildPageMetadata({
     title: `${meta.title}${suffix}`,
-    description: meta.description,
+    description,
     path: pageNum > 1 ? `/${section}/page/${pageNum}` : `/${section}`,
   });
 }
@@ -83,11 +85,22 @@ export function buildCategoryMetadata(
     (c) => c.slug === categorySlug
   );
   const label = cat?.name ?? categorySlug;
-  return buildPageMetadata({
+  const base = buildPageMetadata({
     title: `${label} | PlayLaunch ${meta.shortTitle}`,
     description: `Browse ${label} articles and guides in PlayLaunch ${meta.shortTitle}.`,
     path: `/${section}/category/${categorySlug}`,
   });
+  return {
+    ...base,
+    robots: {
+      index: false,
+      follow: true,
+      googleBot: {
+        index: false,
+        follow: true,
+      },
+    },
+  };
 }
 
 export function renderCategoryArchive(
@@ -122,11 +135,22 @@ export function buildTagMetadata(
   const meta = SECTION_META[section];
   const tag = getTagsForSection(section).find((t) => t.slug === tagSlug);
   const label = tag?.name ?? tagSlug;
-  return buildPageMetadata({
+  const base = buildPageMetadata({
     title: `#${label} | PlayLaunch ${meta.shortTitle}`,
     description: `Articles tagged with ${label} in PlayLaunch ${meta.shortTitle}.`,
     path: `/${section}/tag/${tagSlug}`,
   });
+  return {
+    ...base,
+    robots: {
+      index: false,
+      follow: true,
+      googleBot: {
+        index: false,
+        follow: true,
+      },
+    },
+  };
 }
 
 export function renderTagArchive(section: ContentSection, tagSlug: string) {

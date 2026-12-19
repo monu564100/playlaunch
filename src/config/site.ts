@@ -1060,7 +1060,7 @@ export const siteConfig = {
       },
       {
         heading: "4. Data Retention & Deletion",
-        body: "Upon completion of ownership transfer or upon written request via our official support email (hello@playlaunch.space — update in src/config/site.ts), temporary build artifacts and review credentials are removed from working directories.",
+        body: "Upon completion of ownership transfer or upon written request via our official support email (hello@playlaunch.space), temporary build artifacts and review credentials are removed from working directories.",
       },
     ],
     terms: [
@@ -1088,7 +1088,7 @@ export const siteConfig = {
       },
       {
         heading: "2. Milestone-Based Refund Eligibility",
-        body: "TODO: Customize your exact refund percentages and window (e.g., full/partial refund before ASO creative production or submission begins, non-refundable once bespoke ASO graphics are delivered or Play Store review is initiated). Update this clause in src/config/site.ts before launch.",
+        body: "Prepaid project fees are 100% refundable if cancelled before Day 0 App Audit review or ASO design work starts. If our initial audit identifies a Google Play policy blocker that cannot be remediated before store upload, unused publishing and ownership transfer milestones are refunded or credited toward fixes at your choice. Once bespoke ASO creatives have been delivered or a release has been submitted for Google Play review, completed milestone work is non-refundable. Third-party Google Play registration fees ($25), external hosting, or domain charges are billed separately by their providers.",
       },
       {
         heading: "3. How to Request Support or Review",

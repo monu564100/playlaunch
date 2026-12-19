@@ -253,7 +253,15 @@ export function getSectionDirectory(section: ContentSection): string {
   return path.join(CONTENT_ROOT, section);
 }
 
+const _sectionCache = new Map<ContentSection, ArticleRecord[]>();
+let _allSummariesCache: ArticleSummary[] | null = null;
+
 export function getArticlesForSection(section: ContentSection): ArticleRecord[] {
+  if (process.env.NODE_ENV === "production") {
+    const cached = _sectionCache.get(section);
+    if (cached) return cached;
+  }
+
   const dir = getSectionDirectory(section);
   if (!fs.existsSync(dir)) return [];
 
@@ -288,11 +296,16 @@ export function getArticlesForSection(section: ContentSection): ArticleRecord[] 
     };
   });
 
-  return records.sort((a, b) => {
+  const sorted = records.sort((a, b) => {
     const da = new Date(a.datePublished).getTime();
     const db = new Date(b.datePublished).getTime();
     return db - da;
   });
+
+  if (process.env.NODE_ENV === "production") {
+    _sectionCache.set(section, sorted);
+  }
+  return sorted;
 }
 
 export function getArticleBySlug(
@@ -304,8 +317,12 @@ export function getArticleBySlug(
 }
 
 export function getAllArticleSummaries(): ArticleSummary[] {
+  if (process.env.NODE_ENV === "production" && _allSummariesCache) {
+    return _allSummariesCache;
+  }
+
   const sections: ContentSection[] = ["blog", "news", "tech"];
-  return sections
+  const result = sections
     .flatMap((sec) =>
       getArticlesForSection(sec).map((record) => {
         const { content, headings, ...summary } = record;
@@ -319,6 +336,11 @@ export function getAllArticleSummaries(): ArticleSummary[] {
         new Date(b.datePublished).getTime() -
         new Date(a.datePublished).getTime()
     );
+
+  if (process.env.NODE_ENV === "production") {
+    _allSummariesCache = result;
+  }
+  return result;
 }
 
 export function paginateArticles<T>(

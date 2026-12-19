@@ -1,0 +1,135 @@
+---
+title: "Google Play Policy Changes 2027: Pre-Launch App Audit Checklist"
+metaTitle: "Google Play Policy Changes 2027: Developer Audit Guide"
+description: "Prepare for 2027 Google Play rules: Jan 2027 permission deadlines, April 2027 adaptive foldable baseline, API 37 prep, and Data Safety checks."
+slug: google-play-policy-changes-2027-checklist
+primaryKeyword: Google Play policy changes 2027
+secondaryKeywords:
+  - Google Play compliance 2027
+  - Android 17 API 37 Play Store policy
+  - Google Play adaptive ready Tier 3 April 2027
+  - Play Store permissions audit 2027
+category: Policy & Compliance
+tags:
+  - Google Play 2027
+  - Policy Updates
+  - App Audit
+  - API 37
+  - Data Safety
+datePublished: "2026-12-19"
+dateModified: "2026-12-19"
+author: PlayLaunch Editorial Team
+heroImage: /images/blog/google-play-policy-changes-2027-checklist-960.webp
+imageCredit: PlayLaunch Studio Graphic
+imageSourceUrl: https://www.playlaunch.space/blog/google-play-policy-changes-2027-checklist
+pillar: publish-app-on-google-play
+sources:
+  - title: Meet Google Play's target API level requirement
+    url: https://developer.android.com/google/play/requirements/target-sdk
+    publisher: Android Developers
+  - title: Large screen app quality guidelines
+    url: https://developer.android.com/docs/quality-guidelines/large-screen-app-quality
+    publisher: Android Developers
+  - title: Provide information for Google Play's Data safety section — Play Console Help
+    url: https://support.google.com/googleplay/android-developer/answer/10787469
+    publisher: Google Play Console Help
+faqs:
+  - question: "What is changing for Android developers on Google Play in January and April 2027?"
+    answer: "Two concrete compliance dates hit early 2027: January 27, 2027 removes certain sensitive call/SMS permission exceptions (such as READ_CALL_LOG for simple verification), and April 2027 enforces Google's Tier 3 Adaptive Ready baseline plus at least 3 dedicated foldable screenshots for new apps and updates."
+  - question: "When is Android 17 (API level 37) required on Google Play?"
+    answer: "Google's scheduled annual target API cycle mandates Android 17 (API level 37) starting in August 2027 for new app releases and updates, following Android 16 (API 36) enforcement in 2026."
+  - question: "What happens to an existing published app if I ignore April 2027 adaptive requirements?"
+    answer: "Live apps remain downloadable for existing users temporarily, but any attempt to push a bug fix, security patch, or feature update in Play Console will be blocked until the build complies with Tier 3 adaptive app quality and foldable screenshot mandates."
+  - question: "How can I verify my merged AndroidManifest and Data Safety compliance before review?"
+    answer: "Inspect build/outputs/logs/manifest-merger-release-report.txt, test resizable multi-window behavior on emulators/foldables, cross-check every SDK inside Data Safety, or book an upfront PlayLaunch App Audit before hitting Send for review."
+---
+
+## TL;DR
+
+Navigating **Google Play policy changes 2027** requires more than swapping one version number in Gradle. Across 2027, Google Play couples strict permission tightening (**January 27, 2027** exception removals), **April 2027 Tier 3 Adaptive Ready large-screen & foldable screenshot enforcement**, and the scheduled **August 2027 Android 17 (API 37)** target bump alongside relentless automated Data Safety and Developer Verification enforcement. Use this engineer-tested compliance checklist—or book a pre-submission [PlayLaunch App Audit](/app-audit) to catch policy traps on Day 0 before Play Console rejects your release.
+
+## 1. January 27, 2027 Sensitive Permissions Audit
+
+For years, some consumer apps relied on broad permission declarations or exception workarounds around call logs and SMS for user verification. Effective **January 27, 2027**, Google Play removes legacy verification exceptions like using `READ_CALL_LOG` strictly for phone number verification.
+
+Before uploading any release in 2027:
+
+1. **Generate the Merged Manifest Report**: Never inspect only your handwritten `AndroidManifest.xml`. Open `build/outputs/logs/manifest-merger-release-report.txt` and search for:
+   - `READ_CALL_LOG` / `READ_SMS` / `RECEIVE_SMS` (replace OTP auto-fill with Google's **SMS Retriever API** or **SMS User Consent API**—neither needs risky `READ_SMS` permission!)
+   - `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO` (use Android's **Photo Picker** instead of persistent gallery read permissions for profile photos or document uploads)
+   - `ACCESS_BACKGROUND_LOCATION` (remove unless your core active navigation/geofencing workflow satisfies Google's prominent disclosure + background video declaration review)
+   - `QUERY_ALL_PACKAGES` (remove and replace with narrow `<queries>` package visibility tags)
+2. **Audit Third-Party SDK Baggage**: Older Firebase, analytics, ad mediation, or payment wrappers frequently inject manifest permissions silently during Gradle sync. Remove stale dependencies or apply `tools:node="remove"` explicitly in your manifest after testing runtime fallback.
+
+## 2. April 2027: Tier 3 ("Adaptive Ready") & Foldable Screenshots
+
+Starting **April 2027**, large-screen and foldable support moves from optional bonus polish into an enforced Play Store submission gate for both new apps and updates:
+
+- **Tier 3 Large-Screen Baseline**: Your UI must utilize available display space smoothly without harsh portrait orientation locks, cropped modals, or stretched single-column cards on tablets and unfolded screens.
+- **Configuration Change & State Preservation**: Folding, unfolding, resizing into split-screen multi-window mode, or rotating must **preserve scroll positions, live form/checkout inputs, and active video/audio playback** without resetting the screen back to an empty initial state.
+- **Minimum 3 Dedicated Foldable Screenshots**: Play Console opened foldable screenshot upload slots in November 2026. Beginning April 2027, include at least **3 crisp foldable previews** alongside phone captures—or risk update blocks. (PlayLaunch builds all foldable & phone previews inside our [Day 1 ASO Assets sprint](/aso-assets).)
+
+<Callout title="Update blocks stop emergency hotfixes">
+Even if your app passed review in 2025 or 2026, trying to ship an emergency payment bug fix after April 2027 will fail submission unless your listing and binary meet Tier 3 adaptive and foldable screenshot gates.
+</Callout>
+
+## 3. Data Safety, Account Deletion & Privacy Policy Parity
+
+Static & dynamic Play Store scanners inspect outbound SDK traffic alongside your **Data safety** answers. Verify five high-risk compliance rules:
+
+| Audit Check | Common 2027 Trap | Required Fix Before Submission |
+| --- | --- | --- |
+| **SDK Telemetry Disclosure** | Developer selects *"No user data collected"* while shipping Crashlytics, Firebase, Meta, or AdMob | Audit outbound traffic and declare **Device IDs, App interactions, Crash logs, Diagnostics** accurately |
+| **Account Deletion URL** | In-app delete option exists, or only web email instructions exist, missing one half | Implement **both** instant/queued in-app deletion AND a public HTTPS web deletion page (`200 OK`) |
+| **Reviewer App Access** | Live SMS OTP blocks Google testers on screen #1 | Add permanent email+password demo account or static OTP test credential under **Policy → App access** |
+| **AI Generated Content (UGC)** | AI chat/image generator apps ship without prompt safety controls | Add one-tap **Report / Flag AI output** buttons + clear AI content policy inside app |
+| **Physical vs Digital Payments** | App sells digital coins, courses, or AI unlocks via external checkout without Play Billing compliance | Verify Google Play Payments compliance per category & market before choosing checkout SDKs |
+
+Already got hit by one of these notices? Search exact console error phrasing in our [Play Store Policy Fix Directory](/play-store-fixes) or check [Why Was My App Rejected? 12 Reasons & Fixes](/blog/google-play-app-rejection-reasons).
+
+## 4. August 2027 Prep: Android 17 (API 37) Migration
+
+Even in early 2027, smart engineering teams test **targetSdk 37** in a staging branch well before Google Play's scheduled **August 2027** deadline:
+
+- Check Expo, Flutter, React Native, or Capacitor dependency compatibility with Android 17 SDKs early so native Gradle builds don't break right before deadline week.
+- Remember that API 36 already tightened **predictive back navigation** and **edge-to-edge inset handling**; test bottom sheets and floating buttons on Android 16+ system bars so navigation controls never collide with gesture bars.
+- Maintain strict `targetSdk = 36` minimum today while verifying **Android 17** builds cleanly on CI. See our technical [targetSdk Migration Checklist](/tech/update-targetsdk-to-api-36-android-16).
+
+## 5. Developer Account Verification & Package Registration
+
+Alongside app-level checks, Google continues tightening ecosystem identity rules: verified **D-U-N-S** organization verification, valid government identity for personal consoles, **12-tester / 14-day closed testing** on post–Nov 13, 2023 personal accounts, and verified receiving consoles before executing official **App Ownership Transfers**. Plan verification early so an unverified account never freezes a release or transfer window.
+
+## 6. How to Rescue an App Rejected Under 2027 Play Policies
+
+If Play Console already returned `App status: Rejected` or blocked a production track update, do **not** blind-resubmit the identical bundle. Resubmitting unchanged code often invites stricter account enforcement flags:
+
+1. **Read the Exact Policy Email & Timestamp**: Locate the specific clause inside **Monitor and improve → Policy and programs → Policy status**, noting whether the failure came from binary manifest code, dynamic network behavior, Data Safety mismatch, or store metadata.
+2. **Fix Both Code and Form Together**: If the reviewer flagged location telemetry inside an SDK, update Gradle / manifest declarations, bump `versionCode`, AND sync your **Data safety** form in the same submission cycle.
+3. **Document Fixed Reviewer Credentials**: Include an explicit screenshot path and updated test credentials in **App access** before resubmitting.
+4. **Prevent Future Suspension Risk**: Multiple repeated policy rejections on a personal account harm developer standing; run a second clean pre-submission inspection through our [PlayLaunch App Audit team](/app-audit) when recovering a flagged release.
+
+<ServiceLinks />
+
+## Full 2027 Pre-Submission Policy Audit Checklist
+
+- [ ] **Manifest Merger Clean**: Zero unapproved `READ_CALL_LOG`, `READ_SMS`, `QUERY_ALL_PACKAGES`, or `ACCESS_BACKGROUND_LOCATION`
+- [ ] **Target API Compliant**: `targetSdk = 36` live now; Android 17 (**API 37**) upgrade tested before August 2027
+- [ ] **Adaptive Ready (Tier 3)**: Smooth responsive resizing + preserved state across fold/unfold/rotation ahead of April 2027
+- [ ] **Foldable Screenshots**: Minimum 3 foldable captures prepared alongside 4+ phone ASO screenshots
+- [ ] **Data Safety Exact**: 100% parity with Firebase, analytics, payments, push, and ad SDK telemetry
+- [ ] **Account Deletion + Privacy**: Both HTTPS URLs return `200 OK` without login walls
+- [ ] **Reviewer Credentials Live**: Zero OTP or paywall dead-ends for Google review testers
+
+## Let PlayLaunch Audit & Ship Your App Cleanly
+
+Don't burn weeks decoding automated Google Play policy warnings alone. Book a focused under-30-minute call on WhatsApp: our team runs a full **Day 0 App Audit**, builds your **phone + foldable ASO asset kit**, publishes live via our established Organization Console targeting **2–3 days\***, and completes official **ownership transfer in under 48 hours\***.
+
+[Book Your App Audit & Launch Call on WhatsApp (+91 87896 01387)](https://wa.me/918789601387?text=Hi%20PlayLaunch!%20I%20read%20your%202027%20Google%20Play%20policy%20audit%20guide%20and%20want%20to%20audit%20my%20app.)
+
+*\*Timelines depend on app readiness and Google review queues. PlayLaunch is an independent service and is not affiliated with Google LLC.*
+
+## Sources
+
+- [Meet Google Play's target API level requirement — Android Developers](https://developer.android.com/google/play/requirements/target-sdk)
+- [Large screen app quality guidelines — Android Developers](https://developer.android.com/docs/quality-guidelines/large-screen-app-quality)
+- [Provide information for Google Play's Data safety section — Play Console Help](https://support.google.com/googleplay/android-developer/answer/10787469)

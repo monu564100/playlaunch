@@ -509,9 +509,9 @@ export function getRegionBySlug(slug: string): RegionConfig | undefined {
 
 export function getRegionalHreflangCluster(): Record<string, string> {
   const cluster: Record<string, string> = {
-    "en-IN": SITE_URL,
-    en: SITE_URL,
-    "x-default": SITE_URL,
+    "en-IN": `${SITE_URL}/`,
+    en: `${SITE_URL}/`,
+    "x-default": `${SITE_URL}/`,
   };
   for (const r of REGION_CONFIGS) {
     cluster[r.hreflang] = `${SITE_URL}/${r.slug}`;

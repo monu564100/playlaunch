@@ -51,11 +51,21 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  experimental: {
+    staticGenerationRetryCount: 1,
+    staticGenerationMaxConcurrency: 4,
+    staticGenerationMinPagesPerWorker: 320,
+  },
   async redirects() {
     return [
       {
         source: "/blog/aso-checklist-new-android-apps",
         destination: "/blog/play-store-aso-checklist",
+        permanent: true,
+      },
+      {
+        source: "/sitemaps/:slug*",
+        destination: "/sitemap.xml",
         permanent: true,
       },
     ];

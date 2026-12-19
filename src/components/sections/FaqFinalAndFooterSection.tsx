@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Mail, MessageCircle } from "lucide-react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
@@ -178,6 +178,14 @@ export function Footer() {
                 >
                   {siteConfig.brand.email}
                 </a>
+                <a
+                  href="https://github.com/monu564100/playlaunch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-[#5B6577] transition-colors hover:text-[#0B1220]"
+                >
+                  GitHub · playlaunch
+                </a>
               </div>
               <p className="text-xs text-[#5B6577]">
                 {siteConfig.brand.locationNote}
@@ -222,11 +230,25 @@ export function Footer() {
 
 export function FloatingWhatsApp() {
   const href = buildWhatsAppUrl(siteConfig.whatsappMessages.floating);
+  const [showFab, setShowFab] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowFab(window.scrollY > 360);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
       {/* Desktop Floating Bottom-Right CTA + Hover/Focus Tooltip */}
-      <div className="group fixed right-5 bottom-5 z-40 hidden items-center gap-3 sm:flex">
+      <div
+        className={`group fixed right-5 bottom-5 z-40 hidden items-center gap-3 transition-all duration-300 sm:flex ${
+          showFab
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-3 opacity-0"
+        }`}
+      >
         <span className="pointer-events-none rounded-xl border border-[#E6EAF2] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1220] opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
           Reply in minutes
         </span>

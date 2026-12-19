@@ -39,9 +39,11 @@ const TRACK_TABS: Array<{ id: TrackFilter; label: string }> = [
 export function ServiceCatalogueClient({
   initialCategorySlug,
   hidePublicPackages = false,
+  categoryOnlyMode = false,
 }: {
   initialCategorySlug?: string;
   hidePublicPackages?: boolean;
+  categoryOnlyMode?: boolean;
 }) {
   const defaultCategory =
     CATALOGUE_CATEGORIES.find((c) => c.slug === initialCategorySlug) ??
@@ -60,9 +62,7 @@ export function ServiceCatalogueClient({
     "whatsapp-integration",
   ]);
   const [selectedOps, setSelectedOps] = useState<string[]>([]);
-  const [showAllCategories, setShowAllCategories] = useState<boolean>(
-    Boolean(initialCategorySlug)
-  );
+  const [showAllCategories, setShowAllCategories] = useState<boolean>(false);
 
   const calculatorRef = useRef<HTMLDivElement | null>(null);
 
@@ -306,7 +306,9 @@ export function ServiceCatalogueClient({
               id="calculator-heading"
               className="mt-2.5 font-heading text-2xl font-extrabold tracking-tight text-[#0B1220] sm:text-3xl"
             >
-              Configure Your Website or App &amp; Get an Instant INR Estimate
+              {categoryOnlyMode
+                ? `Configure Your ${activeCategory.shortTitle} Solution & Estimate INR Scope`
+                : "Configure Your Website or App & Get an Instant INR Estimate"}
             </h2>
           </div>
         </div>
@@ -315,33 +317,44 @@ export function ServiceCatalogueClient({
           {/* Left Configuration Column */}
           <div className="space-y-6 lg:col-span-7">
             <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="calc-category"
-                  className="block text-xs font-semibold text-[#0B1220]"
-                >
-                  1. Service Category
-                </label>
-                <select
-                  id="calc-category"
-                  value={activeCategory.slug}
-                  onChange={(e) => {
-                    const nextCat =
-                      CATALOGUE_CATEGORIES.find(
-                        (c) => c.slug === e.target.value
-                      ) ?? CATALOGUE_CATEGORIES[0];
-                    setSelectedCategorySlug(nextCat.slug);
-                    setSelectedServiceId(nextCat.items[0].id);
-                  }}
-                  className="mt-1.5 w-full rounded-xl border border-[#E6EAF2] bg-white px-3.5 py-2.5 text-sm font-medium text-[#0B1220] focus:border-[#2F6BFF] focus:outline-none"
-                >
-                  {CATALOGUE_CATEGORIES.map((c) => (
-                    <option key={c.slug} value={c.slug}>
-                      {c.code}: {c.title}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {categoryOnlyMode ? (
+                <div>
+                  <span className="block text-xs font-semibold text-[#0B1220]">
+                    1. Active Service Track
+                  </span>
+                  <div className="mt-1.5 rounded-xl border border-[#E6EAF2] bg-white px-3.5 py-2.5 text-sm font-semibold text-[#0B1220]">
+                    {activeCategory.code}: {activeCategory.title}
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <label
+                    htmlFor="calc-category"
+                    className="block text-xs font-semibold text-[#0B1220]"
+                  >
+                    1. Service Category
+                  </label>
+                  <select
+                    id="calc-category"
+                    value={activeCategory.slug}
+                    onChange={(e) => {
+                      const nextCat =
+                        CATALOGUE_CATEGORIES.find(
+                          (c) => c.slug === e.target.value
+                        ) ?? CATALOGUE_CATEGORIES[0];
+                      setSelectedCategorySlug(nextCat.slug);
+                      setSelectedServiceId(nextCat.items[0].id);
+                    }}
+                    className="mt-1.5 w-full rounded-xl border border-[#E6EAF2] bg-white px-3.5 py-2.5 text-sm font-medium text-[#0B1220] focus:border-[#2F6BFF] focus:outline-none"
+                  >
+                    {CATALOGUE_CATEGORIES.map((c) => (
+                      <option key={c.slug} value={c.slug}>
+                        {c.code}: {c.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               <div>
                 <label
@@ -434,7 +447,7 @@ export function ServiceCatalogueClient({
                       key={addon.id}
                       type="button"
                       onClick={() => toggleAddon(addon.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                      className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-medium transition-colors ${
                         active
                           ? "border-[#00C07F] bg-[#ECFDF5] text-[#00754B]"
                           : "border-[#E6EAF2] bg-white text-[#5B6577] hover:border-[#CBD5E1]"
@@ -464,7 +477,7 @@ export function ServiceCatalogueClient({
                       key={ops.id}
                       type="button"
                       onClick={() => toggleOps(ops.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                      className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-medium transition-colors ${
                         active
                           ? "border-[#2F6BFF] bg-[#EFF6FF] text-[#1D56E0]"
                           : "border-[#E6EAF2] bg-white text-[#5B6577] hover:border-[#CBD5E1]"
@@ -612,14 +625,24 @@ export function ServiceCatalogueClient({
           </div>
 
           {initialCategorySlug && !showAllCategories ? (
-            <button
-              type="button"
-              onClick={() => setShowAllCategories(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6EAF2] bg-white px-4 py-2 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]"
-            >
-              Browse All 15 Categories
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
+            categoryOnlyMode ? (
+              <Link
+                href="/services#master-catalogue-heading"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#E6EAF2] bg-white px-4 py-2 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]"
+              >
+                Explore All 15 Categories
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowAllCategories(true)}
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#E6EAF2] bg-white px-4 py-2 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]"
+              >
+                Browse All 15 Categories
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            )
           ) : (
             <div className="relative w-full sm:w-72">
               <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5B6577]" />
@@ -645,7 +668,7 @@ export function ServiceCatalogueClient({
                   key={tab.id}
                   type="button"
                   onClick={() => setTrackFilter(tab.id)}
-                  className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[38px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                     active
                       ? "border-[#0B1220] bg-[#0B1220] text-white"
                       : "border-[#E6EAF2] bg-white text-[#5B6577] hover:border-[#CBD5E1]"
@@ -778,78 +801,117 @@ export function ServiceCatalogueClient({
         </div>
       </section>
 
-      {/* Low Budget vs Mid-Range vs Advanced Scope Matrix */}
-      <section aria-labelledby="scope-comparison-heading">
-        <h2
-          id="scope-comparison-heading"
-          className="font-heading text-2xl font-extrabold tracking-tight text-[#0B1220] sm:text-3xl"
+      {categoryOnlyMode ? (
+        <section
+          aria-labelledby="category-scope-link-heading"
+          className="rounded-[24px] border border-[#E6EAF2] bg-[#F8FAFC] p-6 sm:p-8"
         >
-          What Low Budget, Mid-Range &amp; Advanced Actually Include
-        </h2>
-        <p className="mt-1.5 max-w-2xl text-sm text-[#5B6577]">
-          Clear scope boundaries keep pricing affordable through reusable
-          templates and modular engineering—so expectations stay 100% aligned.
-        </p>
-
-        <div className="mt-6 overflow-x-auto rounded-[24px] border border-[#E6EAF2] bg-white">
-          <table className="w-full border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-[#E6EAF2] bg-[#F8FAFC] text-xs font-bold text-[#0B1220]">
-                <th className="px-6 py-3.5">Feature / Deliverable</th>
-                <th className="px-4 py-3.5">Low Budget</th>
-                <th className="px-4 py-3.5">Mid-Range</th>
-                <th className="px-6 py-3.5">Advanced (Custom Quote)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {TIER_COMPARISON.map((row) => (
-                <tr key={row.feature} className="border-t border-[#E6EAF2]">
-                  <td className="px-6 py-3 font-semibold text-[#0B1220]">
-                    {row.feature}
-                  </td>
-                  <td className="px-4 py-3 text-[#5B6577]">{row.lowBudget}</td>
-                  <td className="px-4 py-3 font-medium text-[#1D56E0]">
-                    {row.midRange}
-                  </td>
-                  <td className="px-6 py-3 text-[#0B1220]">{row.advanced}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* Publishing, Deployment & Maintenance */}
-      <section aria-labelledby="ops-pricing-heading">
-        <h2
-          id="ops-pricing-heading"
-          className="font-heading text-2xl font-extrabold tracking-tight text-[#0B1220] sm:text-3xl"
-        >
-          Publishing, Deployment &amp; Maintenance
-        </h2>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {PUBLISHING_MAINTENANCE_SERVICES.map((ops) => (
-            <div
-              key={ops.id}
-              className="flex items-center justify-between rounded-2xl border border-[#E6EAF2] bg-white px-4 py-3.5"
-            >
-              <span className="text-sm font-medium text-[#0B1220]">
-                {ops.name}
-              </span>
-              <span className="text-sm font-bold text-[#1D56E0]">
-                {ops.priceLabel}
-              </span>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2
+                id="category-scope-link-heading"
+                className="font-heading text-xl font-extrabold text-[#0B1220]"
+              >
+                Need Full Tier Specs or Standalone Store Deployment?
+              </h2>
+              <p className="mt-1 max-w-2xl text-sm text-[#5B6577]">
+                Compare Low Budget vs. Mid-Range vs. Advanced engineering tiers, or book Play Store &amp; iOS publishing add-ons for {activeCategory.title}.
+              </p>
             </div>
-          ))}
-        </div>
-        <p className="mt-4 text-xs leading-relaxed text-[#5B6577]">
-          Developer account fees, hosting, domains, paid plugins, AI model API
-          usage, and third-party subscriptions are billed separately. Publishing
-          assistance does not guarantee store approval or a fixed review
-          timeline. Fast 2–4 day delivery targets apply only to prebuilt,
-          tested solutions with all client content available upfront.
-        </p>
-      </section>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/services#scope-comparison-heading"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#E6EAF2] bg-white px-4 py-2 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]"
+              >
+                Full Tier Matrix
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/play-store-publishing"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#25D366] px-4 py-2 text-xs font-bold text-[#0B1220]"
+              >
+                2–3 Day Play Launch
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <>
+          {/* Low Budget vs Mid-Range vs Advanced Scope Matrix */}
+          <section aria-labelledby="scope-comparison-heading">
+            <h2
+              id="scope-comparison-heading"
+              className="font-heading text-2xl font-extrabold tracking-tight text-[#0B1220] sm:text-3xl"
+            >
+              What Low Budget, Mid-Range &amp; Advanced Actually Include
+            </h2>
+            <p className="mt-1.5 max-w-2xl text-sm text-[#5B6577]">
+              Clear scope boundaries keep pricing affordable through reusable
+              templates and modular engineering—so expectations stay 100% aligned.
+            </p>
+
+            <div className="mt-6 overflow-x-auto rounded-[24px] border border-[#E6EAF2] bg-white">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-[#E6EAF2] bg-[#F8FAFC] text-xs font-bold text-[#0B1220]">
+                    <th className="px-6 py-3.5">Feature / Deliverable</th>
+                    <th className="px-4 py-3.5">Low Budget</th>
+                    <th className="px-4 py-3.5">Mid-Range</th>
+                    <th className="px-6 py-3.5">Advanced (Custom Quote)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {TIER_COMPARISON.map((row) => (
+                    <tr key={row.feature} className="border-t border-[#E6EAF2]">
+                      <td className="px-6 py-3 font-semibold text-[#0B1220]">
+                        {row.feature}
+                      </td>
+                      <td className="px-4 py-3 text-[#5B6577]">{row.lowBudget}</td>
+                      <td className="px-4 py-3 font-medium text-[#1D56E0]">
+                        {row.midRange}
+                      </td>
+                      <td className="px-6 py-3 text-[#0B1220]">{row.advanced}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Publishing, Deployment & Maintenance */}
+          <section aria-labelledby="ops-pricing-heading">
+            <h2
+              id="ops-pricing-heading"
+              className="font-heading text-2xl font-extrabold tracking-tight text-[#0B1220] sm:text-3xl"
+            >
+              Publishing, Deployment &amp; Maintenance
+            </h2>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {PUBLISHING_MAINTENANCE_SERVICES.map((ops) => (
+                <div
+                  key={ops.id}
+                  className="flex items-center justify-between rounded-2xl border border-[#E6EAF2] bg-white px-4 py-3.5"
+                >
+                  <span className="text-sm font-medium text-[#0B1220]">
+                    {ops.name}
+                  </span>
+                  <span className="text-sm font-bold text-[#1D56E0]">
+                    {ops.priceLabel}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-[#5B6577]">
+              Developer account fees, hosting, domains, paid plugins, AI model API
+              usage, and third-party subscriptions are billed separately. Publishing
+              assistance does not guarantee store approval or a fixed review
+              timeline. Fast 2–4 day delivery targets apply only to prebuilt,
+              tested solutions with all client content available upfront.
+            </p>
+          </section>
+        </>
+      )}
     </div>
   );
 }

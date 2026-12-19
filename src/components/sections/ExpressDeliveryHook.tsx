@@ -92,7 +92,7 @@ export function ExpressDeliveryHook({
                   key={mKey}
                   type="button"
                   onClick={() => setMode(mKey)}
-                  className={`relative inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                  className={`relative inline-flex min-h-[38px] items-center gap-1 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                     selected ? "text-[#0B1220]" : "text-[#5B6577] hover:text-[#0B1220]"
                   }`}
                 >

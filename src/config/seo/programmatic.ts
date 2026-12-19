@@ -70,6 +70,22 @@ function fitDesc(primary: string, fallbackTail?: string): string {
   return `${cut}.`;
 }
 
+const CORE_FRAMEWORK_SLUGS = new Set(CORE_FRAMEWORKS.map((c) => c.slug));
+
+function indefiniteArticle(phrase: string): "a" | "an" {
+  const trimmed = phrase.trim().replace(/^["'`(]+/, "");
+  const firstWord = trimmed.split(/[\s\-/]+/)[0]?.toLowerCase() ?? "";
+  if (/^(uni|use|uti|uri|euro)/.test(firstWord)) return "a";
+  if (/^[aeiou]/i.test(firstWord)) return "an";
+  return "a";
+}
+
+function withAppNoun(name: string): string {
+  const trimmed = name.trim();
+  if (/\b(app|apps|wrapper|mvp|builder)$/i.test(trimmed)) return trimmed;
+  return `${trimmed} App`;
+}
+
 function getPlayRulesForCategory(category: ServiceCategory): {
   playCategory: string;
   policyNote: string;
@@ -171,10 +187,25 @@ function buildSolutionRecord(item: ServiceItem, category: ServiceCategory, idx: 
       rules.complianceFocus,
       item.note || "Keep Privacy Policy URL, account deletion route, and reviewer demo login active before uploading.",
     ],
-    narrativeHeading: `Shipping ${item.name} Faster Than Traditional Agencies`,
+    narrativeHeading: [
+      `Shipping ${item.name} Faster Than Traditional Agencies`,
+      `Production Stack & Rollout Speed for ${item.name}`,
+      `Why Reusable ${category.shortTitle} Architecture Saves Weeks`,
+      `From ${lowPrice} Prototype to Play Store Release`,
+    ][idx % 4],
     narrativeParagraphs: [
-      `Most custom agencies take 4–8 weeks just to assemble login, payment hooks, and database schemas for a ${item.name.toLowerCase()}. PlayLaunch relies on hardened reusable components tailored across ${category.title}, allowing founders to preview working flows quickly and deploy scoped prebuilt editions in under 1 day* when store content is ready.`,
-      `When pairing your ${item.name.toLowerCase()} with an Android Play Store release, bypassing amateur permission mistakes is equally important. Our engineering checklist strips unnecessary storage/location permissions, aligns Data Safety disclosures with live SDKs, and publishes through established Organization Play Console standing before transferring ownership cleanly to you in under 48 hours*.`,
+      [
+        `Most custom agencies spend 4–8 weeks rebuilding authentication, billing webhooks, and database tables for ${indefiniteArticle(item.name)} ${item.name.toLowerCase()}. PlayLaunch starts with hardened reusable modules across ${category.title}, letting founders preview real flows rapidly and ship scoped editions in under 1 day* when brand assets are ready.`,
+        `Traditional freelance quotes stretch ${item.name.toLowerCase()} builds into slow multi-month retainers. By standardizing core ${category.shortTitle.toLowerCase()} screens, database indexes, and admin controls while leaving UI branding flexible (${midPrice} Mid-Range), PlayLaunch delivers predictable scope from day one.`,
+        `Speed comes from modular discipline rather than cutting corners: each ${item.name.toLowerCase()} deployment runs through tested staging builds, role-based access rules, and clean API serialization so you can scale traffic across ${rules.playCategory} without rewriting the backend.`,
+        `Whether validating an MVP at ${lowPrice} or commissioning a customized ${midPrice} release, teams launching ${indefiniteArticle(item.name)} ${item.name.toLowerCase()} benefit from standardized checkout/notification primitives and documented handover notes.`,
+      ][idx % 4],
+      [
+        `When pairing your ${item.name.toLowerCase()} with an Android release, avoiding policy friction matters just as much as UI polish. Our pre-submission check trims excess manifest permissions, verifies Data Safety SDK declarations, and publishes via established Organization Play Console standing before ownership transfers to your account in under 48 hours*.`,
+        `Google Play review teams closely scrutinize ${rules.playCategory} builds for broken guest flows, unverified payment rails, and API 36 targeting gaps. Combining build delivery with PlayLaunch's Day 0 App Audit and Day 1 ASO graphic kit keeps launch timelines tightly controlled (2–3 days* live target).`,
+        `After staging approval, PlayLaunch handles Play App Signing verification, high-res 512px/1024px ASO assets, and Data Safety accuracy so your ${item.name.toLowerCase()} launches smoothly under our Organization Console before full Play Console transfer (<48 hours*).`,
+        `Before touching production release tracks, we verify reviewer demo credentials, privacy links, and targetSdk 36 compatibility for ${item.name.toLowerCase()}. That end-to-end engineering + store workflow replaces fragmented freelancers with one accountable WhatsApp desk.`,
+      ][idx % 4],
     ],
     faqs: [
       {
@@ -276,6 +307,11 @@ function buildFrameworkRecord(fw: FrameworkRecord, idx: number): ProgrammaticPag
     return { label: `Deploy ${s.name} to Google Play`, href: `/deploy/${s.slug}`, tag: s.ecosystem };
   });
 
+  const fwAppNoun = withAppNoun(fw.name);
+  const fwArticle = indefiniteArticle(fwAppNoun);
+  const fwNameArticle = indefiniteArticle(fw.name);
+  const hasCorePlaybooks = CORE_FRAMEWORK_SLUGS.has(fw.slug);
+
   return {
     kind: "deploy",
     slug: fw.slug,
@@ -285,8 +321,8 @@ function buildFrameworkRecord(fw: FrameworkRecord, idx: number): ProgrammaticPag
     eyebrow: `${fw.ecosystem} · ${fw.language}`,
     seoTitle: title,
     seoDescription: desc,
-    h1: `How to Deploy & Publish a ${fw.name} App on Google Play`,
-    intro: `Shipping a ${fw.name} (${fw.language}) project onto Google Play requires building a signed release Android App Bundle (.aab), matching Android 16 (API 36) compliance rules, and avoiding stack-specific permission leaks.`,
+    h1: `How to Deploy & Publish ${fwArticle} ${fwAppNoun} on Google Play`,
+    intro: `Shipping ${fwNameArticle} ${fw.name} (${fw.language}) project onto Google Play requires building a signed release Android App Bundle (.aab), matching Android 16 (API 36) compliance rules, and avoiding stack-specific permission leaks.`,
     keywords: [
       `publish ${fw.name.toLowerCase()} app google play`,
       `${fw.name.toLowerCase()} play store deployment`,
@@ -313,12 +349,22 @@ function buildFrameworkRecord(fw: FrameworkRecord, idx: number): ProgrammaticPag
     },
     checklistTitle: `Common ${fw.name} Rejections & Pre-Flight Fixes`,
     checklist: [...fw.commonRejections, ...fw.checklist],
-    narrativeHeading: `Getting Your ${fw.name} Build Past Closed Testing & Review Fast`,
+    narrativeHeading: [
+      `Getting Your ${fw.name} Build Past Closed Testing & Review Fast`,
+      `Release Readiness & Compliance for ${fw.name} Developers`,
+      `Avoiding ${fw.ecosystem} Rejections Before Uploading to Play Console`,
+    ][idx % 3],
     narrativeParagraphs: [
-      `${fw.name} developers frequently finish core features smoothly only to get stalled inside Google Play by SDK telemetry mismatches inside Data Safety, edge-to-edge UI overlap under API 36, or 14-day personal closed-testing bottlenecks.`,
-      `With PlayLaunch, you hand over your ${fw.name} `.concat(
-        "release `.aab` (or codebase) after a <30-min WhatsApp call. We run Day 0 technical compliance auditing, design store ASO icons/banners/screenshots on Day 1, publish live from our established Organization Play Console targeting 2–3 days*, and transfer ownership in under 48 hours*."
-      ),
+      [
+        `${fw.name} developers frequently finish core features smoothly only to get stalled inside Google Play by SDK telemetry mismatches inside Data Safety, edge-to-edge UI overlap under API 36, or 14-day personal closed-testing bottlenecks.`,
+        `Across ${fw.ecosystem} submissions audited by PlayLaunch, typical failures stem from unconfigured upload keys (${fw.signingHint}) or bundled third-party dependencies requesting permissions absent from user-facing flows in ${fw.outputPath}.`,
+        `Shipping ${fwNameArticle} ${fw.name} production build requires verifying both binary compliance (${fw.api36Notes}) and store listing accuracy so Play Protect and human reviewers approve the first release track cleanly.`,
+      ][idx % 3],
+      [
+        `With PlayLaunch, you hand over your ${fw.name} release \`.aab\` (or repo access) after a <30-min WhatsApp call. We run Day 0 technical compliance auditing, design store ASO icons/banners/screenshots on Day 1, publish live from our established Organization Play Console targeting 2–3 days*, and transfer ownership in under 48 hours*.`,
+        `Instead of spending weeks debugging ${fw.commonRejections[0]} alone, our engineers inspect your ${fw.language} manifest and build Gradle settings upfront, pair the bundle with custom store creatives, and guide complete Play Console ownership handover once live.`,
+        `PlayLaunch bridges the final mile between \`${fw.buildCommand}\` and an approved public listing: full policy screening, ASO conversion assets, verified Organization Console publishing (2–3 days* target), and <48-hour official app transfer to your account.`,
+      ][idx % 3],
     ],
     faqs: [
       {
@@ -333,8 +379,12 @@ function buildFrameworkRecord(fw: FrameworkRecord, idx: number): ProgrammaticPag
       },
     ],
     relatedLinks: [
-      { label: `${fw.name} API 36 Playbook`, href: `/playbooks/${fw.slug}-target-api-36`, tag: "Deep Playbook" },
-      { label: `${fw.name} Data Safety Guide`, href: `/playbooks/${fw.slug}-data-safety-sdk-audit`, tag: "Data Safety" },
+      hasCorePlaybooks
+        ? { label: `${fw.name} API 36 Playbook`, href: `/playbooks/${fw.slug}-target-api-36`, tag: "Deep Playbook" }
+        : { label: "Fix Target API 36 Blocks", href: "/play-store-fixes/target-api-36-upgrade-blocked", tag: "API 36 Fix" },
+      hasCorePlaybooks
+        ? { label: `${fw.name} Data Safety Guide`, href: `/playbooks/${fw.slug}-data-safety-sdk-audit`, tag: "Data Safety" }
+        : { label: "Data Safety Audit Fix", href: "/play-store-fixes/data-safety-form-mismatch", tag: "Policy Fix" },
       ...siblings,
     ],
   };
@@ -437,13 +487,13 @@ function buildIndustryRecord(ind: IndustryAsoRecord, idx: number): ProgrammaticP
     seoTitle: title,
     seoDescription: desc,
     h1: `Google Play ASO & Launch Blueprint for ${ind.name}`,
-    intro: `Ranking a ${ind.name.toLowerCase()} app inside Google Play's "${ind.playCategory}" shelf demands crisp metadata without keyword-stuffing penalties, high-trust 1080p screenshots, and clean declarations for sensitive features.`,
+    intro: `Ranking ${ind.name} apps inside Google Play's "${ind.playCategory}" shelf demands crisp metadata without keyword-stuffing penalties, high-trust 1080p screenshots, and clean declarations for sensitive features.`,
     keywords: [
       `ASO for ${ind.name.toLowerCase()}`,
       ...ind.asoKeywords,
       `${ind.playCategory.toLowerCase()} play store listing optimization`,
     ],
-    whatsappMessage: `Hi PlayLaunch! I want ASO assets and Play Store publishing for a ${ind.name} app.`,
+    whatsappMessage: `Hi PlayLaunch! I want ASO assets and Play Store publishing for my ${ind.name} app.`,
     quickFacts: [
       { label: "Play Console Category", value: ind.playCategory },
       { label: "App Title Budget", value: "30 Characters Max" },
@@ -545,10 +595,25 @@ function buildPlaybookPair(fw: FrameworkRecord, stage: DeploymentStage, pairIdx:
     },
     checklistTitle: `Step-by-Step Execution (${fw.name} + ${stage.name})`,
     checklist: [...stage.actionSteps, fw.checklist[0], fw.checklist[2]],
-    narrativeHeading: `Solving ${stage.name} Friction in ${fw.name} Projects`,
+    narrativeHeading: [
+      `Solving ${stage.name} Friction in ${fw.name} Projects`,
+      `How ${fw.name} Teams Clear ${stage.consoleArea} Reviews`,
+      `Production Playbook: ${fw.name} × ${stage.name}`,
+      `Pre-Submission QA for ${stage.name} (${fw.ecosystem})`,
+    ][pairIdx % 4],
     narrativeParagraphs: [
-      `${stage.criticalPitfall} Across real ${fw.name} submissions audited at PlayLaunch, missing this check inside ${stage.consoleArea} adds unnecessary 3–14 day review loops.`,
-      `PlayLaunch eliminates that guesswork in a single flow: book an under-30-minute WhatsApp review, let our engineers audit your ${fw.name} bundle cleanly against Android 16 (API 36) and Data Safety rules, craft full ASO assets, launch in 2–3 days* via our verified Organization Play Console, and transfer full ownership to you in under 48 hours*.`,
+      [
+        `${stage.criticalPitfall} Across real ${fw.name} submissions audited at PlayLaunch, missing this check inside ${stage.consoleArea} adds unnecessary 3–14 day review loops.`,
+        `When preparing ${indefiniteArticle(fw.name)} ${fw.name} release bundle (\`${fw.outputPath}\`), teams routinely overlook how ${stage.name.toLowerCase()} interacts with ${fw.api36Notes} inside ${stage.consoleArea}.`,
+        `Play Store automated scanners inspect ${fw.language} artifacts specifically for ${fw.commonRejections[pairIdx % fw.commonRejections.length]}. Resolving this inside ${stage.consoleArea} upfront protects your release velocity.`,
+        `Following ${fw.signingHint} while executing \`${stage.actionSteps[0]}\` keeps ${fw.name} updates compliant across Android 13–16 test tracks and production rollouts alike.`,
+      ][pairIdx % 4],
+      [
+        `PlayLaunch eliminates that guesswork in a single flow: book an under-30-minute WhatsApp review, let our engineers audit your ${fw.name} bundle cleanly against Android 16 (API 36) and Data Safety rules, craft full ASO assets, launch in 2–3 days* via our verified Organization Play Console, and transfer full ownership to you in under 48 hours*.`,
+        `Prefer hands-off execution? Send your ${fw.name} build to PlayLaunch: we run a Day 0 policy & manifest check targeting ${stage.consoleArea}, polish store screenshots and copy on Day 1, publish live via our Organization account in 2–3 days*, and transfer full app rights to your console in under 48 hours*.`,
+        `Our launch team pairs deep ${fw.ecosystem} build diagnostics with store listing conversion design. Once ${stage.name} passes internal QA, we publish live on Google Play within 2–3 days* and execute an official Play Console app transfer in <48 hours*.`,
+        `Skip slow back-and-forth rejection emails over ${stage.name}. In a 30-minute WhatsApp session we review your ${fw.outputPath} readiness, resolve ${fw.commonRejections[0].toLowerCase()}, publish under established Organization standing, and transfer ownership cleanly.`,
+      ][pairIdx % 4],
     ],
     faqs: [
       {
@@ -599,14 +664,14 @@ function buildMarketPair(
     eyebrow: `${shortLoc} (${loc.currency}) · ${ind.playCategory}`,
     seoTitle: title,
     seoDescription: desc,
-    h1: `Publish & Scale a ${ind.name} App in ${shortLoc}`,
-    intro: `Launching a ${ind.name.toLowerCase()} app across ${loc.name} pairs category-specific Play Store requirements (${ind.sensitiveFlags[0]}) with regional Play Console rules (${loc.paymentRailNote.split(".")[0]} and ${loc.dunsAuthority}).`,
+    h1: `Publish & Scale ${ind.name} Apps in ${shortLoc}`,
+    intro: `Launching ${ind.name} apps across ${loc.name} pairs category-specific Play Store requirements (${ind.sensitiveFlags[0]}) with regional Play Console rules (${loc.paymentRailNote.split(".")[0]} and ${loc.dunsAuthority}).`,
     keywords: [
       `publish ${ind.name.toLowerCase()} app ${shortNameSafe(shortLoc)}`,
       `${ind.asoKeywords[0]} ${shortNameSafe(shortLoc)}`,
       `google play ${ind.playCategory.toLowerCase()} ${shortNameSafe(shortLoc)}`,
     ],
-    whatsappMessage: `Hi PlayLaunch! I want to launch a ${ind.name} app in ${shortLoc} and book a 30-min call.`,
+    whatsappMessage: `Hi PlayLaunch! I want to launch my ${ind.name} app in ${shortLoc} and book a 30-min call.`,
     quickFacts: [
       { label: "Target Market", value: shortLoc },
       { label: "Play Store Shelf", value: ind.playCategory },
@@ -628,10 +693,25 @@ function buildMarketPair(
       `Optimize screenshots following: ${ind.screenshotStoryboards.slice(0, 3).join(" -> ")}`,
       loc.timezoneOffsetNote,
     ],
-    narrativeHeading: `Why ${ind.name} Founders in ${shortLoc} Choose Org Console Launches`,
+    narrativeHeading: [
+      `Why ${ind.name} Founders in ${shortLoc} Choose Org Console Launches`,
+      `Launching Compliant ${ind.name} Releases Across ${shortLoc} (${loc.currency})`,
+      `Beating Play Console Bottlenecks for ${ind.name} in ${shortLoc}`,
+      `Regional Go-to-Market: ${ind.playCategory} Apps in ${shortLoc}`,
+    ][pairIdx % 4],
     narrativeParagraphs: [
-      `Category apps in ${shortLoc}—especially inside ${ind.playCategory}—frequently trigger extra Play Console verification requests around ${ind.sensitiveFlags[0]}. Doing closed testing solely on an unestablished personal account exposes founders to repeated 14-day delays.`,
-      `PlayLaunch handles end-to-end compliance for ${shortLoc} builders: Day 0 App Audit checking both ${ind.playCategory} SDK permissions and local regulatory text, Day 1 ASO creative production, live publishing in 2–3 days*, and complete official ownership transfer in under 48 hours*.`,
+      [
+        `${ind.playCategory} apps targeting ${shortLoc} (${loc.currency}) frequently trigger extra Play Console verification requests around ${ind.sensitiveFlags[0]}. Running 14-day closed testing strictly on a new personal account often stalls momentum before launch.`,
+        `In ${shortLoc}, builders shipping ${ind.name.toLowerCase()} software face both ${loc.dunsAuthority} verification steps and strict ${ind.playCategory} policy enforcement (${ind.policyWatchout}). Preparing localized metadata like "${ind.titleFormula}" early avoids metadata rejections.`,
+        `Deploying ${ind.name.toLowerCase()} solutions for ${loc.name} users demands clear Data Safety declarations for ${ind.sensitiveFlags[0]}, tested checkout flows (${loc.paymentRailNote.split(".")[0]}), and screenshots highlighting ${ind.asoKeywords[0]}.`,
+        `Across ${shortLoc} startups launching inside ${ind.playCategory}, the biggest delay comes from unverified console accounts combined with undeclared permissions. Coordinating review timing (${loc.timezoneOffsetNote}) and store compliance together keeps releases predictable.`,
+      ][pairIdx % 4],
+      [
+        `PlayLaunch handles end-to-end execution for ${shortLoc} builders: Day 0 App Audit checking both ${ind.playCategory} SDK permissions and local disclosures, Day 1 ASO creative production, live publishing in 2–3 days*, and complete official ownership transfer in under 48 hours*.`,
+        `With PlayLaunch, ${shortLoc} teams go live without wrestling ${loc.dunsAuthority.split(" ")[0]} queues alone. Our Organization Console launches compliant ${ind.name.toLowerCase()} builds targeting 2–3 days* with bespoke ASO visuals (${ind.screenshotStoryboards[0]}) and full ownership transfer afterward.`,
+        `From pre-launch binary auditing to ASO copywriting around "${ind.asoKeywords[0]}", PlayLaunch gives ${shortLoc} developers a faster, transparent path onto Google Play—plus optional ready-to-deploy templates starting at ₹4,999* if you are still building.`,
+        `Book a <30-min WhatsApp session (+91 87896 01387) to review your ${ind.name.toLowerCase()} build for ${shortLoc}. We verify policy readiness on Day 0, produce store assets on Day 1, publish live in 2–3 days*, and hand over full Play Console control in <48 hours*.`,
+      ][pairIdx % 4],
     ],
     faqs: [
       {

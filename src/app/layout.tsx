@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     path: "/",
   }),
   alternates: {
-    canonical: SITE_URL,
+    canonical: `${SITE_URL}/`,
     languages: getRegionalHreflangCluster(),
     types: {
       "application/rss+xml": [
@@ -44,6 +44,13 @@ export const metadata: Metadata = {
       ],
     },
   },
+  verification: process.env.NEXT_PUBLIC_BING_VERIFICATION
+    ? {
+        other: {
+          "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION,
+        },
+      }
+    : undefined,
   icons: {
     icon: [
       { url: "/images/icon-192.png", sizes: "192x192", type: "image/png" },

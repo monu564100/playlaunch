@@ -221,7 +221,101 @@ export default async function ServiceCategoryPage({
           <ServiceCatalogueClient
             initialCategorySlug={cat.slug}
             hidePublicPackages
+            categoryOnlyMode
           />
+
+          {/* Category-Specific Architecture & Google Play Launch Readiness */}
+          <section
+            aria-labelledby="category-architecture-heading"
+            className="mt-14 rounded-[28px] border border-[#E6EAF2] bg-[#F8FAFC] p-6 sm:p-8 lg:p-10"
+          >
+            <div className="grid gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <span className="inline-flex items-center rounded-full border border-[#BFDBFE] bg-white px-3 py-1 text-xs font-semibold text-[#1D56E0]">
+                  Category {cat.code} · {cat.items.length} Prebuilt Modules
+                </span>
+                <h2
+                  id="category-architecture-heading"
+                  className="mt-3 font-heading text-2xl font-extrabold text-[#0B1220]"
+                >
+                  {cat.shortTitle}: Engineering Scope &amp; Store Compliance
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#5B6577]">
+                  {cat.tagline} Starting from {formatInr(minPrice)}, each{" "}
+                  {cat.shortTitle.toLowerCase()} build is delivered with clean
+                  documentation, responsive breakpoints, and security checks
+                  calibrated for{" "}
+                  {cat.track === "mobile-apps" || cat.track === "bundles"
+                    ? "Android 16 (API 36), Play Store Data Safety disclosures, signed release AAB builds, and 2–3 day Organization Console launch plus <48-hour ownership transfer."
+                    : cat.track === "ai"
+                      ? "bounded streaming LLM endpoints, usage quota controls, privacy-safe prompt telemetry, and web + Android store readiness."
+                      : "Core Web Vitals (LCP < 2.0s), schema markup, SSL deployment, and conversion-focused lead capture."}
+                </p>
+
+                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-[#E6EAF2] bg-white p-4">
+                    <p className="text-xs font-bold text-[#1D56E0] uppercase">
+                      Entry Build
+                    </p>
+                    <p className="mt-1 font-heading text-base font-bold text-[#0B1220]">
+                      {cat.items[0].name}
+                    </p>
+                    <p className="mt-1 text-xs text-[#5B6577]">
+                      Low budget from {formatInr(cat.items[0].lowBudgetInr)} · Mid-range{" "}
+                      {formatInr(cat.items[0].midRangeInr)}
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-[#E6EAF2] bg-white p-4">
+                    <p className="text-xs font-bold text-[#00754B] uppercase">
+                      Popular Workflow
+                    </p>
+                    <p className="mt-1 font-heading text-base font-bold text-[#0B1220]">
+                      {cat.items[Math.min(cat.items.length - 1, 2)].name}
+                    </p>
+                    <p className="mt-1 text-xs text-[#5B6577]">
+                      Low budget from{" "}
+                      {formatInr(
+                        cat.items[Math.min(cat.items.length - 1, 2)].lowBudgetInr
+                      )}{" "}
+                      · Mid-range{" "}
+                      {formatInr(
+                        cat.items[Math.min(cat.items.length - 1, 2)].midRangeInr
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-2xl border border-[#E6EAF2] bg-white p-6 lg:col-span-5">
+                <div>
+                  <h3 className="font-heading text-base font-bold text-[#0B1220]">
+                    Pair {cat.shortTitle} With Play Store Launch
+                  </h3>
+                  <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#5B6577]">
+                    <li>
+                      • Pre-submission <Link href="/app-audit" className="font-semibold text-[#1D56E0] hover:underline">App Audit &amp; Policy Check</Link> against API 36 &amp; Data Safety rules
+                    </li>
+                    <li>
+                      • Conversion-tuned <Link href="/aso-assets" className="font-semibold text-[#1D56E0] hover:underline">ASO Screenshots &amp; Feature Graphic</Link> pack
+                    </li>
+                    <li>
+                      • <Link href="/app-ownership-transfer" className="font-semibold text-[#1D56E0] hover:underline">Full Ownership Transfer</Link> to your verified Play Console in under 48 hours
+                    </li>
+                  </ul>
+                </div>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {cat.keywords.slice(0, 4).map((kw) => (
+                    <span
+                      key={kw}
+                      className="rounded-full border border-[#E6EAF2] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-medium text-[#293244]"
+                    >
+                      {kw}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
 
           {/* Horizontal SEO Internal Links */}
           <section
