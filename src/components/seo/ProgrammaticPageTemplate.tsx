@@ -11,8 +11,70 @@ import {
 } from "@/components/sections/FaqFinalAndFooterSection";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
+const KIND_CHROME: Record<
+  ProgrammaticPageData["kind"],
+  {
+    secondaryLabel: string;
+    secondaryHref: string;
+    faqHeading: string;
+    relatedHeading: string;
+    stepsLabel: string;
+  }
+> = {
+  solutions: {
+    secondaryLabel: "Compare All 15 INR Categories",
+    secondaryHref: "/services",
+    faqHeading: "Scope, Pricing & Delivery Questions",
+    relatedHeading: "Related Builds & Store Compliance Resources",
+    stepsLabel: "Catalogue Launch Track",
+  },
+  "play-store-fixes": {
+    secondaryLabel: "Book Pre-Submission App Audit",
+    secondaryHref: "/app-audit",
+    faqHeading: "Rejection Resolution FAQs",
+    relatedHeading: "Related Policy Fixes & Play Console Guides",
+    stepsLabel: "Rejection Recovery Flow",
+  },
+  deploy: {
+    secondaryLabel: "Read Complete 2027 Play Guide",
+    secondaryHref: "/blog/publish-app-on-google-play-2027-guide",
+    faqHeading: "Stack Build & Release FAQs",
+    relatedHeading: "Stack Playbooks & Sibling Build Guides",
+    stepsLabel: "Release Pipeline",
+  },
+  "launch-desk": {
+    secondaryLabel: "Compare Testers vs Org Launch",
+    secondaryHref: "/compare/testerscommunity-vs-playlaunch",
+    faqHeading: "Regional Console & Payout FAQs",
+    relatedHeading: "Nearby Markets & Ownership Transfer Guides",
+    stepsLabel: "Cross-Border Launch Flow",
+  },
+  "aso-for": {
+    secondaryLabel: "Explore ASO Creative Service",
+    secondaryHref: "/aso-assets",
+    faqHeading: "Category ASO & Policy FAQs",
+    relatedHeading: "Vertical ASO Blueprints & Checklists",
+    stepsLabel: "Store Listing Workflow",
+  },
+  playbooks: {
+    secondaryLabel: "2027 12-Tester & Release Guide",
+    secondaryHref: "/blog/how-to-complete-14-days-12-testers-play-store-2027",
+    faqHeading: "Play Console Execution FAQs",
+    relatedHeading: "Stack Compliance & Sibling Playbooks",
+    stepsLabel: "Execution Sequence",
+  },
+  markets: {
+    secondaryLabel: "Explore 2027 Publishing Cost Guide",
+    secondaryHref: "/blog/google-play-store-publishing-cost-2027-india",
+    faqHeading: "Local Billing, Verification & ASO FAQs",
+    relatedHeading: "Regional Desks & Vertical Market Guides",
+    stepsLabel: "Market Rollout Flow",
+  },
+};
+
 export function ProgrammaticPageTemplate({ page }: { page: ProgrammaticPageData }) {
   const canonicalUrl = `${SITE_URL}${page.path}`;
+  const chrome = KIND_CHROME[page.kind];
 
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: "Home", path: "/" },
@@ -88,10 +150,10 @@ export function ProgrammaticPageTemplate({ page }: { page: ProgrammaticPageData 
                   size="lg"
                 />
                 <Link
-                  href="/play-store-publishing"
+                  href={chrome.secondaryHref}
                   className="inline-flex items-center gap-2 rounded-2xl border border-[#E6EAF2] bg-white px-5 py-3.5 text-sm font-semibold text-[#0B1220] hover:bg-[#F8FAFC]"
                 >
-                  <span>See 4-Step Launch Pipeline</span>
+                  <span>{chrome.secondaryLabel}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -207,30 +269,33 @@ export function ProgrammaticPageTemplate({ page }: { page: ProgrammaticPageData 
                     <p key={p}>{p}</p>
                   ))}
                 </div>
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                  <span className="text-[11px] font-bold tracking-wide text-[#5B6577] uppercase">
+                    {chrome.stepsLabel}:
+                  </span>
                   <Link
                     href="/app-audit"
-                    className="rounded-xl border border-[#E6EAF2] bg-[#F8FAFC] px-3.5 py-2 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]/40"
+                    className="rounded-xl border border-[#E6EAF2] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]/40"
                   >
-                    1. Pre-Submission Audit
+                    Audit
                   </Link>
                   <Link
                     href="/aso-assets"
-                    className="rounded-xl border border-[#E6EAF2] bg-[#F8FAFC] px-3.5 py-2 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]/40"
+                    className="rounded-xl border border-[#E6EAF2] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]/40"
                   >
-                    2. ASO Store Kit
+                    ASO Creatives
                   </Link>
                   <Link
                     href="/play-store-publishing"
-                    className="rounded-xl border border-[#E6EAF2] bg-[#F8FAFC] px-3.5 py-2 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]/40"
+                    className="rounded-xl border border-[#E6EAF2] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]/40"
                   >
-                    3. Org Go-Live (2-3d*)
+                    Org Publishing
                   </Link>
                   <Link
                     href="/app-ownership-transfer"
-                    className="rounded-xl border border-[#E6EAF2] bg-[#F8FAFC] px-3.5 py-2 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]/40"
+                    className="rounded-xl border border-[#E6EAF2] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0B1220] hover:border-[#2F6BFF]/40"
                   >
-                    4. Transfer (&lt;48h*)
+                    Ownership Handover
                   </Link>
                 </div>
               </div>
@@ -239,7 +304,7 @@ export function ProgrammaticPageTemplate({ page }: { page: ProgrammaticPageData 
             {/* FAQs */}
             <div>
               <h2 className="font-heading text-2xl font-extrabold text-[#0B1220]">
-                Frequently Asked Questions
+                {chrome.faqHeading}
               </h2>
               <div className="mt-5 grid gap-4 md:grid-cols-2">
                 {page.faqs.map((faq) => (
@@ -263,13 +328,13 @@ export function ProgrammaticPageTemplate({ page }: { page: ProgrammaticPageData 
             <div className="rounded-[24px] border border-[#E6EAF2] bg-[#F8FAFC] p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-heading text-lg font-bold text-[#0B1220]">
-                  Related Deployment & Publishing Resources
+                  {chrome.relatedHeading}
                 </h2>
                 <Link
                   href="/sitemap"
                   className="text-xs font-semibold text-[#1D56E0] hover:underline"
                 >
-                  View Full Directory →
+                  All Hubs →
                 </Link>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -289,9 +354,8 @@ export function ProgrammaticPageTemplate({ page }: { page: ProgrammaticPageData 
             </div>
           </div>
         </section>
-
-        <FinalCtaSection />
       </main>
+      <FinalCtaSection />
       <Footer />
       <FloatingWhatsApp />
     </>

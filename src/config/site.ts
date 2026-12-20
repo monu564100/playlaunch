@@ -798,7 +798,7 @@ export const siteConfig = {
         ],
       },
       {
-        title: "Legal, Feeds & AI",
+        title: "Legal & Directory",
         links: [
           { label: "Privacy Policy", href: "/privacy-policy" },
           { label: "Terms of Service", href: "/terms" },
@@ -806,10 +806,10 @@ export const siteConfig = {
           { label: "Blog RSS", href: "/blog/rss.xml" },
           { label: "News RSS", href: "/news/rss.xml" },
           { label: "Tech RSS", href: "/tech/rss.xml" },
-          { label: "AI Discovery (llm.md)", href: "/llm.md" },
           { label: "HTML Site Directory", href: "/sitemap" },
           { label: "Play Store Error Fixes", href: "/play-store-fixes" },
           { label: "Framework Deploy Guides", href: "/deploy" },
+          { label: "200+ Website & App Solutions", href: "/solutions" },
         ],
       },
     ],

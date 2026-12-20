@@ -48,13 +48,13 @@ function staggeredIso(seed: string, windowDays = 16): string {
     hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
   }
   const offsetDays = hash % windowDays;
-  const baseMs = Date.UTC(2026, 11, 19, 6, 0, 0); // 2026-12-19T06:00:00Z
+  const baseMs = Date.UTC(2026, 11, 20, 12, 0, 0); // 2026-12-20T12:00:00Z
   return new Date(baseMs - offsetDays * 86_400_000).toISOString();
 }
 
 export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem[] {
   const catalog = getProgrammaticCatalog();
-  const todayMod = "2026-12-19T00:00:00.000Z";
+  const todayMod = "2026-12-20T12:00:00.000Z";
   const freshMod = "2026-12-16T00:00:00.000Z";
   const catalogMod = "2026-12-07T00:00:00.000Z";
   const legalMod = "2026-12-02T00:00:00.000Z";

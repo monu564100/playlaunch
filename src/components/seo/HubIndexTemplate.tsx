@@ -109,7 +109,7 @@ export function HubIndexTemplate({
                     </p>
                   </div>
                   <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-[#1D56E0]">
-                    <span>Read playbook</span>
+                    <span>{item.quickFacts[0]?.value ?? item.eyebrow.split("·")[0].trim()}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </div>
                 </Link>
@@ -117,9 +117,8 @@ export function HubIndexTemplate({
             </div>
           </div>
         </section>
-
-        <FinalCtaSection />
       </main>
+      <FinalCtaSection />
       <Footer />
       <FloatingWhatsApp />
     </>
