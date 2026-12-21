@@ -773,6 +773,28 @@ const RAW_FIXES: RawFix[] = [
     "Handle Google Play Billing order acknowledgment, restores, and refund states reliably.",
     "/play-store-fixes/in-app-billing-policy-compliance",
   ],
+  [
+    "package-name-already-exists-terminated-console",
+    "Package Name Already Exists (Terminated Console)",
+    "Package ID Lock & Repackaging",
+    "Release > Production / App integrity",
+    "applicationId Locked to Terminated Org Console",
+    "Uploading an .aab with an applicationId previously registered in another Play Console (especially a terminated account) fails with 'Package name already exists in Google Play' or risks Associated Account suspension.",
+    "Update applicationId inside defaultConfig (decoupled from namespace), generate a new release .jks keystore, replace Firebase google-services.json, and complete a full policy audit first.",
+    "Fix 'Package name already exists in Google Play' safely after an old Play Console termination.",
+    "/blog/reuse-package-name-after-play-console-terminated",
+  ],
+  [
+    "associated-account-prior-violations-termination",
+    "Associated Account & Prior Violations Protection",
+    "Enforcement & Entity Linkage",
+    "Policy status > Account health / Appeal email",
+    "Prior Violations / Linked Asset Footprint",
+    "Uploading un-audited code, identical upload keystores, or reused package metadata from a terminated Play Console onto a fresh Organization Console triggers automated entity-link termination.",
+    "Audit why the prior console was terminated, remediate all offending SDKs/permissions in code, appeal if eligible, or launch verified clean builds with new applicationId and keystore.",
+    "Avoid Google Play Associated Account termination when publishing on a new Organization Console.",
+    "/tech/change-android-package-name-applicationid-play-store-guide",
+  ],
 ];
 
 export const FIX_RECORDS: FixRecord[] = RAW_FIXES.map(
