@@ -77,6 +77,9 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
       { url: `${SITE_URL}/aso-assets`, lastModified: freshMod, changeFrequency: "monthly", priority: 0.9 },
       { url: `${SITE_URL}/play-store-publishing`, lastModified: freshMod, changeFrequency: "monthly", priority: 0.9 },
       { url: `${SITE_URL}/app-ownership-transfer`, lastModified: freshMod, changeFrequency: "monthly", priority: 0.9 },
+      { url: `${SITE_URL}/publish-app-without-14-days-testing`, lastModified: "2026-12-21T12:00:00.000Z", changeFrequency: "weekly", priority: 0.93 },
+      { url: `${SITE_URL}/organization-console-vs-12-testers`, lastModified: "2026-12-21T12:00:00.000Z", changeFrequency: "weekly", priority: 0.91 },
+      { url: `${SITE_URL}/tools/12-testers-readiness-checker`, lastModified: "2026-12-21T12:00:00.000Z", changeFrequency: "weekly", priority: 0.9 },
       ...REGION_CONFIGS.map((r) => ({
         url: `${SITE_URL}/${r.slug}`,
         lastModified: staggeredIso(r.slug, 10),

@@ -146,6 +146,9 @@ export default function HtmlSitemapPage() {
                   <li><Link href="/services" className="hover:underline">200+ Website & App Catalogue</Link></li>
                   <li><Link href="/compare/testerscommunity-vs-playlaunch" className="hover:underline">Testers Community vs PlayLaunch</Link></li>
                   <li><Link href="/compare/testers-community-alternatives" className="hover:underline">5 Best Testers Community Alternatives</Link></li>
+                  <li><Link href="/publish-app-without-14-days-testing" className="hover:underline">Publish Without 14 Days Testing</Link></li>
+                  <li><Link href="/organization-console-vs-12-testers" className="hover:underline">Organization Console vs 12 Testers</Link></li>
+                  <li><Link href="/tools/12-testers-readiness-checker" className="hover:underline">12-Tester Readiness Checker Tool</Link></li>
                 </ul>
               </div>
 
