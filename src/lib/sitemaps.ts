@@ -1,5 +1,10 @@
 import { SITE_URL } from "@/config/site";
 import { CATALOGUE_CATEGORIES } from "@/config/catalogue";
+import {
+  INTL_PUBLISH_PAGES,
+  PLAY_STORE_PUBLISHING_HREFLANG,
+  type IntlLocaleSlug,
+} from "@/config/intl";
 import { REGION_CONFIGS } from "@/config/regions";
 import { getProgrammaticCatalog } from "@/config/seo/programmatic";
 import {
@@ -15,6 +20,9 @@ export interface SitemapUrlItem {
   lastModified: string;
   changeFrequency: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority: number;
+  alternates?: {
+    languages: Record<string, string>;
+  };
 }
 
 export const SITEMAP_PARTITIONS = [
@@ -75,7 +83,20 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
       { url: `${SITE_URL}/compare/testers-community-alternatives`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.92 },
       { url: `${SITE_URL}/app-audit`, lastModified: freshMod, changeFrequency: "monthly", priority: 0.9 },
       { url: `${SITE_URL}/aso-assets`, lastModified: freshMod, changeFrequency: "monthly", priority: 0.9 },
-      { url: `${SITE_URL}/play-store-publishing`, lastModified: freshMod, changeFrequency: "monthly", priority: 0.9 },
+      {
+        url: `${SITE_URL}/play-store-publishing`,
+        lastModified: "2026-12-21T18:00:00.000Z",
+        changeFrequency: "monthly",
+        priority: 0.92,
+        alternates: { languages: PLAY_STORE_PUBLISHING_HREFLANG },
+      },
+      ...(Object.keys(INTL_PUBLISH_PAGES) as IntlLocaleSlug[]).map((slug) => ({
+        url: `${SITE_URL}/${slug}`,
+        lastModified: "2026-12-21T18:00:00.000Z",
+        changeFrequency: "weekly" as const,
+        priority: 0.9,
+        alternates: { languages: PLAY_STORE_PUBLISHING_HREFLANG },
+      })),
       { url: `${SITE_URL}/app-ownership-transfer`, lastModified: freshMod, changeFrequency: "monthly", priority: 0.9 },
       { url: `${SITE_URL}/publish-app-without-14-days-testing`, lastModified: "2026-12-21T12:00:00.000Z", changeFrequency: "weekly", priority: 0.93 },
       { url: `${SITE_URL}/organization-console-vs-12-testers`, lastModified: "2026-12-21T12:00:00.000Z", changeFrequency: "weekly", priority: 0.91 },
@@ -178,21 +199,36 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
 }
 
 export function renderUrlsetXml(items: SitemapUrlItem[]): string {
+  const hasAlternates = items.some((i) => i.alternates?.languages);
   const rows = items
-    .map(
-      (item) =>
+    .map((item) => {
+      const altLinks = item.alternates?.languages
+        ? Object.entries(item.alternates.languages)
+            .map(
+              ([lang, href]) =>
+                `    <xhtml:link rel="alternate" hreflang="${escapeXml(lang)}" href="${escapeXml(href)}"/>`
+            )
+            .join("\n") + "\n"
+        : "";
+      return (
         `  <url>\n` +
         `    <loc>${escapeXml(item.url)}</loc>\n` +
+        altLinks +
         `    <lastmod>${escapeXml(item.lastModified)}</lastmod>\n` +
         `    <changefreq>${item.changeFrequency}</changefreq>\n` +
         `    <priority>${item.priority.toFixed(2)}</priority>\n` +
         `  </url>`
-    )
+      );
+    })
     .join("\n");
+
+  const xmlnsXhtml = hasAlternates
+    ? ` xmlns:xhtml="http://www.w3.org/1999/xhtml"`
+    : "";
 
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${xmlnsXhtml}>\n` +
     `${rows}\n` +
     `</urlset>\n`
   );

@@ -99,11 +99,6 @@ const nextConfig: NextConfig = {
         destination: "/blog/play-store-aso-checklist",
         permanent: true,
       },
-      {
-        source: "/sitemaps/:slug*",
-        destination: "/sitemap.xml",
-        permanent: true,
-      },
     ];
   },
 };

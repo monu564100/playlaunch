@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight, Globe2, Layers } from "lucide-react";
 import { CATALOGUE_CATEGORIES } from "@/config/catalogue";
 import { REGION_CONFIGS } from "@/config/regions";
+import { INTL_LANGUAGE_SWITCHER } from "@/config/intl";
 import { getProgrammaticCatalog } from "@/config/seo/programmatic";
 import { HUB_CONFIGS } from "@/lib/programmatic-routes";
 import { getArticlesForSection } from "@/lib/content";
@@ -176,6 +177,13 @@ export default function HtmlSitemapPage() {
                     <li key={r.slug}>
                       <Link href={`/${r.slug}`} className="font-medium text-[#1D56E0] hover:underline">
                         Publish App from {r.countryName}
+                      </Link>
+                    </li>
+                  ))}
+                  {INTL_LANGUAGE_SWITCHER.filter((i) => i.href !== "/play-store-publishing").map((i) => (
+                    <li key={i.hreflang}>
+                      <Link href={i.href} className="font-medium text-[#1D56E0] hover:underline">
+                        {i.nativeLabel} — {i.regionLabel} ({i.hreflang})
                       </Link>
                     </li>
                   ))}

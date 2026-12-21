@@ -501,6 +501,164 @@ export const REGION_CONFIGS: RegionConfig[] = [
     whatsappMessage:
       "Hi PlayLaunch! I am launching an Android app from Kenya and want to book a quick 30-min onboarding call.",
   },
+  {
+    slug: "publish-app-usa",
+    countryName: "United States",
+    countryCode: "US",
+    hreflang: "en-US",
+    cityFocus: "San Francisco, Austin & New York",
+    seoTitle: "Google Play Publishing Service USA (<48h) | PlayLaunch",
+    seoDescription:
+      "Looking to hire someone to publish your app on Play Store in the USA? Pre-audit, ASO assets, org release in 2–3 days* & <48h console transfer.",
+    h1: "Hire PlayLaunch to Publish Your App on Google Play in the USA",
+    eyebrow: "United States · San Francisco, Austin & New York Launch Desk",
+    intro:
+      "Need to hire someone to publish your app on Google Play in the USA without getting stuck in the 14-day personal 12-tester queue? PlayLaunch runs a thorough compliance audit, creates US-converting ASO screenshots and banners, publishes live via our established Organization Console in 2–3 days*, and transfers complete ownership to your US console in under 48 hours*.",
+    heroImage: "/images/regions/publish-app-usa-960.webp",
+    ogImage: "/og/publish-app-usa.png",
+    keywords: [
+      "hire someone to publish my app on play store",
+      "google play publishing service usa",
+      "how long does it take to publish an app on google play",
+      "publish android app usa",
+      "transfer app to play console us llc",
+    ],
+    localContext: {
+      heading: "Built for US Startups, Agencies & Indie App Founders",
+      summary:
+        "Even with US LLCs and Dun & Bradstreet D-U-N-S records, Google Play launches stall on Data Safety mismatches, Stripe vs. Play Billing traps, and the 14-day closed testing requirement for personal accounts.",
+      points: [
+        {
+          title: "How Long Does It Take to Publish an App on Google Play?",
+          detail:
+            "On a new personal console created after Nov 13, 2023, publishing takes at least 14 days of closed testing with 12+ opted-in testers plus review time. Through our established Organization Console, qualified builds target live release in 2–3 days* before transferring to yours.",
+        },
+        {
+          title: "CCPA, COPPA & US Billing Compliance Pre-Audit",
+          detail:
+            "US fintech, health, AI, and SaaS Android apps face strict Google Play Billing, Data Safety deletion URL, and API 36 (Android 16) audits. We check merged manifests and reviewer demo access before submission.",
+        },
+        {
+          title: "Delaware / Wyoming LLC Console Handoff (<48h*)",
+          detail:
+            "Once live, PlayLaunch transfers your package name, existing installs, and store listing officially into your verified US personal or organization Play Console in under 48 hours*.",
+        },
+      ],
+    },
+    pricingSummary: [
+      {
+        tier: "Play Store Release Assistance",
+        usdEstimate: "From $39 USD*",
+        inrReference: "₹2,999+ equivalent scope",
+        includes: "Pre-submission AAB audit, store metadata review & Data Safety guidance",
+      },
+      {
+        tier: "Full 4-Step Publishing + <48h Transfer",
+        usdEstimate: "Scoped on 30-min call",
+        inrReference: "2–3 Days* Live + <48h Transfer*",
+        includes: "Compliance audit, ASO icon/1024x500 graphic/screenshots, org release & ownership transfer",
+      },
+      {
+        tier: "Prebuilt Express Websites & MVPs (<1 Day*)",
+        usdEstimate: "From $15 / $69 USD*",
+        inrReference: "₹999 Website / ₹4,999+ App base",
+        includes: "Rapid production launch from tested React/Next.js or Flutter/RN templates",
+      },
+    ],
+    faqs: [
+      {
+        question: "How long does it take to publish an app on Google Play in the USA?",
+        answer:
+          "Google's manual and automated review typically takes 2 to 7 days, whereas new personal developer accounts must also finish a mandatory 14-day closed test with 12 testers first. PlayLaunch audits your build on Day 0 and publishes from our established Organization Console targeting live status in 2–3 days* (timelines depend on app readiness and Google review times).",
+      },
+      {
+        question: "Can I hire someone to publish my app on Google Play and still keep 100% ownership?",
+        answer:
+          "Yes. We do not keep ownership of your intellectual property or live listing. After your app goes live on PlayLaunch's established Organization Console, we initiate Google's official Play Console app transfer tool so your package ID, store listing, and users move into your own US account in under 48 hours*.",
+      },
+    ],
+    whatsappMessage:
+      "Hi PlayLaunch! I am based in the USA and want to publish my Android app on Google Play. Can we book a quick 30-min call?",
+  },
+  {
+    slug: "publish-app-uk",
+    countryName: "United Kingdom",
+    countryCode: "GB",
+    hreflang: "en-GB",
+    cityFocus: "London, Manchester & Edinburgh",
+    seoTitle: "App Publishing Agency UK | Google Play Launch | PlayLaunch",
+    seoDescription:
+      "Dedicated UK Google Play app publishing agency. Pre-audit for UK GDPR/FCA, ASO creatives, 2–3 day* org release & <48h console transfer.",
+    h1: "UK Google Play App Publishing Agency — Live in 2–3 Days*",
+    eyebrow: "United Kingdom · London, Manchester & Edinburgh Launch Desk",
+    intro:
+      "Need to publish an Android app in the UK without 14-day personal tester delays or D-U-N-S verification bottlenecks? PlayLaunch audits your build for UK GDPR and Data Safety accuracy, designs UK-tailored ASO creatives, launches via our established Organization Console in 2–3 days*, and transfers complete ownership in under 48 hours*.",
+    heroImage: "/images/regions/publish-app-uk-960.webp",
+    ogImage: "/og/publish-app-uk.png",
+    keywords: [
+      "app publishing agency uk",
+      "publish android app uk",
+      "google play publishing service london",
+      "transfer app play console uk",
+      "play store aso agency uk",
+    ],
+    localContext: {
+      heading: "Engineered for UK Startups, Agencies & Studio Developers",
+      summary:
+        "From London fintech builders to Manchester product studios, UK launches commonly stall over Companies House D-U-N-S name matching, UK GDPR disclosures, and post-Nov-2023 personal tester limits.",
+      points: [
+        {
+          title: "Launch in 2–3 Days* While D-U-N-S Clears",
+          detail:
+            "Waiting on Dun & Bradstreet or Companies House address matching shouldn't stall your product launch. Publish first via PlayLaunch's established Organization Console, then transfer ownership once your UK console verifies.",
+        },
+        {
+          title: "UK GDPR, ICO Age-Appropriate Design & FCA Readiness",
+          detail:
+            "We review account deletion endpoints, consent banners, SDK data flows, and financial service documentation upfront so Google Play's EU/UK DSA trader and privacy checks pass smoothly.",
+        },
+        {
+          title: "Complete UK Play Console Ownership Transfer (<48h*)",
+          detail:
+            "You retain full source code, signing keys, and live Play Store listing ownership via Google's official console-to-console transfer workflow in under 48 hours*.",
+        },
+      ],
+    },
+    pricingSummary: [
+      {
+        tier: "Play Store Release Assistance",
+        usdEstimate: "From $39 USD* (~£31 GBP)",
+        inrReference: "₹2,999+ equivalent scope",
+        includes: "AAB compliance check, Data Safety audit & Play Console submission support",
+      },
+      {
+        tier: "Full 4-Step Publishing + <48h Transfer",
+        usdEstimate: "Scoped on 30-min call",
+        inrReference: "2–3 Days* Live + <48h Transfer*",
+        includes: "API 36 pre-audit, custom ASO screenshots/feature graphic, org release & transfer",
+      },
+      {
+        tier: "Prebuilt Express Websites & Apps (<1 Day*)",
+        usdEstimate: "From $15 / $69 USD*",
+        inrReference: "₹999 Website / ₹4,999+ App base",
+        includes: "Fixed-scope web & mobile launch packages for UK founders and SMEs",
+      },
+    ],
+    faqs: [
+      {
+        question: "Why work with a UK-ready Google Play app publishing agency instead of a personal account?",
+        answer:
+          "New personal Play Console accounts require at least 12 opted-in closed testers for 14 continuous days before production review unlocks. PlayLaunch publishes through an established Organization Console in 2–3 days* and transfers the live app to your UK account afterward.",
+      },
+      {
+        question: "Do you handle EU/UK Digital Services Act (DSA) trader disclosures?",
+        answer:
+          "During our audit and onboarding call, we guide you on matching your Companies House / sole-trader verification fields in the target UK Play Console so post-transfer EU/UK distribution remains uninterrupted.",
+      },
+    ],
+    whatsappMessage:
+      "Hi PlayLaunch! We are in the UK and want to publish our Android app on Google Play fast. Can we schedule a quick 30-min WhatsApp call?",
+  },
 ];
 
 export function getRegionBySlug(slug: string): RegionConfig | undefined {

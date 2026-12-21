@@ -7,5 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: item.lastModified,
     changeFrequency: item.changeFrequency,
     priority: item.priority,
+    ...(item.alternates ? { alternates: item.alternates } : {}),
   }));
 }

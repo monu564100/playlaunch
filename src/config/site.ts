@@ -792,6 +792,12 @@ export const siteConfig = {
       {
         title: "Global Launch Desks",
         links: [
+          { label: "USA (SF / Austin / NY)", href: "/publish-app-usa" },
+          { label: "UK (London / Manchester)", href: "/publish-app-uk" },
+          { label: "Español (MX · CO · ES)", href: "/es/publicar-app-google-play" },
+          { label: "Português (Brasil)", href: "/pt-br/publicar-app-google-play" },
+          { label: "Indonesia (Bahasa)", href: "/id/publish-aplikasi-play-store" },
+          { label: "العربية (KSA · UAE · EG)", href: "/ar/nashr-tatbiq-google-play" },
           { label: "Nigeria (Lagos / Abuja)", href: "/publish-app-nigeria" },
           { label: "Pakistan (Lahore / Karachi)", href: "/publish-app-pakistan" },
           { label: "Bangladesh (Dhaka)", href: "/publish-app-bangladesh" },

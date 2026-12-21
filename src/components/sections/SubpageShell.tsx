@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Check, ChevronRight } from "lucide-react";
+import { ArrowLeft, Check, ChevronRight, Languages } from "lucide-react";
+import { INTL_LANGUAGE_SWITCHER } from "@/config/intl";
+import { REGION_CONFIGS } from "@/config/regions";
 import { siteConfig } from "@/config/site";
 import { getBreadcrumbJsonLd } from "@/lib/seo";
 import { Navbar } from "@/components/sections/Navbar";
@@ -150,6 +152,45 @@ export function ServicePageTemplate({ slug }: { slug: ServiceSlug }) {
                 ))}
               </div>
             </div>
+
+            {slug === "play-store-publishing" && (
+              <div className="mt-14 rounded-2xl border border-[#E6EAF2] bg-white p-6">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Languages className="h-4 w-4 text-[#1D56E0]" />
+                  <h2 className="font-heading text-base font-bold text-[#0B1220]">
+                    Play Store Publishing in Your Language &amp; Country
+                  </h2>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {INTL_LANGUAGE_SWITCHER.map((item) => (
+                    <Link
+                      key={item.hreflang}
+                      href={item.href}
+                      hrefLang={item.hreflang}
+                      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                        item.href === "/play-store-publishing"
+                          ? "bg-[#0B1220] text-white"
+                          : "border border-[#E6EAF2] bg-[#F8FAFC] text-[#0B1220] hover:border-[#2F6BFF] hover:text-[#1D56E0]"
+                      }`}
+                    >
+                      {item.nativeLabel} · {item.regionLabel}
+                    </Link>
+                  ))}
+                  {REGION_CONFIGS.filter((r) =>
+                    ["publish-app-usa", "publish-app-uk"].includes(r.slug)
+                  ).map((r) => (
+                    <Link
+                      key={r.slug}
+                      href={`/${r.slug}`}
+                      hrefLang={r.hreflang}
+                      className="rounded-full border border-[#E6EAF2] bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#0B1220] transition-colors hover:border-[#2F6BFF] hover:text-[#1D56E0]"
+                    >
+                      {r.countryName} ({r.hreflang})
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
