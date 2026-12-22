@@ -920,9 +920,9 @@ export const siteConfig = {
     },
     "app-ownership-transfer": {
       slug: "app-ownership-transfer",
-      title: "Play Console App Transfer (<48h*): Keep Reviews & Package",
+      title: "Transfer Play Console App (<48h*): Keep Reviews & Users",
       metaDescription:
-        "Transfer apps between Google Play Console accounts in <48h* without losing package ID, downloads, or ratings. Verify Transaction ID & Account ID rules.",
+        "Moving an app between Google Play Console accounts? Check official transfer prerequisites, Transaction ID rules & keep 100% of installs & ratings.",
       h1: "Google Play App Ownership Transfer in Under 48 Hours",
       eyebrow: "Step 04 · Complete Play Console Handoff",
       intro:

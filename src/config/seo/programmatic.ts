@@ -675,11 +675,13 @@ function buildPlaybookPair(fw: FrameworkRecord, stage: DeploymentStage, pairIdx:
   ];
 
   const guideForStage =
-    stage.slug.includes("closed-testing") || stage.slug.includes("production-access")
-      ? { label: "2027 14-Day 12-Testers Guide", href: "/blog/how-to-complete-14-days-12-testers-play-store-2027", tag: "Closed Test" }
-      : stage.slug.includes("ownership")
-        ? { label: "Play Console App Transfer Guide", href: "/blog/transfer-app-between-play-console-accounts", tag: "Transfer" }
-        : { label: "2027 Play Publishing Checklist", href: "/blog/publish-app-on-google-play-2027-guide", tag: "2027 Guide" };
+    stage.slug.includes("production-access")
+      ? { label: "Google Play Production Access Guide (2027)", href: "/blog/google-play-production-access-guide-apply-unlock", tag: "Production" }
+      : stage.slug.includes("closed-testing")
+        ? { label: "2027 14-Day 12-Testers Guide", href: "/blog/how-to-complete-14-days-12-testers-play-store-2027", tag: "Closed Test" }
+        : stage.slug.includes("ownership")
+          ? { label: "Play Console App Transfer Guide", href: "/blog/transfer-app-between-play-console-accounts", tag: "Transfer" }
+          : { label: "2027 Play Publishing Checklist", href: "/blog/publish-app-on-google-play-2027-guide", tag: "2027 Guide" };
 
   return {
     kind: "playbooks",
