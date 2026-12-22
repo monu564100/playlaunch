@@ -32,8 +32,7 @@ export type WhatsAppLocation =
   | "floating_button"
   | "mobile_sticky_bar"
   | "subpage"
-  | "compare_hero"
-  | "contact_redirect";
+  | "compare_hero";
 
 /**
  * Placeholder GA4 event dispatcher.

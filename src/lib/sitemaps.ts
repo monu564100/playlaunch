@@ -115,7 +115,6 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
       })),
       { url: `${SITE_URL}/about-the-team`, lastModified: catalogMod, changeFrequency: "monthly", priority: 0.6 },
       { url: `${SITE_URL}/editorial-policy`, lastModified: catalogMod, changeFrequency: "monthly", priority: 0.6 },
-      { url: `${SITE_URL}/contact`, lastModified: "2026-12-23T00:00:00.000Z", changeFrequency: "monthly", priority: 0.7 },
       { url: `${SITE_URL}/privacy-policy`, lastModified: todayMod, changeFrequency: "yearly", priority: 0.3 },
       { url: `${SITE_URL}/terms`, lastModified: legalMod, changeFrequency: "yearly", priority: 0.3 },
       { url: `${SITE_URL}/refund-policy`, lastModified: todayMod, changeFrequency: "yearly", priority: 0.3 },
