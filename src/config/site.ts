@@ -772,6 +772,7 @@ export const siteConfig = {
           { label: "ASO Asset Design", href: "/aso-assets" },
           { label: "Play Store Publishing", href: "/play-store-publishing" },
           { label: "Ownership Transfer", href: "/app-ownership-transfer" },
+          { label: "Contact on WhatsApp", href: "/contact" },
         ],
       },
       {
