@@ -117,8 +117,9 @@ export async function MdxArticleRenderer({
             Need help launching your Android app without policy delays?
           </p>
           <p className="mt-1 text-sm text-[#5B6577]">
-            Audit, ASO store assets, live publishing in 2–3 days*, and full
-            Play Console ownership transfer in under 48 hours*.
+            Audit, ASO store assets, live publishing (target 2–3 days* after
+            audit), and official Play Console ownership transfer typically in
+            under 48 hours* once processed by Google.
           </p>
         </div>
         <div className="shrink-0">

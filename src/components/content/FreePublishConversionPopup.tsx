@@ -98,8 +98,8 @@ export function FreePublishConversionPopup() {
           {[
             "Day 0 app policy, permissions & API 36 compliance audit",
             "ASO icon, feature banner & Play Store screenshots included",
-            "Published via PlayLaunch Org Console in 2–3 days*",
-            "100% ownership transferred to your console in <48 hours*",
+            "Published via PlayLaunch Org Console (target 2–3 days* after audit)",
+            "100% ownership transferred once your console verifies (<48h* review*)",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2">
               <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#00C07F]/18 text-[#00754B]">

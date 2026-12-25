@@ -84,7 +84,7 @@ export const GUIDES_DATA: Record<GuideSlug, GuideConfig> = {
     slug: "publish-app-in-playstore",
     metaTitle: "Publish App in Play Store (2027): Real Visual Blueprint",
     metaDescription:
-      "Want to publish an app in Play Store without 3-week delays? Real Android Studio & Play Console screenshots, 9 humanized steps, API 36 rules & cited Google docs.",
+      "Publish an app in Play Store without 3-week delays: real Android Studio & Play Console screenshots, 9 steps, API 36 rules & cited Google docs.",
     eyebrow: "Interactive Play Console Blueprint · 2027 Edition",
     h1: "How to Publish an App in Play Store: Step-by-Step Guide (2027)",
     subtitle:

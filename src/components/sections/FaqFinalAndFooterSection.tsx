@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Mail, MessageCircle } from "lucide-react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 import { trackWhatsAppClick } from "@/lib/analytics";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -61,28 +61,21 @@ export function FaqSection() {
                   </m.span>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <m.div
-                      id={`faq-panel-${index}`}
-                      initial={
-                        prefersReduced ? false : { opacity: 0, height: 0 }
-                      }
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={
-                        prefersReduced
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 300, damping: 32 }
-                      }
-                      className="overflow-hidden"
-                    >
-                      <p className="border-t border-[#E6EAF2]/70 px-6 pt-4 pb-6 text-sm leading-relaxed text-[#5B6577] sm:text-base">
-                        {faq.answer}
-                      </p>
-                    </m.div>
-                  )}
-                </AnimatePresence>
+                <div
+                  id={`faq-panel-${index}`}
+                  aria-hidden={!isOpen}
+                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                    isOpen
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <p className="border-t border-[#E6EAF2]/70 px-6 pt-4 pb-6 text-sm leading-relaxed text-[#5B6577] sm:text-base">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
               </div>
             );
           })}

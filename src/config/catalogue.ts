@@ -86,9 +86,9 @@ export const PUBLIC_PACKAGES: PublicPackage[] = [
   {
     id: "android-application",
     name: "ANDROID APPLICATION",
-    startingPrice: "₹5,999 onwards",
+    startingPrice: "₹4,999 onwards",
     summary:
-      "Business, utility and customer applications built with Flutter or React Native.",
+      "Business, portfolio and utility applications built with Flutter or React Native.",
     categorySlug: "business-utility-apps",
   },
   {

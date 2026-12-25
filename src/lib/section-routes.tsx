@@ -59,8 +59,9 @@ export function renderSectionArchive(section: ContentSection, pageNum = 1) {
 export function getPaginationParams(section: ContentSection) {
   const total = getArticlesForSection(section).length;
   const totalPages = Math.max(1, Math.ceil(total / ARTICLES_PER_PAGE));
-  return Array.from({ length: totalPages }, (_, i) => ({
-    page: String(i + 1),
+  if (totalPages <= 1) return [];
+  return Array.from({ length: totalPages - 1 }, (_, i) => ({
+    page: String(i + 2),
   }));
 }
 

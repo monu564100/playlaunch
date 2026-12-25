@@ -39,8 +39,8 @@ export function HeroSection() {
 
           <h1 className="mt-6 font-heading text-[clamp(40px,5.1vw,72px)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#0B1220]">
             Launch Your App on{" "}
-            <span className="text-brand-gradient">Google Play</span> in 2-3 Days.
-            Own It in 48 Hours.
+            <span className="text-brand-gradient">Google Play</span> in 2–3 Days*.
+            Own It After Review.
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#5B6577] sm:text-xl">
@@ -141,7 +141,7 @@ export function HeroSection() {
               <p className="text-xs font-semibold text-[#0B1220]">
                 {siteConfig.hero.floatingBadges[2].label}
               </p>
-              <p className="text-[11px] text-[#5B6577]">Under 48 hours*</p>
+              <p className="text-[11px] text-[#5B6577]">Post-review &lt;48h* target</p>
             </div>
           </div>
         </div>

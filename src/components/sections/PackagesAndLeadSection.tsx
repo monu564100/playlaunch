@@ -66,7 +66,7 @@ export function PackagesAndLeadSection() {
                 href="/services"
                 className="inline-flex items-center gap-2 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-2 text-xs font-semibold text-[#1D56E0] transition-colors hover:bg-[#DBEAFE]"
               >
-                Explore Complete Website &amp; App Catalogue (170+ Categories)
+                Explore Complete Website &amp; App Catalogue (203 Categories)
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>

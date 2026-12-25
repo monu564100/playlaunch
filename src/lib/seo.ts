@@ -6,9 +6,9 @@ import {
 } from "@/config/regions";
 
 export const HOME_TITLE =
-  "PlayLaunch | Google Play Launch 2–3 Days* (<48h Transfer)";
+  "PlayLaunch | Publish Your App on Google Play + Full Transfer";
 export const HOME_DESCRIPTION =
-  "PlayLaunch (Play Launch) gets your Android app live on Google Play in 2–3 days* with Day 0 audit, ASO assets & <48h ownership transfer. Book on WhatsApp.";
+  "Launch your Android app on Google Play (target 2–3 days after audit; review up to 7+ days) with Day 0 audit, ASO assets & Console transfer. Book on WhatsApp.";
 
 export function buildPageMetadata({
   title,
@@ -16,12 +16,14 @@ export function buildPageMetadata({
   path = "/",
   type = "website",
   keywords,
+  noIndex = false,
 }: {
   title: string;
   description: string;
   path?: string;
   type?: "website" | "article";
   keywords?: string[];
+  noIndex?: boolean;
 }): Metadata {
   const canonicalUrl = path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
 
@@ -51,10 +53,10 @@ export function buildPageMetadata({
       },
     },
     robots: {
-      index: true,
+      index: !noIndex,
       follow: true,
       googleBot: {
-        index: true,
+        index: !noIndex,
         follow: true,
         "max-video-preview": -1,
         "max-image-preview": "large",

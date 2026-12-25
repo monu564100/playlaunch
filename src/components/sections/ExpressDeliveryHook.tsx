@@ -32,17 +32,17 @@ const MODE_COPY: Record<
     label: "Mobile App",
     startingInr: "From ₹4,999",
     trackLabel: "PlayLaunch Express (Android / Flutter App)",
-    timelineSteps: ["0h Scope & Branding", "8h UI + API Sync", "16h AAB & QA", "<24h Ready*"],
+    timelineSteps: ["Day 0 Scope", "Day 1 UI", "Day 2 AAB", "2–4d Ready*"],
     whatsappMsg:
-      "Hi PlayLaunch! I saw your <1 Day Express hook and want fast delivery for my Mobile App.",
+      "Hi PlayLaunch! I saw your Express App Catalogue (from ₹4,999) and want fast build delivery for my Mobile App.",
   },
   website: {
     label: "Website",
     startingInr: "From ₹999",
     trackLabel: "PlayLaunch Express (Website / Storefront)",
-    timelineSteps: ["0h Template Pick", "4h Copy & Brand", "12h Speed & SEO", "<24h Live*"],
+    timelineSteps: ["0h Template", "Day 1 Copy", "Day 2 SEO", "2–4d Live*"],
     whatsappMsg:
-      "Hi PlayLaunch! I saw your <1 Day Express hook and want fast delivery for my Website.",
+      "Hi PlayLaunch! I saw your Express Website Catalogue (from ₹999) and want fast build delivery for my Website.",
   },
 };
 
@@ -128,7 +128,7 @@ export function ExpressDeliveryHook({
           </p>
           <span className="inline-flex items-center gap-1 rounded-md bg-[#0B1220] px-2 py-0.5 text-[11px] font-bold text-white">
             <Clock className="h-3 w-3 text-[#25D366]" />
-            <span>&lt; 1 Day · {activeCopy.startingInr}</span>
+            <span>2–4d* Build · {activeCopy.startingInr}</span>
           </span>
         </div>
 
@@ -160,7 +160,7 @@ export function ExpressDeliveryHook({
                 className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-bold text-[#00754B] ring-1 ring-[#A7F3D0]"
               >
                 <CheckCircle2 className="h-3 w-3 text-[#00C07F]" />
-                <span>Delivered &lt; 24 hrs*</span>
+                <span>2–4 Days* Build</span>
               </m.span>
             </div>
 
@@ -209,7 +209,7 @@ export function ExpressDeliveryHook({
                 <Package className="h-3.5 w-3.5 text-[#64748B]" />
                 <span>Flipkart / Amazon Parcel Delivery</span>
               </span>
-              <span className="font-semibold">2–4 Days Shipping</span>
+              <span className="font-semibold">3–5 Days Shipping</span>
             </div>
             <div className="relative h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
               <m.div
@@ -306,7 +306,7 @@ export function ExpressDeliveryHook({
               href="/services"
               className="inline-flex items-center gap-1 text-xs font-bold text-[#1D56E0] hover:underline"
             >
-              <span>170+ Services &amp; Quote Calculator</span>
+              <span>203 Services &amp; Quote Calculator</span>
               <ArrowRight className="h-3 w-3" />
             </Link>
             <a

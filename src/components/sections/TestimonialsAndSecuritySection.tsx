@@ -36,10 +36,10 @@ export function TestimonialsAndSecuritySection() {
       tag: "Fast Release*",
     },
     {
-      badge: "Step 04 · <48 Hours*",
+      badge: "Step 04 · Post-Review <48h*",
       title: "Zero Lock-In Console Ownership Transfer",
       detail:
-        "Once published and your Play Console is active, full ownership, package ID, store listing, and metrics transfer directly to your account.",
+        "Once published and your Play Console is active, full ownership, package ID, store listing, and metrics transfer directly to your console (typically under 48 hours* once Google processes the transfer).",
       tag: "100% Client IP",
     },
   ];

@@ -63,7 +63,7 @@ function slugHash(str: string): number {
 }
 
 function fitTitle(primary: string, brandSuffix = " | PlayLaunch"): string {
-  const maxTotal = 59;
+  const maxTotal = 58;
   const full = `${primary}${brandSuffix}`;
   if (full.length <= maxTotal) return full;
   if (primary.length <= maxTotal) return primary;
@@ -72,11 +72,44 @@ function fitTitle(primary: string, brandSuffix = " | PlayLaunch"): string {
 }
 
 function fitDesc(primary: string, fallbackTail?: string): string {
+  const maxRaw = 146;
   const combined = fallbackTail ? `${primary} ${fallbackTail}` : primary;
-  if (combined.length <= 154) return combined;
-  if (primary.length <= 154 && primary.length >= 115) return primary;
-  const cut = combined.slice(0, 152).replace(/\s+\S*$/, "");
+  if (combined.length <= maxRaw) return combined;
+  if (primary.length <= maxRaw && primary.length >= 110) return primary;
+  const cut = combined.slice(0, maxRaw - 2).replace(/\s+\S*$/, "");
   return `${cut}.`;
+}
+
+export const PROTECTED_MARKET_SLUGS = new Set<string>([
+  "fintech-payments-in-brazil",
+  "edtech-coaching-lms-in-vietnam",
+  "ecommerce-store-in-india",
+  "quick-commerce-grocery-in-india",
+  "fintech-payments-in-india",
+  "edtech-coaching-lms-in-india",
+  "food-delivery-restaurant-in-india",
+  "ai-chatbot-productivity-in-india",
+  "fintech-payments-in-united-states",
+  "ai-chatbot-productivity-in-united-states",
+  "ecommerce-store-in-united-states",
+  "fintech-payments-in-united-kingdom",
+  "ecommerce-store-in-united-kingdom",
+  "quick-commerce-grocery-in-uae",
+  "ecommerce-store-in-uae",
+  "fintech-payments-in-uae",
+]);
+
+export function isProgrammaticHubIndexable(kind: ProgrammaticKind): boolean {
+  return kind !== "solutions";
+}
+
+export function isProgrammaticPageIndexable(
+  kind: ProgrammaticKind,
+  slug: string
+): boolean {
+  if (kind === "solutions") return false;
+  if (kind === "markets") return PROTECTED_MARKET_SLUGS.has(slug);
+  return true;
 }
 
 const CORE_FRAMEWORK_SLUGS = new Set(CORE_FRAMEWORKS.map((c) => c.slug));
@@ -200,7 +233,7 @@ function buildSolutionRecord(item: ServiceItem, category: ServiceCategory, idx: 
     [
       { label: `${item.name} Starter`, value: `${lowPrice}*` },
       { label: `${category.shortTitle} Mid Tier`, value: `${midPrice}*` },
-      { label: "Build Velocity", value: isExpressEligible ? "<1 Day* Scoped Ready" : "Sprint Estimate*" },
+      { label: "Build Velocity", value: isExpressEligible ? "2–4d* Express Build" : "Sprint Estimate*" },
       { label: "Play Shelf Track", value: rules.playCategory.split("/")[0].trim() },
     ],
     [
@@ -584,13 +617,41 @@ function buildLocationRecord(loc: LaunchLocationRecord, idx: number): Programmat
   const shortName = loc.name.split("(")[0].trim();
   const title = fitTitle(`Publish Android App in ${shortName} | PlayLaunch`);
   const desc = fitDesc(
-    `Google Play launch desk for ${loc.name} (${loc.currency}): solve $25 fee payments (${loc.paymentRailNote.slice(0, 42)}), D-U-N-S, and go live in 2-3 days*.`
+    `Google Play launch desk in ${shortName} (${loc.currency}): fix $25 card issues, skip 14d blocks via org console, go live 2-3d* & transfer.`
   );
 
   const siblings = [1, 2, 3].map((o) => {
     const s = LAUNCH_LOCATIONS[(idx + o) % LAUNCH_LOCATIONS.length];
     return { label: `${s.name.split("(")[0].trim()} Launch Desk`, href: `/launch-desk/${s.slug}`, tag: s.currency };
   });
+
+  const lh = slugHash(loc.slug);
+  const introVariants = [
+    `Launching an Android product from ${loc.name} brings specific operational hurdles around ${loc.currency} billing setup, Google Payments $25 registration acceptance, and ${loc.dunsAuthority} corporate checks before Google Play approval.`,
+    `Developers and agencies in ${loc.name} often hit launch delays outside engineering—ranging from ${loc.paymentRailNote.split(".")[0]} to multi-week ${loc.dunsAuthority} verification and closed-testing queues.`,
+    `PlayLaunch supports software teams across ${loc.name} (${loc.countryGroup}) with pre-submission compliance audits, studio ASO graphics, target 2–3 day* publishing through an established Organization Console, and post-review ownership transfer.`,
+  ];
+
+  const locationHeaders = [
+    ["Launch Dimension", `${shortName} Context`, "PlayLaunch Workflow"],
+    ["Release Gate", `${loc.countryGroup} Requirement`, "Managed Safeguard"],
+    ["Operational Check", `${shortName} (${loc.currency}) Setup`, "Audit & Handover Path"],
+  ];
+
+  const quickFactsVariants = [
+    [
+      { label: "Billing Currency", value: loc.currency },
+      { label: "Corporate Registry", value: loc.dunsAuthority.split(" ")[0] },
+      { label: "Session Window", value: loc.timezoneOffsetNote.split("—")[0].trim() },
+      { label: "Release + Transfer", value: "2–3d* Live / <48h* Review*" },
+    ],
+    [
+      { label: "Local Market", value: shortName },
+      { label: "D-U-N-S Entity Path", value: loc.dunsAuthority.split("(")[0].trim().slice(0, 24) },
+      { label: "Kickoff Call", value: "Under 30 Mins (WhatsApp)" },
+      { label: "Transfer Scope", value: "100% Package + Users" },
+    ],
+  ];
 
   return {
     kind: "launch-desk",
@@ -602,7 +663,7 @@ function buildLocationRecord(loc: LaunchLocationRecord, idx: number): Programmat
     seoTitle: title,
     seoDescription: desc,
     h1: `Publish Your App on Google Play from ${loc.name}`,
-    intro: `Launching an Android product from ${loc.name} involves handling ${loc.currency} billing nuances, international Google Payments $25 registration checks, ${loc.dunsAuthority}, and local policy expectations cleanly.`,
+    intro: introVariants[lh % introVariants.length],
     keywords: [
       `publish app on google play ${shortName.toLowerCase()}`,
       `google play developer account ${shortName.toLowerCase()}`,
@@ -610,47 +671,59 @@ function buildLocationRecord(loc: LaunchLocationRecord, idx: number): Programmat
       `app ownership transfer ${shortName.toLowerCase()}`,
     ],
     whatsappMessage: `Hi PlayLaunch! I am launching an app from ${shortName} and want a quick 30-min call.`,
-    quickFacts: [
-      { label: "Local Currency", value: loc.currency },
-      { label: "D-U-N-S Corporate Registry", value: loc.dunsAuthority.split(" ")[0] },
-      { label: "Timezone Coverage", value: loc.timezoneOffsetNote.split("—")[0].trim() },
-      { label: "Launch + Transfer", value: "2–3d* Live / <48h* Transfer" },
-    ],
+    quickFacts: quickFactsVariants[lh % quickFactsVariants.length],
     tableTitle: `Play Console Ecosystem Reality in ${shortName}`,
-    tableHeaders: ["Launch Dimension", `Status in ${shortName}`, "PlayLaunch Solution"],
+    tableHeaders: locationHeaders[lh % locationHeaders.length],
     tableRows: [
-      ["Google Payments ($25 Fee)", loc.paymentRailNote, "We verify registration compatibility upfront during onboarding"],
-      ["Organization D-U-N-S Setup", loc.dunsAuthority, "Launch immediately via PlayLaunch Org Console instead of 30-day D-U-N-S waits"],
-      ["Merchant Payouts", loc.merchantNote, "Configure external commerce or Play Billing compliance safely"],
-      ["Regional Compliance", loc.complianceFocus, "Day 0 Pre-Launch Policy Audit catches local financial/privacy risks"],
+      ["Google Payments ($25 Fee)", loc.paymentRailNote, "Audit compatibility upfront or launch first via PlayLaunch Org Console"],
+      ["Organization D-U-N-S Setup", loc.dunsAuthority, "Target 2–3 days* live on our established console without waiting 30+ days for D-U-N-S"],
+      ["Merchant & Payout Rails", loc.merchantNote, "Separate external physical-goods payments from Play Billing digital unlocks cleanly"],
+      ["Regional Compliance Audit", loc.complianceFocus, "Day 0 AAB + permission + Data Safety review eliminates preventable policy holds"],
     ],
     checklistTitle: `${shortName} Developer Play Store Readiness Checklist`,
     checklist: [
-      loc.paymentRailNote,
-      loc.complianceFocus,
-      loc.timezoneOffsetNote,
-      "Align Privacy Policy, in-app account deletion, and verified demo login credentials before submission.",
+      `Payment verification readiness in ${shortName}: ${loc.paymentRailNote}`,
+      `Regional policy watchout: ${loc.complianceFocus}`,
+      `Entity alignment for transfer: verify details match ${loc.dunsAuthority}`,
+      `Kickoff logistics (${loc.countryGroup}): ${loc.timezoneOffsetNote}`,
+      "Prepare active HTTPS Privacy Policy, in-app account deletion flow, targetSdk 36 compliance, and live reviewer test credentials.",
     ],
-    narrativeHeading: `Fast-Tracking ${shortName} Startups, Freelancers & Studios`,
+    narrativeHeading: [
+      `Fast-Tracking ${shortName} Startups, Freelancers & Studios`,
+      `Shipping Compliant Android Releases from ${shortName} Without Console Bottlenecks`,
+      `How ${shortName} Developers Avoid 14-Day Closed Testing & Card Declines`,
+    ][lh % 3],
     narrativeParagraphs: [
-      `Android builders across ${loc.name} run into recurring friction outside code: virtual FX card rejections during $25 Play Console signup, up to 30-day Dun & Bradstreet entity delays against ${loc.dunsAuthority}, and strict regulatory flags around financial, health, or data collection apps.`,
-      `Instead of losing 3–4 weeks to closed-testing drops or verification stalls, PlayLaunch audits your `.concat(
-        "`.aab` on Day 0, designs high-conversion store graphics on Day 1, publishes cleanly in 2–3 days* from our established Organization Console, and transfers full ownership once your local receiving Play Console is ready in under 48 hours*."
-      ),
+      [
+        `Founders building in ${loc.name} regularly encounter non-coding bottlenecks before their first Play Store install: international card declines during the one-time $25 signup, lengthy ${loc.dunsAuthority} corporate cross-checks, and personal console locks requiring 12 testers opted in for 14 days.`,
+        `Across ${shortName} (${loc.countryGroup}), engineering teams frequently finish clean Android App Bundles on schedule only to get stalled by ${loc.complianceFocus} or inconsistent ${loc.paymentRailNote} setup rules during Play Console review.`,
+        `With mobile growth accelerating across ${loc.name}, losing three to four weeks in closed-testing churn or rejected Data Safety questionnaires delays user acquisition and client handoffs unnecessarily.`,
+      ][lh % 3],
+      [
+        `On the store presentation side, weak screenshots and unaligned metadata depress browse-to-install conversion across competitive ${loc.currency} app categories. PlayLaunch runs a thorough Day 0 technical audit covering merged permissions, Data Safety accuracy, crash/ANR stability, and ${loc.merchantNote}.`,
+        `PlayLaunch eliminates guesswork through a four-stage sprint: audit your binary on Day 0, produce a custom 512px icon, 1024×500 banner, screenshot set, and keyword copy on Day 1, and target live publishing via our established Organization Console in 2–3 days* (Google review can take up to 7+ days).`,
+        `Rather than relying on risky third-party tester farms or rushed template uploads, our engineering team prepares reviewer demo notes, optimizes local Play Store ASO copy for ${shortName} users, and monitors store review through publication.`,
+      ][(lh + 1) % 3],
+      `Once your app is live and your destination Play Console account in ${shortName} completes Google identity verification, we coordinate official Play Console App Transfer (support.google.com/googleplay/android-developer/answer/6230247). Package name, install base, ratings, reviews, and signing continuity move to your console—typically within 48 hours* once Google processes the transfer.`,
     ],
     faqs: [
       {
         question: `Can developers in ${shortName} receive full ownership of the live Play Store app later?`,
-        answer: `Yes. As long as your destination Play Console account in ${shortName} completes Google's standard identity verification and transfer checks (answer/6230247), PlayLaunch transfers full package ID, ratings, and install history in under 48 hours*.`,
+        answer: `Yes. As long as your destination Play Console account in ${shortName} completes Google's standard verification and transfer prerequisites (answer/6230247), PlayLaunch transfers package ID, ratings, and installs—typically within 48 hours* once Google processes the request.`,
       },
       {
-        question: `What payment methods work with PlayLaunch from ${shortName}?`,
-        answer: `Message +91 87896 01387 on WhatsApp for transparent USD or INR-equivalent scope quotes suited to international agencies, startups, and freelancers.`,
+        question: `How does ${loc.dunsAuthority} affect ${shortName} startups launching on Google Play?`,
+        answer: `Dun & Bradstreet syncing for ${shortName} entities can take weeks and delay Organization verification. Launching through PlayLaunch's established Organization Console first avoids the 14-day personal 12-tester wait, targeting 2–3 days* after audit while your console verifies.`,
+      },
+      {
+        question: `What payment methods and starting rates apply for ${shortName} founders?`,
+        answer: `Message +91 87896 01387 on WhatsApp for transparent USD or INR quotes tailored to ${shortName} startups and agencies—plus optional ready-to-launch websites from ₹999 and Android app builds from ₹4,999 (typically 2–4 days* express delivery).`,
       },
     ],
     relatedLinks: [
       { label: "Compare: Testers Community vs PlayLaunch", href: "/compare/testerscommunity-vs-playlaunch", tag: "Compare" },
-      { label: "App Ownership Transfer Service", href: "/app-ownership-transfer", tag: "<48h Transfer" },
+      { label: "Official Play Console Ownership Transfer", href: "/app-ownership-transfer", tag: "Transfer" },
+      { label: "Google Play Review Time Expectations", href: "/blog/how-long-does-google-play-review-take", tag: "Review Time" },
       ...siblings,
     ],
   };

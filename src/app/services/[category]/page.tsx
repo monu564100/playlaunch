@@ -101,35 +101,34 @@ export default async function ServiceCategoryPage({
   )
     .slice(catIndex % Math.max(1, CATALOGUE_CATEGORIES.length - 4), (catIndex % Math.max(1, CATALOGUE_CATEGORIES.length - 4)) + 3);
 
+  const categoryFaqs = [
+    {
+      question: `How much does ${cat.title.toLowerCase()} development cost in India?`,
+      answer: `${cat.title} start at ${formatInr(minPrice)} for template-based Low Budget builds and scale into Mid-Range customized designs, backend dashboards, and API integrations, or scoped Advanced custom systems.`,
+    },
+    {
+      question: `How fast can PlayLaunch deliver ${cat.shortTitle} projects?`,
+      answer: `Prebuilt, tested ${cat.shortTitle} solutions with client content ready follow a 2–4 day* delivery target, while Google Play Store review targets 2–3 days* after audit (Google review can take up to 7 days or longer).`,
+    },
+    {
+      question:
+        "Can PlayLaunch also publish my mobile app on Google Play and transfer ownership?",
+      answer:
+        "Yes. We provide a complete pre-submission app audit, ASO assets, live Google Play Store launch via our established organization console (target 2–3 days* after audit; Google review can take up to 7 days or longer), and complete Play Console ownership transfer typically in under 48 hours* once Google processes the transfer.",
+    },
+  ];
+
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: `How much does ${cat.title.toLowerCase()} development cost in India?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `${cat.title} start at ${formatInr(minPrice)} for template-based Low Budget builds and scale into Mid-Range customized designs, backend dashboards, and API integrations, or scoped Advanced custom systems.`,
-        },
+    mainEntity: categoryFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
       },
-      {
-        "@type": "Question",
-        name: `How fast can PlayLaunch deliver ${cat.shortTitle} projects?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `Prebuilt, tested ${cat.shortTitle} solutions with client content ready can ship in under 1 day* to 2–4 days, while custom Mid-Range builds and Google Play Store publishing target 2–3 days* for store review.`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can PlayLaunch also publish my mobile app on Google Play and transfer ownership?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. We provide a complete pre-submission app audit, ASO assets, live Google Play Store launch via our established organization console targeting 2–3 days*, and complete Play Console ownership transfer in under 48 hours*.",
-        },
-      },
-    ],
+    })),
   };
 
   return (
@@ -299,7 +298,7 @@ export default async function ServiceCategoryPage({
                       • Conversion-tuned <Link href="/aso-assets" className="font-semibold text-[#1D56E0] hover:underline">ASO Screenshots &amp; Feature Graphic</Link> pack
                     </li>
                     <li>
-                      • <Link href="/app-ownership-transfer" className="font-semibold text-[#1D56E0] hover:underline">Full Ownership Transfer</Link> to your verified Play Console in under 48 hours
+                      • <Link href="/app-ownership-transfer" className="font-semibold text-[#1D56E0] hover:underline">Full Ownership Transfer</Link> to your verified Play Console (typically &lt;48h* once Google processes the transfer)
                     </li>
                   </ul>
                 </div>
@@ -360,6 +359,34 @@ export default async function ServiceCategoryPage({
                 </div>
                 <ArrowRight className="h-4 w-4 shrink-0 text-[#00754B]" />
               </Link>
+            </div>
+          </section>
+
+          {/* Visible Server-Rendered Category FAQs matching FAQPage Schema */}
+          <section
+            aria-labelledby="category-faq-heading"
+            className="mt-14 border-t border-[#E6EAF2] pt-12"
+          >
+            <h2
+              id="category-faq-heading"
+              className="font-heading text-2xl font-extrabold text-[#0B1220]"
+            >
+              Common Questions About {cat.shortTitle}
+            </h2>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {categoryFaqs.map((faq) => (
+                <article
+                  key={faq.question}
+                  className="rounded-2xl border border-[#E6EAF2] bg-[#F8FAFC]/70 p-6"
+                >
+                  <h3 className="font-heading text-base font-bold text-[#0B1220]">
+                    {faq.question}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#5B6577]">
+                    {faq.answer}
+                  </p>
+                </article>
+              ))}
             </div>
           </section>
         </div>

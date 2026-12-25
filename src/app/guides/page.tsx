@@ -13,7 +13,7 @@ import {
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Google Play Store Visual Publishing Guides (2027) | PlayLaunch",
+  title: "Google Play Visual Publishing Guides | PlayLaunch",
   description:
     "Step-by-step interactive Play Console blueprints with official Android Studio & Google Play screenshots, checklists, Data Safety & Closed Testing guides.",
   path: "/guides",

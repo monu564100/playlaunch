@@ -157,7 +157,7 @@ export const COMPARE_PAGES: Record<string, ComparePageConfig> = {
       {
         feature: "Typical Time to Live Production Listing",
         values: [
-          { type: "text", value: "2–3 Days* (Express web/app builds <1 day*)", highlight: true },
+          { type: "text", value: "2–3 Days* (Express web/app builds 2–4 days*)", highlight: true },
           { type: "text", value: "16–23+ Days (14d testing + Prod review + release review)" },
         ],
       },
@@ -234,7 +234,7 @@ export const COMPARE_PAGES: Record<string, ComparePageConfig> = {
           "Catches Data Safety, API 36, permission & WebView policy rejections before submission",
           "Includes bespoke 512px icon, 1024x500 feature graphic, screenshots, and keyword copy",
           "Full package ownership, installs, and ratings transferred to your console in under 48h*",
-          "Direct WhatsApp engineer support + express <1 day* website/app build options",
+          "Direct WhatsApp engineer support + 2–4 day* express website/app build options",
         ],
         cons: [
           "Higher investment than a $15 self-serve tester pool",
@@ -480,7 +480,7 @@ export const COMPARE_PAGES: Record<string, ComparePageConfig> = {
         heading: "Which Alternative Saves the Most Time & Rejection Risk?",
         paragraphs: [
           "Choosing the wrong path wastes more than money—it costs weeks of launch momentum. Before picking a closed-testing marketplace, check whether your app is compliant on permissions, Data Safety disclosures, Android 16 (API 36), and WebView utility.",
-          "If your deadline is measured in days rather than weeks, or you need prebuilt e-commerce, booking, or quick-commerce websites/apps shipped faster than traditional development (<1 day* for scoped ready builds), schedule a quick <30-min call with PlayLaunch on WhatsApp.",
+          "If your deadline is measured in days rather than weeks, or you need prebuilt e-commerce, booking, or quick-commerce websites/apps shipped faster than traditional development (2–4 days* for scoped ready builds), schedule a quick <30-min call with PlayLaunch on WhatsApp.",
         ],
       },
     ],
@@ -524,7 +524,7 @@ export const COMPARE_PAGES: Record<string, ComparePageConfig> = {
       {
         question: "Can PlayLaunch build both my website/app AND publish it to Play Store?",
         answer:
-          "Yes. Browse 200+ ready-to-launch categories on our interactive Service Catalogue starting from INR 999, with scoped <1-day* express prebuilt launches alongside managed Google Play publishing and ownership transfer.",
+          "Yes. Browse 203 ready-to-launch categories on our interactive Service Catalogue starting from INR 999 (websites) and INR 4,999 (Android apps), with scoped 2–4 day* express prebuilt launches alongside managed Google Play publishing.",
       },
     ],
     relatedLinks: [

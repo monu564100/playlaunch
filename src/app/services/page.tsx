@@ -15,9 +15,9 @@ import { ServiceCatalogueClient } from "@/components/catalogue/ServiceCatalogueC
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
-    title: "Website & App Service Catalogue (INR Pricing) | PlayLaunch",
+    title: "Website & App Service Catalogue (203 INR Builds) | PlayLaunch",
     description:
-      "Browse 170+ website, Android app, quick-commerce, SaaS & AI builds in India from ₹999 with an instant INR cost calculator & <1 day express delivery.",
+      "Browse 203 website, Android app, quick-commerce, SaaS & AI builds in India from ₹999 (websites) & ₹4,999 (apps) with an INR calculator & 2–4d* express delivery.",
     path: "/services",
     keywords: [
       "website development cost india",
@@ -65,35 +65,37 @@ export default function ServicesCataloguePage() {
     })),
   };
 
+  const servicesFaqs = [
+    {
+      question: "How do Low Budget, Mid-Range, and Advanced tiers differ?",
+      answer:
+        "Low Budget builds use tested templates, reusable backend modules, 1–2 user roles, and 7-day support. Mid-Range adds customized UI/branding, extended database schemas, advanced admin panels, multiple integrations, and 30-day support. Advanced systems with complex multi-role workflows are individually scoped.",
+    },
+    {
+      question:
+        "Can you build quick-commerce and hyperlocal delivery apps cleanly on a fast budget?",
+      answer:
+        "Yes. Our food, grocery, milk, medicine, and hyperlocal delivery app stacks support dark-store dispatch, rider partner apps, live ETA tracking, and WhatsApp alerts with 2–4 day* prebuilt delivery targets once content is ready.",
+    },
+    {
+      question:
+        "Are Play Store publishing and Google developer fees included in app development prices?",
+      answer:
+        "Google developer account fees ($25 one-time), hosting, domains, paid plugins, and AI model API usage are billed separately. Play Store publishing assistance (₹2,999) and PlayLaunch's full audit + ASO + publishing (target 2–3 days* after audit; Google review can take up to 7+ days) + official transfer workflow are available transparently.",
+    },
+  ];
+
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "How do Low Budget, Mid-Range, and Advanced tiers differ?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Low Budget builds use tested templates, reusable backend modules, 1–2 user roles, and 7-day support. Mid-Range adds customized UI/branding, extended database schemas, advanced admin panels, multiple integrations, and 30-day support. Advanced systems with complex multi-role workflows are individually scoped.",
-        },
+    mainEntity: servicesFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
       },
-      {
-        "@type": "Question",
-        name: "Can you build quick-commerce and hyperlocal delivery apps faster than traditional marketplaces?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Our food, grocery, milk, medicine, and hyperlocal delivery app stacks support dark-store dispatch, rider partner apps, live ETA tracking, and WhatsApp alerts engineered for ultra-fast local delivery.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Are Play Store publishing and hosting included in app development prices?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Developer account fees, hosting, domains, paid plugins, and AI model API usage are billed separately. Play Store publishing assistance (₹2,999), deployment, and PlayLaunch's full audit + ASO + publishing + <48h ownership transfer workflow are available as transparent add-ons.",
-        },
-      },
-    ],
+    })),
   };
 
   return (
@@ -163,6 +165,33 @@ export default function ServicesCataloguePage() {
 
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <ServiceCatalogueClient />
+
+          <section
+            aria-labelledby="services-faq-heading"
+            className="mt-16 border-t border-[#E6EAF2] pt-12"
+          >
+            <h2
+              id="services-faq-heading"
+              className="font-heading text-2xl font-extrabold text-[#0B1220]"
+            >
+              Frequently Asked Questions
+            </h2>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {servicesFaqs.map((faq) => (
+                <article
+                  key={faq.question}
+                  className="rounded-2xl border border-[#E6EAF2] bg-[#F8FAFC]/70 p-6"
+                >
+                  <h3 className="font-heading text-base font-bold text-[#0B1220]">
+                    {faq.question}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#5B6577]">
+                    {faq.answer}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
 
         <FinalCtaSection />

@@ -133,7 +133,7 @@ export function RegionLandingTemplate({ slug }: { slug: string }) {
                     href="/services"
                     className="inline-flex items-center gap-2 rounded-2xl border border-[#E6EAF2] bg-white px-5 py-3.5 text-sm font-semibold text-[#0B1220] hover:bg-[#F8FAFC]"
                   >
-                    <span>Explore 170+ App &amp; Web Services</span>
+                    <span>Explore 203 App &amp; Web Services</span>
                     <ArrowRight className="h-4 w-4 text-[#1D56E0]" />
                   </Link>
                 </div>

@@ -88,7 +88,7 @@ export const REGION_CONFIGS: RegionConfig[] = [
         includes: "Deep API 36 audit, custom icon/1024x500 banner/screenshots, live launch & ownership transfer",
       },
       {
-        tier: "Prebuilt Express Websites & Apps (<1 Day*)",
+        tier: "Prebuilt Express Websites & Apps (2–4 Days*)",
         usdEstimate: "From $15 / $69 USD*",
         inrReference: "₹999 Website / ₹4,999+ App base",
         includes: "Rapid deployment of ecommerce, quick-delivery, or business templates",
@@ -167,7 +167,7 @@ export const REGION_CONFIGS: RegionConfig[] = [
         includes: "Full manifest audit, icon/banner/screenshot kit, live launch & ownership transfer",
       },
       {
-        tier: "Prebuilt Express Websites & Apps (<1 Day*)",
+        tier: "Prebuilt Express Websites & Apps (2–4 Days*)",
         usdEstimate: "From $15 / $69 USD*",
         inrReference: "₹999 Website / ₹4,999+ App base",
         includes: "Tested ecommerce, booking, quick-commerce & SaaS foundations",
@@ -245,7 +245,7 @@ export const REGION_CONFIGS: RegionConfig[] = [
         includes: "Full audit, custom ASO assets, verified org launch & console transfer",
       },
       {
-        tier: "Prebuilt Express Websites & Apps (<1 Day*)",
+        tier: "Prebuilt Express Websites & Apps (2–4 Days*)",
         usdEstimate: "From $15 / $69 USD*",
         inrReference: "₹999 Website / ₹4,999+ App base",
         includes: "Rapid ecommerce, delivery, booking, education & utility stacks",
@@ -323,7 +323,7 @@ export const REGION_CONFIGS: RegionConfig[] = [
         includes: "Compliance audit, ASO asset suite, live publishing & official Play Console transfer",
       },
       {
-        tier: "Express Websites & Delivery Apps (<1 Day*)",
+        tier: "Express Websites & Delivery Apps (2–4 Days*)",
         usdEstimate: "From $15 / $69 USD*",
         inrReference: "₹999 Website / ₹4,999+ App base",
         includes: "Quick-commerce, food delivery, booking, and SME digital storefronts",
@@ -352,7 +352,7 @@ export const REGION_CONFIGS: RegionConfig[] = [
     cityFocus: "Dubai & Abu Dhabi",
     seoTitle: "Publish App on Google Play UAE & Dubai | PlayLaunch",
     seoDescription:
-      "Express Google Play launch & <1 day* website/app builds for UAE & Dubai startups. Audit, ASO, 2–3 day* publishing & full ownership transfer.",
+      "Express Google Play launch & 2–4 day* website/app builds for UAE & Dubai startups. Audit, ASO, 2–3 day* publishing & ownership transfer.",
     h1: "Publish Your App on Google Play in UAE & Dubai in 2–3 Days*",
     eyebrow: "UAE · Dubai & Abu Dhabi Express Launch Desk",
     intro:
@@ -369,7 +369,7 @@ export const REGION_CONFIGS: RegionConfig[] = [
     localContext: {
       heading: "Faster Execution Than Traditional Dubai Dev Agencies",
       summary:
-        "Most UAE agencies quote $10,000+ timelines just to ship an MVP or clear store review. PlayLaunch delivers reusable-foundation builds (<1 day* express ready), compliance audits, and Play Console handoff cleanly.",
+        "Most UAE agencies quote $10,000+ timelines just to ship an MVP or clear store review. PlayLaunch delivers reusable-foundation builds (2–4 days* express ready), compliance audits, and Play Console handoff cleanly.",
       points: [
         {
           title: "D-U-N-S & Free-Zone Trade License Delays Solved",
@@ -403,7 +403,7 @@ export const REGION_CONFIGS: RegionConfig[] = [
       },
       {
         tier: "Express Quick-Commerce & Business Stacks",
-        usdEstimate: "Prebuilt from <1 Day*",
+        usdEstimate: "Prebuilt from 2–4 Days*",
         inrReference: "From ₹999 Web / ₹4,999+ App / Custom UAE Bundle",
         includes: "Customer app, driver app, WhatsApp checkout & admin panel",
       },
@@ -480,7 +480,7 @@ export const REGION_CONFIGS: RegionConfig[] = [
         includes: "API 36 audit, custom icon/screenshots, live org launch & official console handoff",
       },
       {
-        tier: "Prebuilt Websites & Vertical Apps (<1 Day*)",
+        tier: "Prebuilt Websites & Vertical Apps (2–4 Days*)",
         usdEstimate: "From $15 / $69 USD*",
         inrReference: "₹999 Website / ₹4,999+ App base",
         includes: "Agri-tech, transport logistics, booking & ecommerce solutions",
@@ -559,7 +559,7 @@ export const REGION_CONFIGS: RegionConfig[] = [
         includes: "Compliance audit, ASO icon/1024x500 graphic/screenshots, org release & ownership transfer",
       },
       {
-        tier: "Prebuilt Express Websites & MVPs (<1 Day*)",
+        tier: "Prebuilt Express Websites & MVPs (2–4 Days*)",
         usdEstimate: "From $15 / $69 USD*",
         inrReference: "₹999 Website / ₹4,999+ App base",
         includes: "Rapid production launch from tested React/Next.js or Flutter/RN templates",
@@ -638,7 +638,7 @@ export const REGION_CONFIGS: RegionConfig[] = [
         includes: "API 36 pre-audit, custom ASO screenshots/feature graphic, org release & transfer",
       },
       {
-        tier: "Prebuilt Express Websites & Apps (<1 Day*)",
+        tier: "Prebuilt Express Websites & Apps (2–4 Days*)",
         usdEstimate: "From $15 / $69 USD*",
         inrReference: "₹999 Website / ₹4,999+ App base",
         includes: "Fixed-scope web & mobile launch packages for UK founders and SMEs",

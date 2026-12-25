@@ -253,7 +253,7 @@ export default function PublishWithout14DaysPage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#00754B]" />
-                    <span>Once live and once your console is ready, claim full custody through Google&apos;s official App Transfer workflow in under 48 hours*.</span>
+                    <span>Once live and once your console is ready, claim full custody through Google&apos;s official App Transfer workflow (typically under 48 hours* once Google processes it).</span>
                   </li>
                 </ul>
               </div>
@@ -316,10 +316,10 @@ export default function PublishWithout14DaysPage() {
                     desc: "Submit clean build via PlayLaunch's verified Organization Play Console for fast go-live.",
                   },
                   {
-                    step: "<48 Hours*",
+                    step: "Post-Review <48h*",
                     title: "Ownership Transfer",
                     href: "/app-ownership-transfer",
-                    desc: "Official Google Play Console transfer moving package ID, ratings & installs to your console.",
+                    desc: "Official Google Play Console transfer moving package ID, ratings & installs once processed by Google.",
                   },
                 ].map((card) => (
                   <Link

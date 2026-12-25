@@ -18,7 +18,8 @@ export const siteConfig = {
     name: "PlayLaunch",
     domain: "playlaunch.space",
     url: SITE_URL,
-    tagline: "Publish Your App on Google Play in 2–3 Days. Own It in 48 Hours.",
+    tagline:
+      "Target 2–3 Days* to Go Live on Google Play. Full Ownership Transfer After Review.",
     // TODO: Replace with your verified business support email address
     email: "hello@playlaunch.space",
     // TODO: Replace with your registered business/legal entity name and city
@@ -31,7 +32,7 @@ export const siteConfig = {
     disclaimer:
       "PlayLaunch is an independent service and is not affiliated with Google. Google Play is a trademark of Google LLC.",
     timelineFootnote:
-      "Timelines depend on app readiness and Google review times.",
+      "Target 2 to 3 days after audit; Google review can take up to 7 days or longer. Ownership transfer typically completes in under 48 hours once Google reviews and approves the transfer.",
   },
 
   whatsappMessages: {
@@ -74,9 +75,9 @@ export const siteConfig = {
 
   hero: {
     eyebrow: "Google Play Launch & Ownership Transfer Service",
-    headline: "Launch Your App on Google Play in 2-3 Days. Own It in 48 Hours.",
+    headline: "Launch Your App on Google Play in 2–3 Days*. Own It After Review.",
     subheading:
-      "App audit, ASO-ready store assets, live publishing from an established Play Console, and complete ownership transfer to your own account — handled end to end.",
+      "Day 0 compliance audit, ASO-ready store assets, live publishing from an established Organization Play Console (target 2–3 days after audit; Google review can take up to 7+ days), and full ownership transfer once Google processes it.",
     primaryCta: "Book on WhatsApp",
     secondaryCta: "See how it works",
     trustChips: [
@@ -110,9 +111,9 @@ export const siteConfig = {
       id: "transfer-window",
       prefix: "< ",
       value: 48,
-      suffix: " Hrs",
-      label: "Ownership Transfer Window*",
-      sublabel: "Moved to your Play Console",
+      suffix: " Hrs*",
+      label: "Target Transfer Handoff*",
+      sublabel: "After Google reviews transfer",
     },
     {
       id: "onboarding-call",
@@ -228,8 +229,8 @@ export const siteConfig = {
         step: "04",
         id: "transfer",
         title: "Ownership Transfer",
-        badge: "Under 48 Hrs*",
-        summary: "Full app ownership transferred cleanly to your own Google Play Console account.",
+        badge: "Target <48h* Post-Review",
+        summary: "Full app ownership transferred cleanly to your own Google Play Console account once Google processes it.",
         image: "/images/step-transfer.webp",
         imageAlt:
           "3D isometric illustration of a key transferring across two frosted console containers with a padlock",
@@ -237,7 +238,7 @@ export const siteConfig = {
           "Initiated once your Play Console account is verified and ready",
           "Official Google Play Console app transfer request submitted",
           "All store assets, reviews & app identity remain intact",
-          "Completed in under 48 hours* — 100% yours forever",
+          "Typically completes in <48h* once Google verifies the transfer",
         ],
       },
     ],
@@ -262,12 +263,12 @@ export const siteConfig = {
       {
         step: "2–3 Days*",
         title: "PlayLaunch Console",
-        caption: "ASO assets applied, declarations verified, published live.",
+        caption: "Target 2–3 days after audit (Google review can take up to 7+ days).",
       },
       {
-        step: "< 48 Hours*",
+        step: "<48h* Review*",
         title: "Your Console",
-        caption: "Official Google Play transfer puts 100% control in your hands.",
+        caption: "Official Google Play transfer moves 100% control once processed.",
       },
     ],
   },
@@ -327,7 +328,7 @@ export const siteConfig = {
         image: "/images/step-transfer.webp",
         imageAlt: "Google Play Console app ownership transfer 3D visual",
         description:
-          "Seamless Play Console app transfer to your developer account in under 48 hours once ready*.",
+          "Official Play Console app transfer to your developer account — typically <48h* once Google reviews and approves it.",
         bullets: [
           "Official Play Console account-to-account transfer",
           "Keeps package ID, live listing & assets intact",
@@ -584,7 +585,7 @@ export const siteConfig = {
       "3D isometric frosted-glass security shield with glossy green-to-blue checkmark and violet padlock",
     commitments: [
       "Your source code, backend APIs, and brand IP stay 100% yours at every stage.",
-      "Zero lock-in: once your Google Play Console is ready, we transfer complete app ownership under 48 hours*.",
+      "Zero lock-in: once your Play Console is ready, we file the official transfer (typically <48h* after Google review).",
       "Strict NDA-ready handling of test logins, AAB packages, and pre-launch builds.",
     ],
     checklistTitle: "What you'll need to share",
@@ -700,7 +701,7 @@ export const siteConfig = {
     {
       question: "How does Google Play Console app ownership transfer work?",
       answer:
-        "After your app is live and your own Google Play Console developer account is active and verified, we submit Google Play's official app transfer request using your Console Transaction ID and Account ID. Once accepted, complete ownership moves to your account in under 48 hours* without losing your package name or store listing.",
+        "After your app is live and your own Google Play Console developer account is active and verified, we submit Google Play's official app transfer request using your Console Transaction ID and Account ID. Once Google reviews and processes the transfer (typically under 48 hours*, though Google review timelines vary), complete ownership moves to your account without losing your package name or store listing.",
     },
     {
       question: "What do you need from me to get started?",
@@ -892,13 +893,13 @@ export const siteConfig = {
     },
     "play-store-publishing": {
       slug: "play-store-publishing",
-      title: "Publish App on Google Play in 2–3 Days* | PlayLaunch",
+      title: "Play Store App Publishing Service (2–3 Days*) | PlayLaunch",
       metaDescription:
-        "Skip 14-day personal tester loops safely: Day 0 compliance audit, ASO store kit, live Org Console launch in 2–3 days* & <48h* transfer.",
+        "Publish your Android app cleanly: Day 0 audit, ASO store kit & Org Console submission (target 2–3 days after audit; review up to 7+ days) + transfer.",
       h1: "Fast Google Play Store App Publishing Service",
       eyebrow: "Step 03 · Guided Play Store Release",
       intro:
-        "Go live cleanly without fighting Play Console settings or compliance prompts. After audit sign-off, we handle full submission through our established console targeting 2–3 days live*.",
+        "Go live cleanly without fighting Play Console settings or compliance prompts. Target 2 to 3 days after audit; Google review can take up to 7 days or longer, followed by official ownership transfer once your Console is verified.",
       image: "/images/step-golive.webp",
       imageAlt: "3D illustration of rocket launching app live on Google Play",
       deliverables: [
@@ -912,43 +913,43 @@ export const siteConfig = {
         {
           question: "Are go-live timelines guaranteed to be 2–3 days?",
           answer:
-            "Our target launch window after audit sign-off is 2–3 days, though timelines depend on app readiness and Google review times.",
+            "No — our target is 2 to 3 days after audit sign-off, and Google review can take up to 7 days or longer depending on your app category, permissions, and Play Console checks.",
         },
         {
           question: "Will the app stay in PlayLaunch's account permanently?",
           answer:
-            "No. Once live and your own Play Console account is ready, we initiate full app ownership transfer to your console in under 48 hours*.",
+            "No. Once live and your own Play Console account is verified, we submit Google Play's official app transfer request (typically <48h* once Google processes the transfer).",
         },
       ],
     },
     "app-ownership-transfer": {
       slug: "app-ownership-transfer",
-      title: "Transfer Play Console App (<48h*): Keep Reviews & Users",
+      title: "Google Play Console Ownership Transfer Service | PlayLaunch",
       metaDescription:
-        "Moving an app between Google Play Console accounts? Check official transfer prerequisites, Transaction ID rules & keep 100% of installs & ratings.",
-      h1: "Google Play App Ownership Transfer in Under 48 Hours",
-      eyebrow: "Step 04 · Complete Play Console Handoff",
+        "Transfer your live Android app to your Play Console without losing reviews, installs, or package ID. Typically <48h* after Google transfer review.",
+      h1: "Google Play Console App Ownership Transfer Service",
+      eyebrow: "Step 04 · Official Google Play Account Handoff",
       intro:
-        "Your app belongs in your own developer account. We manage the official Google Play Console app transfer so your package ID, listing, and release control move cleanly to you.",
+        "Your app belongs in your own developer account. We prepare and submit Google Play's official account-to-account transfer so your package ID, ratings, reviews, and live users move cleanly to your Console.",
       image: "/images/step-transfer.webp",
       imageAlt: "3D illustration of Play Console app ownership transfer between accounts",
       deliverables: [
-        "Verification checklist ensuring both source & target Play Console accounts qualify",
-        "Step-by-step Transaction ID & Developer Account ID coordination",
-        "Official Google Play Console transfer submission & status tracking",
-        "Preservation of app listing assets, package identifier & live store link",
-        "Post-transfer release readiness handoff in under 48 hours*",
+        "Verification checklist ensuring both source & target Play Console accounts qualify (answer/6230247)",
+        "Step-by-step Transaction ID (pay.google.com) & 19-digit Developer Account ID coordination",
+        "Official Google Play Console transfer submission, IAP merchant check & status tracking",
+        "Preservation of app listing assets, package identifier, ratings & active install base",
+        "Post-transfer release readiness handoff (typically <48h* once Google reviews the transfer)",
       ],
       faqs: [
         {
           question: "Does transferring an app delete reviews or store screenshots?",
           answer:
-            "No. Google Play's official app transfer moves the live app record, ratings, reviews, and store assets cleanly to the receiving developer account.",
+            "No. Google Play's official app transfer (answer/6230247) moves the live app record, ratings, user reviews, install history, and store assets cleanly to the receiving developer account.",
         },
         {
-          question: "What do I need on my Google Play Console to receive the transfer?",
+          question: "How long does Google take to process a Play Console app transfer?",
           answer:
-            "An active, verified Google Play Console account in good standing, plus your registration Transaction ID and Account ID.",
+            "Once both verified accounts match Transaction IDs and pass Google's transfer checks, transfers typically finish within 48 hours*, though processing times depend on Google's verification review.",
         },
       ],
     },

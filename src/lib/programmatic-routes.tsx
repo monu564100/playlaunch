@@ -4,6 +4,8 @@ import {
   getProgrammaticCatalog,
   getProgrammaticPage,
   getProgrammaticSlugs,
+  isProgrammaticHubIndexable,
+  isProgrammaticPageIndexable,
   type ProgrammaticKind,
 } from "@/config/seo/programmatic";
 import { buildPageMetadata } from "@/lib/seo";
@@ -28,7 +30,7 @@ export const HUB_CONFIGS: Record<ProgrammaticKind, HubConfig> = {
     eyebrow: "Express Catalogue Index",
     h1: "203 Website, SaaS & Mobile App Solutions",
     intro:
-      "Every standardized website, backend portal, AI tool, and cross-platform Android app in our master catalogue paired with Google Play submission and <1-day* express template scoping.",
+      "Every standardized website, backend portal, AI tool, and cross-platform Android app in our master catalogue paired with Google Play submission and 2–4 day* express template scoping.",
   },
   "play-store-fixes": {
     title: "Google Play Rejections & Policy Fix Index | PlayLaunch",
@@ -113,6 +115,7 @@ export function buildKindItemMetadata(
     description: page.seoDescription,
     path: page.path,
     keywords: page.keywords,
+    noIndex: !isProgrammaticPageIndexable(kind, slug),
   });
 }
 
@@ -128,6 +131,7 @@ export function buildHubMetadata(kind: ProgrammaticKind): Metadata {
     title: cfg.title,
     description: cfg.description,
     path: cfg.path,
+    noIndex: !isProgrammaticHubIndexable(kind),
   });
 }
 

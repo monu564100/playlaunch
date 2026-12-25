@@ -7,7 +7,10 @@ import {
 } from "@/config/intl";
 import { REGION_CONFIGS } from "@/config/regions";
 import { GUIDES_DATA } from "@/config/guides";
-import { getProgrammaticCatalog } from "@/config/seo/programmatic";
+import {
+  getProgrammaticCatalog,
+  isProgrammaticPageIndexable,
+} from "@/config/seo/programmatic";
 import {
   ARTICLES_PER_PAGE,
   getArticlesForSection,
@@ -28,7 +31,6 @@ export interface SitemapUrlItem {
 
 export const SITEMAP_PARTITIONS = [
   "core.xml",
-  "solutions.xml",
   "fixes-and-stacks.xml",
   "playbooks.xml",
   "markets.xml",
@@ -73,7 +75,6 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
       { url: `${SITE_URL}/`, lastModified: todayMod, changeFrequency: "weekly", priority: 1.0 },
       { url: `${SITE_URL}/services`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.95 },
       { url: `${SITE_URL}/sitemap`, lastModified: todayMod, changeFrequency: "weekly", priority: 0.9 },
-      { url: `${SITE_URL}/solutions`, lastModified: todayMod, changeFrequency: "weekly", priority: 0.9 },
       { url: `${SITE_URL}/play-store-fixes`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
       { url: `${SITE_URL}/deploy`, lastModified: todayMod, changeFrequency: "weekly", priority: 0.9 },
       { url: `${SITE_URL}/launch-desk`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },
@@ -166,15 +167,6 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
     return urls;
   }
 
-  if (partition === "solutions.xml") {
-    return catalog.byKind.solutions.map((p) => ({
-      url: `${SITE_URL}${p.path}`,
-      lastModified: staggeredIso(p.path, 14),
-      changeFrequency: "monthly" as const,
-      priority: 0.78,
-    }));
-  }
-
   if (partition === "fixes-and-stacks.xml") {
     return [
       ...catalog.byKind["play-store-fixes"],
@@ -198,11 +190,14 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
     }));
   }
 
-  return catalog.byKind.markets.map((p) => ({
+  const indexableMarkets = catalog.byKind.markets.filter((p) =>
+    isProgrammaticPageIndexable("markets", p.slug)
+  );
+  return indexableMarkets.map((p) => ({
     url: `${SITE_URL}${p.path}`,
     lastModified: staggeredIso(p.path, 14),
     changeFrequency: "monthly" as const,
-    priority: 0.75,
+    priority: 0.78,
   }));
 }
 

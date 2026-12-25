@@ -331,9 +331,10 @@ export async function ArticleDetailView({
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#5B6577]">
                   PlayLaunch audits your Android build, prepares ASO store
-                  assets, publishes live via our established Play Console in
-                  2–3 days*, and transfers complete ownership to your account in
-                  under 48 hours*.
+                  assets, publishes live via our established Play Console (target
+                  2–3 days* after audit; Google review can take up to 7+ days),
+                  and transfers complete ownership to your account typically in
+                  under 48 hours* once Google processes the transfer.
                 </p>
 
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -451,8 +452,8 @@ export async function ArticleDetailView({
                     Skip trial-and-error submissions
                   </h2>
                   <p className="mt-2 text-xs leading-relaxed text-[#5B6577]">
-                    Get an audit, ASO assets, live publishing, and full Play
-                    Console transfer in under 48 hours*.
+                    Get an audit, ASO assets, live publishing, and official Play
+                    Console transfer in under 48 hours* after transfer review.
                   </p>
                   <div className="mt-4 space-y-2 text-xs font-semibold">
                     <Link
