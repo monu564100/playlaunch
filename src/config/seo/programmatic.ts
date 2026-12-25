@@ -310,16 +310,136 @@ function buildSolutionRecord(item: ServiceItem, category: ServiceCategory, idx: 
   };
 }
 
+function buildFixDiagnosticSnippet(fix: (typeof FIX_RECORDS)[number]): {
+  label: string;
+  snippet: string;
+} {
+  const flag = fix.codeOrManifestFlag.toLowerCase();
+  if (/permission|android\.|uses-sdk|uses-feature|cleartext|exported|foreground|location|sms|call_log|storage|alarm|query_all/.test(flag)) {
+    return {
+      label: `Inspect Merged Manifest & Apply Fix for ${fix.codeOrManifestFlag}`,
+      snippet: `# 1. Inspect the merged AndroidManifest inside your release .aab\nbundletool dump manifest --bundle=app-release.aab | findstr /I "${fix.codeOrManifestFlag.replace(/"/g, "")}"\n\n# 2. Required engineering fix:\n${fix.fixSnippet}`,
+    };
+  }
+  if (/api |16 kb|64-bit|arm64|keystore|signing|versioncode|package|applicationid|agp|ndk|il2cpp|billing/.test(flag)) {
+    return {
+      label: `Verify Release Bundle & Gradle Configuration (${fix.codeOrManifestFlag})`,
+      snippet: `# 1. Validate bundle ABI / SDK alignment locally before Play upload\n./gradlew clean bundleRelease --info\nbundletool validate --bundle=app/build/outputs/bundle/release/app-release.aab\n\n# 2. Required build change:\n${fix.fixSnippet}`,
+    };
+  }
+  return {
+    label: `Play Console Audit & Remediation Blueprint (${fix.consolePath})`,
+    snippet: `Play Console Path : ${fix.consolePath}\nBlocking Trigger  : ${fix.codeOrManifestFlag}\nVerified Fix Plan : ${fix.fixSnippet}`,
+  };
+}
+
 function buildFixRecord(fix: (typeof FIX_RECORDS)[number], idx: number): ProgrammaticPageData {
   const title = fitTitle(`Fix: ${fix.title} | Play Console`);
   const desc = fitDesc(
     `Resolve ${fix.title} under Google Play ${fix.policyArea}. Inspect ${fix.codeOrManifestFlag} inside ${fix.consolePath} and deploy compliant updates.`
   );
+  const h = slugHash(fix.slug);
 
   const siblings = [1, 2, 3].map((o) => {
-    const s = FIX_RECORDS[(idx + o) % FIX_RECORDS.length];
+    const s = FIX_RECORDS[(idx + o * 5) % FIX_RECORDS.length];
     return { label: s.title, href: `/play-store-fixes/${s.slug}`, tag: s.policyArea };
   });
+
+  const eyebrows = [
+    `Policy Audit · ${fix.policyArea}`,
+    `Play Console Fix · ${fix.policyArea}`,
+    `Rejection Runbook · ${fix.codeOrManifestFlag}`,
+    `Compliance Engineering · ${fix.policyArea}`,
+  ];
+
+  const intros = [
+    `${fix.trigger} Below is the exact Play Console screen (${fix.consolePath}), build diagnostic command, and step-by-step engineering remediation to clear ${fix.title} without hurting account standing.`,
+    `Google Play automated scanners and policy reviewers flag ${fix.title} whenever ${fix.codeOrManifestFlag} fails parity checks inside ${fix.consolePath}. ${fix.trigger}`,
+    `Encountering ${fix.title} under ${fix.policyArea} stalls releases if you only bump versionCode without correcting ${fix.codeOrManifestFlag}. ${fix.trigger} Use the audited checklist below to resolve it cleanly on the next upload.`,
+    `${fix.metaAngle} Typically caused when ${fix.trigger.charAt(0).toLowerCase()}${fix.trigger.slice(1)} Inspect ${fix.consolePath} alongside your merged release bundle using the exact fix sequence below.`,
+  ];
+
+  const quickFactsVariants = [
+    [
+      { label: "Policy Domain", value: fix.policyArea },
+      { label: "Play Console Screen", value: fix.consolePath },
+      { label: "Technical Trigger", value: fix.codeOrManifestFlag },
+      { label: "Day 0 Audit Action", value: "Bundle + Declaration Check" },
+    ],
+    [
+      { label: "Rejection Area", value: fix.policyArea },
+      { label: "Audit Path", value: fix.consolePath },
+      { label: "Flagged Signal", value: fix.codeOrManifestFlag },
+      { label: "Turnaround Target", value: "Day 0 Fix -> 2–3d* Live" },
+    ],
+    [
+      { label: "Compliance Scope", value: fix.policyArea },
+      { label: "Dashboard Target", value: fix.consolePath },
+      { label: "Artifact Under Review", value: fix.codeOrManifestFlag },
+      { label: "Post-Launch Path", value: "<48h* Ownership Transfer" },
+    ],
+  ];
+
+  const tableHeaderSets = [
+    ["Inspection Layer", "Blocking Signal", "Compliant Remediation"],
+    ["Audit Gate", "Reviewer / Scanner Flag", "Engineering & Console Fix"],
+    ["Diagnostic Step", "Root Policy Conflict", "Verified Release Resolution"],
+    ["Verification Axis", "Rejected Build Behavior", "Approved Play Store State"],
+  ];
+
+  const consoleNeedsDataSafetyWalkthrough =
+    /data safety|privacy|deletion|ads|admob|login|access|financial|loan|health|families|permission|location|foreground|storage|sms/i.test(
+      `${fix.policyArea} ${fix.consolePath} ${fix.codeOrManifestFlag}`
+    );
+
+  const walkthroughLink = consoleNeedsDataSafetyWalkthrough
+    ? {
+        label: "Visual Walkthrough: App Content & Data Safety Forms",
+        href: "/guides/google-play-app-content-data-safety-walkthrough",
+        tag: "Visual Guide",
+      }
+    : {
+        label: "Visual Walkthrough: Closed Testing to Production Access",
+        href: "/guides/google-play-closed-testing-to-production-walkthrough",
+        tag: "Visual Guide",
+      };
+
+  const narrativeParagraphs = [
+    [
+      `When Google Play issues a warning or rejection citing ${fix.title}, the violation rarely comes from application business logic alone. Under ${fix.policyArea}, automated Play Protect checks inspect the merged manifest of every active release track while human reviewers verify runtime screens against your declarations inside ${fix.consolePath}.`,
+      `Even if your source XML or app screens look clean locally, transitive Gradle libraries frequently inject ${fix.codeOrManifestFlag}, SDK telemetry endpoints, or stale declared permissions into the compiled bundle. If an older closed-test, internal-test, or paused open-test track still hosts a non-compliant build, reviewers can re-flag the entire package during resubmission.`,
+      `${fix.metaAngle} During PlayLaunch's Day 0 Pre-Submission Audit, engineers run bundletool inspection against your release .aab, apply the verified fix ("${fix.fixSnippet}"), produce compliant ASO graphics on Day 1, and publish cleanly from our established Organization Play Console in 2–3 days* with full ownership transfer in under 48 hours*.`,
+    ],
+    [
+      `Re-uploading an identical build with an incremented versionCode after hitting ${fix.title} increases the risk of escalating account enforcement under ${fix.policyArea}. Play Console expects verifiable technical alignment between what ships inside ${fix.codeOrManifestFlag} and every questionnaire submitted at ${fix.consolePath}.`,
+      `Start by reproducing the exact review trigger identified in your rejection notice: ${fix.trigger} Next, strip unused SDK manifest entries via tools:node="remove" or adopt OS-scoped Jetpack alternatives, update your demo credentials or Privacy Policy disclosures cleanly, and supersede old test tracks cleanly.`,
+      `Need fast, compliant launch execution without multi-week trial and error? Book a <30-minute call on WhatsApp (+91 87896 01387): we audit ${fix.codeOrManifestFlag} upfront on Day 0, fix policy mismatches before Google review, publish live via our Organization Console in 2–3 days*, and transfer ownership to your Console in <48 hours*.`,
+    ],
+    [
+      `Developers tackling ${fix.title} often discover a hidden mismatch between third-party plugins (Flutter pub, React Native NPM, Capacitor, or Unity packages) and what Google Play reviewers actually experience in ${fix.consolePath}. Resolving ${fix.codeOrManifestFlag} permanently requires auditing both code artifacts and Play Console Store Listing / App Content disclosures together.`,
+      `Specifically for ${fix.policyArea}, focus on the primary remediation target: ${fix.fixSnippet} Once applied locally, inspect the generated Android App Bundle explorer warnings and Pre-Launch Report device screenshots before triggering Play Console review again.`,
+      `${fix.metaAngle} Whether you need a single pre-launch compliance audit or done-for-you 2–3 day* publishing + <48-hour* ownership transfer on Google Play, PlayLaunch verifies ${fix.codeOrManifestFlag} end-to-end before a single bundle hits Google's review queue.`,
+    ],
+  ][h % 3];
+
+  const faqs = [
+    {
+      question: `Why does ${fix.title} return even after changing my app code?`,
+      answer: `Two common culprits cause repeat rejections around ${fix.codeOrManifestFlag}: (1) a transitive third-party dependency re-merges the attribute at build time unless removed via tools:node="remove" or SDK swap, or (2) an older internal/closed/open testing track still holds a stale .aab carrying the flagged configuration.`,
+    },
+    {
+      question: `Where inside Play Console do I update disclosures for ${fix.title}?`,
+      answer: `Navigate directly to ${fix.consolePath} and verify your declaration text, prominent disclosure video links (if required), and active test track bundles match what your compiled .aab actually runs.`,
+    },
+    {
+      question: `Does publishing through PlayLaunch's Organization Console skip ${fix.policyArea} checks?`,
+      answer: `No. Google Play enforces ${fix.policyArea} and build checks identically across Personal and Organization Play Console accounts. PlayLaunch resolves ${fix.title} upfront during our Day 0 Pre-Submission App Audit so your build passes cleanly without shortcuts or policy violations.`,
+    },
+    {
+      question: `How fast can PlayLaunch audit ${fix.codeOrManifestFlag} and get my app live?`,
+      answer: `We inspect your bundle and Play Console declarations on Day 0 during/right after a <30-minute WhatsApp onboarding call, prepare ASO graphics on Day 1, publish live in 2–3 days* (depending on app readiness and Google review), and complete full Play Console ownership transfer in under 48 hours*.`,
+    },
+  ];
 
   return {
     kind: "play-store-fixes",
@@ -327,55 +447,40 @@ function buildFixRecord(fix: (typeof FIX_RECORDS)[number], idx: number): Program
     path: `/play-store-fixes/${fix.slug}`,
     hubPath: "/play-store-fixes",
     hubLabel: "Play Store Error & Rejection Fixes",
-    eyebrow: `Policy Audit · ${fix.policyArea}`,
+    eyebrow: eyebrows[h % eyebrows.length],
     seoTitle: title,
     seoDescription: desc,
     h1: `How to Fix ${fix.title} on Google Play`,
-    intro: `${fix.trigger} Below is the exact Play Console path (${fix.consolePath}), root technical remediation, and pre-submission audit checklist to resolve ${fix.title} quickly.`,
+    intro: intros[h % intros.length],
     keywords: [
       fix.title.toLowerCase(),
       fix.codeOrManifestFlag.toLowerCase(),
       `fix google play ${fix.policyArea.toLowerCase()}`,
       "play store app audit",
+      "google play rejection fix",
     ],
     whatsappMessage: `Hi PlayLaunch! My app hit "${fix.title}". Can we audit and resolve this on a 30-min WhatsApp call?`,
-    quickFacts: [
-      { label: "Policy Category", value: fix.policyArea },
-      { label: "Console Location", value: fix.consolePath },
-      { label: "Primary Trigger Flag", value: fix.codeOrManifestFlag },
-      { label: "Audit Turnaround", value: "Day 0 Check + Fix Plan" },
-    ],
+    quickFacts: quickFactsVariants[h % quickFactsVariants.length],
     tableTitle: `Root-Cause Diagnostic: ${fix.title}`,
-    tableHeaders: ["Inspection Layer", "Blocking Signal", "Compliant Remediation"],
+    tableHeaders: tableHeaderSets[h % tableHeaderSets.length],
     tableRows: [
       ["Trigger Condition", fix.trigger, fix.fixSnippet],
-      ["Play Console Section", fix.consolePath, "Keep policy questionnaires synchronized verbatim with runtime APK/AAB behavior"],
-      ["Build Verification", `Inspect ${fix.codeOrManifestFlag}`, "Bump versionCode cleanly & test Internal/Pre-Launch before submission"],
+      ["Merged Build Artifact", `Inspect ${fix.codeOrManifestFlag} in compiled .aab`, fix.auditChecks[0]],
+      ["Play Console Section", fix.consolePath, fix.auditChecks[1] ?? "Align Console disclosures verbatim with live app screens"],
+      ["Stale Track Cleanup", "Active closed/internal tracks still serving legacy .aab", "Promote cleaned release bundle & supersede flagged test tracks cleanly"],
+      ["Pre-Submission Prevention", fix.metaAngle, fix.preventionSteps[0]],
     ],
-    codeBlock: {
-      label: "Recommended Engineering Fix Summary",
-      snippet: fix.fixSnippet,
-    },
-    checklistTitle: "PlayLaunch Engineering Audit Verification",
+    codeBlock: buildFixDiagnosticSnippet(fix),
+    checklistTitle: `Engineering & Console Verification for ${fix.title}`,
     checklist: [...fix.auditChecks, ...fix.preventionSteps.slice(0, 2)],
     narrativeHeading: `Preventing Repeat Rejections Around ${fix.policyArea}`,
-    narrativeParagraphs: [
-      `Repeated rejections tied to ${fix.codeOrManifestFlag} hurt developer account trust scores and stretch launch dates out by weeks. Many third-party SDK updates silently merge manifest declarations, background services, or network calls inside generated builds even when app developers never added them directly.`,
-      `During PlayLaunch's Day 0 Pre-Submission Audit, engineers decompile your merged release bundle metadata, remove disallowed or unverified attributes, prepare compliant store graphics and copy, and handle Organization Play Console publishing in 2–3 days* followed by <48h* ownership transfer.`,
-    ],
-    faqs: [
-      {
-        question: `Can a build rejected for ${fix.title} still go live cleanly?`,
-        answer: `Yes—provided you eliminate the exact root trigger (${fix.codeOrManifestFlag}) inside your manifest, dependencies, or Console declarations rather than blindly changing versionCode alone.`,
-      },
-      {
-        question: "Does PlayLaunch fix policy rejections before uploading to Play Store?",
-        answer: `Yes. Every app goes through an upfront Day 0 audit covering permissions, Data Safety, target API 36, and crashes so we diagnose ${fix.title} before submission.`,
-      },
-    ],
+    narrativeParagraphs,
+    faqs,
     relatedLinks: [
-      { label: "Primary Compliance Guide", href: fix.relatedGuide, tag: "Guide" },
-      { label: "Pre-Launch App Audit Service", href: "/app-audit", tag: "Service" },
+      { label: "Primary Compliance Guide", href: fix.relatedGuide, tag: "Deep Guide" },
+      walkthroughLink,
+      { label: "Step-by-Step Play Store Publishing Blueprint", href: "/guides/publish-app-in-playstore", tag: "Core Guide" },
+      { label: "Day 0 Pre-Launch App Audit Service", href: "/app-audit", tag: "Service" },
       ...siblings,
     ],
   };
@@ -556,11 +661,58 @@ function buildIndustryRecord(ind: IndustryAsoRecord, idx: number): ProgrammaticP
   const desc = fitDesc(
     `Play Store ASO checklist & launch guide for ${ind.name} (${ind.playCategory}): high-converting screenshots, permissions & keyword formulas.`
   );
+  const h = slugHash(ind.slug);
 
   const siblings = [1, 2, 3].map((o) => {
-    const s = INDUSTRY_RECORDS[(idx + o) % INDUSTRY_RECORDS.length];
+    const s = INDUSTRY_RECORDS[(idx + o * 3) % INDUSTRY_RECORDS.length];
     return { label: `ASO for ${s.name}`, href: `/aso-for/${s.slug}`, tag: s.playCategory };
   });
+
+  const eyebrows = [
+    `Play Store Category · ${ind.playCategory}`,
+    `ASO & Compliance Kit · ${ind.playCategory}`,
+    `Category Conversion Blueprint · ${ind.name}`,
+  ];
+
+  const intros = [
+    `Ranking ${ind.name} apps inside Google Play's "${ind.playCategory}" shelf demands crisp metadata ("${ind.titleFormula}") without keyword-stuffing penalties, high-trust 1080p screenshots, and clean declarations for ${ind.sensitiveFlags[0]}.`,
+    `Winning installs for ${ind.name} means passing ${ind.playCategory} review scrutiny while turning search impressions around "${ind.asoKeywords[0]}" into taps. Use the verified listing template, 5-frame screenshot storyboard, and policy watchout below.`,
+    `Users comparing ${ind.name} apps on Google Play make tap decisions in under three seconds by scanning your 512px icon, "${ind.screenshotStoryboards[0]}" lead graphic, and 80-character hook ("${ind.shortDescTemplate}").`,
+  ];
+
+  const tableHeaderSets = [
+    ["Listing Element", "Recommended Pattern / Rule", "Review Compliance Standard"],
+    ["Storefront Component", `${ind.name} Spec`, "Play Store Policy & ASO Rule"],
+    ["Creative / Metadata Field", "Conversion Blueprint", "Reviewer Verification Note"],
+  ];
+
+  const quickFactsVariants = [
+    [
+      { label: "Play Console Category", value: ind.playCategory },
+      { label: "Primary Review Watch", value: ind.sensitiveFlags[0] ?? "Data Safety Parity" },
+      { label: "Lead Target Keyword", value: ind.asoKeywords[0] ?? ind.playCategory },
+      { label: "Creative Turnaround", value: "Day 1 Full ASO Kit" },
+    ],
+    [
+      { label: "Storefront Shelf", value: ind.playCategory },
+      { label: "Metadata Cap", value: "30c Title / 80c Short Desc" },
+      { label: "Compliance Gate", value: ind.sensitiveFlags[0] ?? "Policy Check" },
+      { label: "Launch + Transfer", value: "2–3d* Live / <48h* Transfer" },
+    ],
+  ];
+
+  const narrativeParagraphs = [
+    [
+      `Launching a ${ind.name} product in Google Play's "${ind.playCategory}" shelf with raw, unannotated device captures or vague copy wastes valuable high-intent impressions. Searches like "${ind.asoKeywords.slice(0, 2).join('" and "')}" trigger direct store-card comparisons where viewers read your 512×512 icon, first two screenshots ("${ind.screenshotStoryboards.slice(0, 2).join('" + "')}"), and 80-character short description simultaneously.`,
+      `On the review side, ${ind.name} builds face targeted scrutiny around ${ind.sensitiveFlags.join(" and ")}. Google Play reviewers cross-check runtime permissions, Data Safety disclosures, and checkout/verification behavior closely: ${ind.policyWatchout}`,
+      `PlayLaunch pairs visual creative conversion design directly with compliance engineering. On Day 0 we audit ${ind.sensitiveFlags[0]}, target API 36 builds, and demo credentials; on Day 1 we design your icon, 1024×500 feature banner, and annotated screenshot storyboard; and within 2–3 days* we publish via our Organization Console followed by <48-hour* ownership transfer to yours.`,
+    ],
+    [
+      `Most new Android teams targeting "${ind.asoKeywords[0]}" either stuff prohibited superlatives ("Best", "#1", "Official") into their 30-character Play Store title or leave their short description too generic to win taps. Following "${ind.titleFormula}" keeps your title readable while locking your primary vertical keyword upfront cleanly.`,
+      `Before pushing ${ind.name} live, verify every declared workflow across your ${ind.playCategory} listing and release .aab together. Remember the golden rule for this category: ${ind.policyWatchout}`,
+      `Whether you need only a conversion-ready ASO kit and policy pre-audit or end-to-end launch execution in 2–3 days* + full Play Console ownership transfer under 48 hours*, message +91 87896 01387 on WhatsApp for a quick <30-minute scope call.`,
+    ],
+  ][h % 2];
 
   return {
     kind: "aso-for",
@@ -568,50 +720,54 @@ function buildIndustryRecord(ind: IndustryAsoRecord, idx: number): ProgrammaticP
     path: `/aso-for/${ind.slug}`,
     hubPath: "/aso-for",
     hubLabel: "Industry ASO Blueprints",
-    eyebrow: `Play Store Category · ${ind.playCategory}`,
+    eyebrow: eyebrows[h % eyebrows.length],
     seoTitle: title,
     seoDescription: desc,
     h1: `Google Play ASO & Launch Blueprint for ${ind.name}`,
-    intro: `Ranking ${ind.name} apps inside Google Play's "${ind.playCategory}" shelf demands crisp metadata without keyword-stuffing penalties, high-trust 1080p screenshots, and clean declarations for sensitive features.`,
+    intro: intros[h % intros.length],
     keywords: [
       `ASO for ${ind.name.toLowerCase()}`,
       ...ind.asoKeywords,
       `${ind.playCategory.toLowerCase()} play store listing optimization`,
+      "play store aso services",
     ],
     whatsappMessage: `Hi PlayLaunch! I want ASO assets and Play Store publishing for my ${ind.name} app.`,
-    quickFacts: [
-      { label: "Play Console Category", value: ind.playCategory },
-      { label: "App Title Budget", value: "30 Characters Max" },
-      { label: "Short Description", value: "80 Characters Max" },
-      { label: "Creative Turnaround", value: "Day 1 Full ASO Kit" },
-    ],
+    quickFacts: quickFactsVariants[h % quickFactsVariants.length],
     tableTitle: `Conversion Architecture for ${ind.name}`,
-    tableHeaders: ["Listing Element", "Recommended Pattern / Rule", "Review Compliance Standard"],
+    tableHeaders: tableHeaderSets[h % tableHeaderSets.length],
     tableRows: [
       ["App Title (30c)", ind.titleFormula, "Zero unattributed claims ('#1', 'Best') or competitor trademark misuse"],
-      ["Short Description (80c)", ind.shortDescTemplate, "Pairs core user benefit with highest-volume search intent"],
+      ["Short Description (80c)", ind.shortDescTemplate, `Pairs core user benefit with "${ind.asoKeywords[0]}" search intent`],
       ["Sensitive Declarations", ind.sensitiveFlags.join(" · "), ind.policyWatchout],
-      ["Target Keywords", ind.asoKeywords.join(", "), "Natural semantic integration inside 1,500–2,500 character long copy"],
+      ["Visual First Fold (Frames 1–2)", `${ind.screenshotStoryboards[0]} · ${ind.screenshotStoryboards[1]}`, "High-contrast 1080×1920 annotated frames readable at thumbnail scale"],
+      ["Target Search Keywords", ind.asoKeywords.join(", "), "Natural semantic integration inside 1,500–2,500 character structured description"],
     ],
-    checklistTitle: `5-Frame Screenshot Storyboard for ${ind.name}`,
+    checklistTitle: `5-Frame Screenshot Storyboard & Policy Check for ${ind.name}`,
     checklist: [...ind.screenshotStoryboards, ind.policyWatchout],
-    narrativeHeading: `Converting Play Store Search Traffic Into High-Retention Installs`,
-    narrativeParagraphs: [
-      `Publishing into Google Play's ${ind.playCategory} category with generic raw phone captures wastes 40–60% of organic search impressions. Users deciding in under 3 seconds scan your 512px icon, first two portrait screenshots, and 80-character short description simultaneously.`,
-      `PlayLaunch pairs visual creative conversion design directly with compliance auditing. On Day 0 we check ${ind.sensitiveFlags[0]}, permissions, and demo credentials; on Day 1 we produce your custom store assets; and on Days 2–3* we launch via our Organization Console and hand over complete ownership in under 48 hours*.`,
-    ],
+    narrativeHeading: `Converting ${ind.playCategory} Search Traffic Into High-Retention Installs`,
+    narrativeParagraphs,
     faqs: [
       {
         question: `What special Play Console policy risk affects ${ind.name} most often?`,
-        answer: ind.policyWatchout,
+        answer: `${ind.policyWatchout} Always verify ${ind.sensitiveFlags.join(" and ")} inside your release bundle and App Content forms before submission.`,
       },
       {
-        question: "Does PlayLaunch create custom icons, feature graphics, and screenshots for my app?",
-        answer: "Yes. Every Launch and Premium engagement delivers a 512x512 icon, 1024x500 feature banner, annotated phone screenshots, and ASO copy tailored cleanly to your product.",
+        question: `How should I structure the App Title & Short Description for ${ind.name}?`,
+        answer: `Keep your App Title within Google Play's strict 30-character cap using a pattern like "${ind.titleFormula}" without superlatives or emoji spam, then target high-intent terms like "${ind.asoKeywords.slice(0, 2).join('" / "')}" inside your 80-character Short Description.`,
+      },
+      {
+        question: `What visual screenshots convert best for ${ind.playCategory} users on Google Play?`,
+        answer: `Lead your first two visible frames with "${ind.screenshotStoryboards[0]}" and "${ind.screenshotStoryboards[1]}" in bold readable captions, backed by clean UI frames covering ${ind.screenshotStoryboards.slice(2).join(", ")}.`,
+      },
+      {
+        question: "Does PlayLaunch build the custom ASO icons, feature graphic, and publish + transfer the app?",
+        answer: `Yes. On Day 0 we audit ${ind.name} compliance (${ind.sensitiveFlags[0]}), on Day 1 we design your 512px icon, 1024×500 feature banner, screenshots, and listing copy, and we launch live in 2–3 days* followed by <48h* Play Console ownership transfer.`,
       },
     ],
     relatedLinks: [
       { label: "Play Store ASO Assets Service", href: "/aso-assets", tag: "ASO Kit" },
+      { label: "Complete Publish App in Play Store Guide", href: "/guides/publish-app-in-playstore", tag: "Visual Guide" },
+      { label: "App Content & Data Safety Walkthrough", href: "/guides/google-play-app-content-data-safety-walkthrough", tag: "Compliance" },
       { label: "15-Point ASO Pre-Launch Checklist", href: "/blog/play-store-aso-checklist", tag: "Blog Guide" },
       ...siblings,
     ],

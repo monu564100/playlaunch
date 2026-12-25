@@ -797,28 +797,233 @@ const RAW_FIXES: RawFix[] = [
   ],
 ];
 
+function hashFixSlug(slug: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < slug.length; i++) {
+    h ^= slug.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+type FixDomain =
+  | "permissions"
+  | "data-safety"
+  | "billing"
+  | "access"
+  | "build-sdk"
+  | "listing-ip"
+  | "finance-health"
+  | "console-account";
+
+function classifyFixDomain(policyArea: string, flag: string, consolePath: string): FixDomain {
+  const hay = `${policyArea} ${flag} ${consolePath}`.toLowerCase();
+  if (/billing|payment|subscription|iap|monetiz|crypto|gambling|ads|admob/.test(hay)) return "billing";
+  if (/financial|loan|health|medical|families|child|csae/.test(hay)) return "finance-health";
+  if (/permission|location|foreground|sms|call_log|storage|accessibility|vpn|photo|media|health|exact_alarm|query_all_packages/.test(hay)) {
+    return "permissions";
+  }
+  if (/data safety|privacy|deletion|user data|ad_id/.test(hay)) return "data-safety";
+  if (/app access|login|broken|minimum functionality|webview|crash|anr|pre-launch/.test(hay)) return "access";
+  if (/api |sdk|target|16 kb|64-bit|arm64|keystore|signing|versioncode|package|applicationid|manifest|cleartext|exported/.test(hay)) {
+    return "build-sdk";
+  }
+  if (/enforcement|terminated|associated|verification|d-u-n-s|tester|production|appeal|account/.test(hay)) {
+    return "console-account";
+  }
+  return "listing-ip";
+}
+
+function buildDomainAuditChecks(
+  domain: FixDomain,
+  title: string,
+  consolePath: string,
+  flag: string,
+  h: number
+): string[] {
+  const mergedManifestCheck = [
+    `Inspect the merged release AndroidManifest.xml (via Android Studio Merged Manifest tab or bundletool dump manifest) specifically for ${flag}`,
+    `Audit direct and transitive Gradle dependencies contributing ${flag} inside your final release .aab build`,
+    `Verify ${flag} status and declaration parity inside Play Console at ${consolePath}`,
+  ][h % 3];
+
+  const domainSpecific: Record<FixDomain, string[][]> = {
+    permissions: [
+      [
+        `Record an unedited screencast showing exact user-initiated benefit before triggering ${flag}`,
+        `Remove redundant runtime permission requests or library manifest merges triggering ${flag}`,
+        `Test cold-start and permission denial flows cleanly on Android 14–16 devices prior to upload`,
+      ],
+      [
+        `Add a clear in-app Prominent Disclosure modal explaining why ${flag} is required prior to system dialogs`,
+        `Check every third-party analytics, push, or ad SDK for hidden permission injections matching ${flag}`,
+        `Verify deactivated beta/closed-test tracks no longer ship an older AAB retaining ${flag}`,
+      ],
+    ],
+    "data-safety": [
+      [
+        `Trace outbound HTTPS/SDK endpoints inside your debug proxy to reconcile Data Safety disclosures for ${flag}`,
+        `Confirm your Privacy Policy URL loads publicly without login walls and matches app package naming`,
+        `Verify account-deletion links on web and inside app settings purge user identifiers cleanly`,
+      ],
+      [
+        `Cross-check SDK vendor Data Safety guides (Firebase, AdMob, OneSignal, Razorpay) against ${consolePath}`,
+        `Ensure Advertising ID and device identifier collection status matches manifest permissions`,
+        `Keep encryption-in-transit strictly HTTPS (usesCleartextTraffic=false) across all API domains`,
+      ],
+    ],
+    billing: [
+      [
+        `Audit unlockable features and paywalls so digital goods use Google Play Billing Library cleanly`,
+        `Verify ad-frequency capping and Families self-certified ad SDK compliance where kids or mixed audiences apply`,
+        `Confirm license keys, merchant tax, and subscription cancellation disclosures match live screens`,
+      ],
+      [
+        `Trace checkout button destinations on Android so external payment links never unlock in-app digital perks`,
+        `Validate BillingClient product IDs and ack/consume flows on Play Store License Testing accounts`,
+        `Test real-device purchase restoration cleanly before submitting ${title}`,
+      ],
+    ],
+    access: [
+      [
+        `Test supplied reviewer credentials at ${consolePath} on a clean install (no VPN, OTP, or IP lock)`,
+        `Run full user journeys across cold launch, back navigation, offline state, and API timeouts`,
+        `Inspect Google Play Pre-Launch Report screenshots and Robo crawl logs for crash or stuck login screens`,
+      ],
+      [
+        `Disable production geo-fencing or test-account expiration during Google Play's active review window`,
+        `Verify WebView or PWA screens expose native hardware back navigation and custom offline fallback UI`,
+        `Confirm zero dead buttons, placeholder "Coming Soon" tabs, or broken external links ship inside the build`,
+      ],
+    ],
+    "build-sdk": [
+      [
+        `Run ./gradlew :app:dependencies and bundletool validate against the signed production .aab artifact`,
+        `Verify native .so libraries satisfy 16 KB ELF alignment and ARM64 ABI requirements across NDK targets`,
+        `Confirm targetSdk, compileSdk, and Play App Signing keystores align across release flavors`,
+      ],
+      [
+        `Inspect Android 15/16 edge-to-edge insets, predictive back, and exported component flags on API 36 emulators`,
+        `Increment versionCode above every active or paused track and clean unused native architectures`,
+        `Validate APK Signature Scheme v2/v3 integrity using apksigner or jarsigner before Play upload`,
+      ],
+    ],
+    "finance-health": [
+      [
+        `Verify developer entity registration, licensing proof, and domain ownership inside ${consolePath}`,
+        `Remove prohibited loan/crypto/medical claims that lack verified regional regulatory documentation`,
+        `Add explicit APR, tenure, disclaimer, or clinical warning disclosures directly on onboarding screens`,
+      ],
+      [
+        `Confirm customer-facing branding matches Play Console Organization legal entity and website details`,
+        `Strip forbidden personal-data permissions (Contacts, Call Log, SMS, External Storage) strictly from finance builds`,
+        `Prepare compliance contact email and advance appeal/supporting PDF links before submitting for review`,
+      ],
+    ],
+    "console-account": [
+      [
+        `Audit historical policy emails, signing keys, and shared third-party SDK footprints linked to ${consolePath}`,
+        `Verify DUNS/organization legal verification records match Play Console Payments Profile verbatim`,
+        `Confirm cleanly separated release keystores, package IDs, and support domains before new Console launches`,
+      ],
+      [
+        `Review active closed-testing vs organization track eligibility inside ${consolePath}`,
+        `Document deterministic remediation evidence if appealing an existing suspension before starting fresh builds`,
+        `Verify Play Console team member roles use clean 2FA accounts isolated from flagged consoles`,
+      ],
+    ],
+    "listing-ip": [
+      [
+        `Audit app title (30c), short description (80c), icon, and screenshots against metadata and impersonation rules`,
+        `Remove unverified ranking superlatives ("#1", "Best", "Official"), user testimonials, or competitor brands`,
+        `Prepare written trademark or brand authorization PDF if using licensed client brand assets`,
+      ],
+      [
+        `Inspect screenshot mockups for clean device frames, accurate pricing/UI visibility, and zero "Download Free" badges`,
+        `Check package name, developer website domain, and privacy email consistency across store metadata`,
+        `Verify promotional graphics avoid deceptive urgency popups or unrendered system-notification icons`,
+      ],
+    ],
+  };
+
+  const bank = domainSpecific[domain][h % 2];
+  return [mergedManifestCheck, ...bank];
+}
+
+function buildDomainPreventionSteps(
+  domain: FixDomain,
+  title: string,
+  policyArea: string,
+  flag: string,
+  h: number
+): string[] {
+  const lead = [
+    `Schedule PlayLaunch's Day 0 Pre-Submission App Audit covering ${policyArea} before uploading release builds`,
+    `Gate every release merge on automated checks flagging ${flag} in merged build artifacts`,
+  ][h % 2];
+
+  const tails: Record<FixDomain, string[]> = {
+    permissions: [
+      "Prefer OS-mediated Pickers (Photo Picker, Document Picker, Location When-In-Use) over broad filesystem/background scopes",
+      "Document exact core-functionality rationale video links cleanly inside Play Console declarations",
+      "Verify legacy paused/open-test tracks are superseded by the cleaned production .aab",
+    ],
+    "data-safety": [
+      "Maintain an SDK inventory sheet tracking every SDK update's new data-collection permissions",
+      "Update website Privacy Policy and Data Safety form simultaneously whenever adding auth or analytics",
+      "Test in-app account deletion and data-wipe APIs end-to-end before submitting updates",
+    ],
+    billing: [
+      "Separate physical-goods commerce cleanly from digital subscriptions, tokens, or ad-free unlocks",
+      "Route all store-facing monetization flows through official Google Play Billing APIs",
+      "Verify ad networks comply cleanly with Store Listing ad disclosures and Families settings",
+    ],
+    access: [
+      "Keep a permanent non-expiring demo account active for Google Play automated and manual reviewers",
+      "Monitor Google Play Pre-Launch Report after every Internal Test track upload before promoting",
+      "Ship genuine mobile utility workflows (offline retry, native navigation, push notifications) in wrapper builds",
+    ],
+    "build-sdk": [
+      "Lock AGP, Gradle, NDK, and Jetpack libraries to API 36 / 16 KB compatible BOM versions quarterly",
+      "Automate bundletool manifest inspection inside CI/CD before generating signed release bundles",
+      "Keep Play App Signing upload keys backed up securely with zero manual keystore reuse across separate apps",
+    ],
+    "finance-health": [
+      "Complete Play Console Advance Notice or Health/Finance declaration updates prior to feature releases",
+      "Ensure store copy, screenshots, and website disclosures show identical fees, terms, and legal entity names",
+      "Audit new dependency updates closely so SDKs never introduce unexpected contacts or storage permissions",
+    ],
+    "console-account": [
+      "Keep Organization entity details, support domain, and app build quality audited prior to Play submission",
+      "Never upload un-audited binaries or identical upload keys migrated blindly from restricted accounts",
+      "Transfer ownership cleanly into a verified receiving Console after launch stabilization (<48h*)",
+    ],
+    "listing-ip": [
+      "Run PlayLaunch Day 1 ASO Asset Design so icons, 1080p screenshots, and store copy pass both SEO and policy",
+      "Submit brand authorization letters via Google Play Advance Notice whenever launching under client branding",
+      "Avoid keyword stuffing or repetitive formatting inside app titles and short/long Play Store descriptions",
+    ],
+  };
+
+  return [lead, ...tails[domain]];
+}
+
 export const FIX_RECORDS: FixRecord[] = RAW_FIXES.map(
-  ([slug, title, policyArea, consolePath, codeOrManifestFlag, trigger, fixSnippet, metaAngle, relatedGuide]) => ({
-    slug,
-    title,
-    policyArea,
-    consolePath,
-    codeOrManifestFlag,
-    trigger,
-    fixSnippet,
-    auditChecks: [
-      `Verify merged build manifest & Gradle dependencies for ${codeOrManifestFlag}`,
-      `Inspect exact disclosure status inside Play Console (${consolePath})`,
-      "Run Pre-Launch sandbox testing on API 34–36 devices before submission",
-      "Confirm Data Safety form, Privacy Policy URL, and demo credentials match build behavior",
-    ],
-    preventionSteps: [
-      `Run PlayLaunch Day 0 Pre-Submission App Audit targeting ${policyArea}`,
-      "Replace over-broad permissions with narrow modern Jetpack or Play Services APIs",
-      "Document compliant usage flows clearly in App Access / Permission rationales",
-      "Re-test updated release .aab locally and verify zero warnings in App bundle explorer",
-    ],
-    metaAngle,
-    relatedGuide,
-  })
+  ([slug, title, policyArea, consolePath, codeOrManifestFlag, trigger, fixSnippet, metaAngle, relatedGuide]) => {
+    const h = hashFixSlug(slug);
+    const domain = classifyFixDomain(policyArea, codeOrManifestFlag, consolePath);
+    return {
+      slug,
+      title,
+      policyArea,
+      consolePath,
+      codeOrManifestFlag,
+      trigger,
+      fixSnippet,
+      auditChecks: buildDomainAuditChecks(domain, title, consolePath, codeOrManifestFlag, h),
+      preventionSteps: buildDomainPreventionSteps(domain, title, policyArea, codeOrManifestFlag, h),
+      metaAngle,
+      relatedGuide,
+    };
+  }
 );
