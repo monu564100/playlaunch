@@ -153,6 +153,50 @@ export function ServicePageTemplate({ slug }: { slug: ServiceSlug }) {
               </div>
             </div>
 
+            <div className="mt-12 rounded-2xl border border-[#E6EAF2] bg-white p-6">
+              <h2 className="font-heading text-base font-bold text-[#0B1220]">
+                Official Google Play Documentation &amp; Related Guides
+              </h2>
+              <div className="mt-4 flex flex-wrap gap-2.5 text-xs font-semibold">
+                <a
+                  href="https://support.google.com/googleplay/android-developer/answer/9859152"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-[#E6EAF2] bg-[#F8FAFC] px-3.5 py-1.5 text-[#0B1220] hover:border-[#2F6BFF] hover:text-[#1D56E0]"
+                >
+                  Create &amp; Set Up App (Google Help)
+                </a>
+                <a
+                  href="https://support.google.com/googleplay/android-developer/answer/14151465"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-[#E6EAF2] bg-[#F8FAFC] px-3.5 py-1.5 text-[#0B1220] hover:border-[#2F6BFF] hover:text-[#1D56E0]"
+                >
+                  App Testing Rules (answer/14151465)
+                </a>
+                <a
+                  href="https://support.google.com/googleplay/android-developer/answer/6230247"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-[#E6EAF2] bg-[#F8FAFC] px-3.5 py-1.5 text-[#0B1220] hover:border-[#2F6BFF] hover:text-[#1D56E0]"
+                >
+                  App Transfer Guide (answer/6230247)
+                </a>
+                <Link
+                  href="/blog/how-long-does-google-play-review-take"
+                  className="rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-1.5 text-[#1D56E0] hover:bg-[#DBEAFE]"
+                >
+                  Play Review Time Guide
+                </Link>
+                <Link
+                  href="/blog/transfer-app-between-play-console-accounts"
+                  className="rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-1.5 text-[#1D56E0] hover:bg-[#DBEAFE]"
+                >
+                  Play Console Transfer Checklist
+                </Link>
+              </div>
+            </div>
+
             {slug === "play-store-publishing" && (
               <div className="mt-14 rounded-2xl border border-[#E6EAF2] bg-white p-6">
                 <div className="flex flex-wrap items-center gap-2">

@@ -15,9 +15,9 @@ import { ServiceCatalogueClient } from "@/components/catalogue/ServiceCatalogueC
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
-    title: "Website & App Service Catalogue (203 INR Builds) | PlayLaunch",
+    title: "Website & App Catalogue (203 Services) | PlayLaunch",
     description:
-      "Browse 203 website, Android app, quick-commerce, SaaS & AI builds in India from ₹999 (websites) & ₹4,999 (apps) with an INR calculator & 2–4d* express delivery.",
+      "Compare 203 website, Android app, quick-commerce, SaaS & AI builds in India from ₹999 (web) & ₹4,999 (apps) with INR calculator & 2–4d* express.",
     path: "/services",
     keywords: [
       "website development cost india",

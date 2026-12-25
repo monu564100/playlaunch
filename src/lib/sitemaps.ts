@@ -14,8 +14,6 @@ import {
 import {
   ARTICLES_PER_PAGE,
   getArticlesForSection,
-  getCategoriesForSection,
-  getTagsForSection,
   type ContentSection,
 } from "@/lib/content";
 

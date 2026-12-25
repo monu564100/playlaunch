@@ -1,7 +1,7 @@
 ---
 title: "Google AdMob + Play Console Setup, app-ads.txt & Policy Guide"
-metaTitle: "AdMob + Play Console Fix: Ad Limit & app-ads.txt Setup"
-description: "AdMob ads not showing or Play Console rejecting AD_ID? Exact app-ads.txt, Data Safety, UMP consent & interstitial placement fixes to protect revenue."
+metaTitle: "AdMob Play Console Setup: app-ads.txt & AD_ID Fix (2027)"
+description: "Link Google AdMob cleanly with Play Console: fix app-ads.txt verification, declare AD_ID permission (API 33–36), align Data Safety & pass ad policy."
 slug: google-admob-play-console-setup-policy-guide
 primaryKeyword: google admob play console setup
 secondaryKeywords:
@@ -45,7 +45,7 @@ faqs:
 
 ## TL;DR
 
-**Google AdMob** monetization trips up hundreds of Indian Android developers inside **Google Play Console** because the AdMob Mobile Ads SDK merges **Advertising ID (`AD_ID`)**, **Device ID telemetry**, and **child-directed compliance flags** automatically into release `.aab` builds. To keep ads filling cleanly and pass Play Store review first try: **declare `"Contains ads: Yes"` inside App Content**, complete the **Advertising ID (`AD_ID`) declaration cleanly**, sync **AdMob SDK data collection in Data Safety**, host a clean root **`app-ads.txt`** matching your Play Console Developer Website, and trigger **interstitial ads strictly at natural screen transitions** ([Better Ads Play rules `answer/9857753`](https://support.google.com/googleplay/android-developer/answer/9857753)).
+To connect **Google AdMob** with **Play Console** without rejection or ad limits: declare **`"Contains ads: Yes"`** and **`AD_ID` permission** ([`answer/6048248`](https://support.google.com/googleplay/android-developer/answer/6048248)), match SDK telemetry in Data Safety, host **`/app-ads.txt`** ([`admob/answer/9363762`](https://support.google.com/admob/answer/9363762)) on your root Store Website, and keep interstitials out of cold-start splashes ([`answer/9857753`](https://support.google.com/googleplay/android-developer/answer/9857753)).
 
 ## The 5-Step AdMob + Play Console Sync Checklist
 

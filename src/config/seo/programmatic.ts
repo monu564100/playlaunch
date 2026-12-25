@@ -855,11 +855,12 @@ const SHORT_FW_LABELS: Record<string, string> = {
   "html5-wordpress-webview": "WordPress WebView",
   "kotlin-jetpack-compose": "Kotlin Compose",
   "react-native-cli": "React Native CLI",
+  "dotnet-maui": ".NET MAUI",
 };
 
 function buildPlaybookPair(fw: FrameworkRecord, stage: DeploymentStage, pairIdx: number, allPairs: Array<{ fw: FrameworkRecord; stage: DeploymentStage }>): ProgrammaticPageData {
   const slug = `${fw.slug}-${stage.slug}`;
-  const fwLabel = `${fw.name}: ${stage.name}`.length > 56 && SHORT_FW_LABELS[fw.slug]
+  const fwLabel = `${fw.name}: ${stage.name}`.length > 54 && SHORT_FW_LABELS[fw.slug]
     ? SHORT_FW_LABELS[fw.slug]
     : fw.name;
   const title = fitTitle(`${fwLabel}: ${stage.name}`);

@@ -924,9 +924,9 @@ export const siteConfig = {
     },
     "app-ownership-transfer": {
       slug: "app-ownership-transfer",
-      title: "Google Play Console Ownership Transfer Service | PlayLaunch",
+      title: "Google Play App Ownership Transfer Service | PlayLaunch",
       metaDescription:
-        "Transfer your live Android app to your Play Console without losing reviews, installs, or package ID. Typically <48h* after Google transfer review.",
+        "Transfer live Android apps to your Play Console without losing reviews, installs, or package ID. Official answer/6230247 workflow (<48h* after review).",
       h1: "Google Play Console App Ownership Transfer Service",
       eyebrow: "Step 04 · Official Google Play Account Handoff",
       intro:

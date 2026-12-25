@@ -196,7 +196,7 @@ export const REGION_CONFIGS: RegionConfig[] = [
     cityFocus: "Dhaka & Chattogram",
     seoTitle: "Publish App on Google Play Bangladesh | PlayLaunch",
     seoDescription:
-      "Fast Google Play publishing for Bangladesh devs & studios. Compliance audit, ASO assets, org publishing in 2–3 days* & full Play Console transfer (<48h).",
+      "Fast Google Play publishing for Bangladesh devs & studios. Pre-audit, ASO assets, org publishing in 2–3 days* & Play Console transfer (<48h*).",
     h1: "Publish Your App on Google Play from Bangladesh in 2–3 Days*",
     eyebrow: "Bangladesh · Dhaka & Chattogram Launch Desk",
     intro:

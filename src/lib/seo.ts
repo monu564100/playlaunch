@@ -8,7 +8,7 @@ import {
 export const HOME_TITLE =
   "PlayLaunch | Publish Your App on Google Play + Full Transfer";
 export const HOME_DESCRIPTION =
-  "Launch your Android app on Google Play (target 2–3 days after audit; review up to 7+ days) with Day 0 audit, ASO assets & Console transfer. Book on WhatsApp.";
+  "Launch your Android app on Google Play (target 2–3 days after audit; review up to 7+ days): Day 0 audit, ASO assets & transfer. Book on WhatsApp.";
 
 export function buildPageMetadata({
   title,
