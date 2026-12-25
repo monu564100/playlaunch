@@ -6,6 +6,7 @@ import {
   type IntlLocaleSlug,
 } from "@/config/intl";
 import { REGION_CONFIGS } from "@/config/regions";
+import { GUIDES_DATA } from "@/config/guides";
 import { getProgrammaticCatalog } from "@/config/seo/programmatic";
 import {
   ARTICLES_PER_PAGE,
@@ -101,6 +102,13 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
       { url: `${SITE_URL}/publish-app-without-14-days-testing`, lastModified: "2026-12-21T12:00:00.000Z", changeFrequency: "weekly", priority: 0.93 },
       { url: `${SITE_URL}/organization-console-vs-12-testers`, lastModified: "2026-12-21T12:00:00.000Z", changeFrequency: "weekly", priority: 0.91 },
       { url: `${SITE_URL}/tools/12-testers-readiness-checker`, lastModified: "2026-12-21T12:00:00.000Z", changeFrequency: "weekly", priority: 0.9 },
+      { url: `${SITE_URL}/guides`, lastModified: "2026-12-25T12:00:00.000Z", changeFrequency: "weekly", priority: 0.9 },
+      ...Object.values(GUIDES_DATA).map((g) => ({
+        url: `${SITE_URL}/guides/${g.slug}`,
+        lastModified: "2026-12-25T12:00:00.000Z",
+        changeFrequency: "weekly" as const,
+        priority: g.slug === "publish-app-in-playstore" ? 0.95 : 0.9,
+      })),
       ...REGION_CONFIGS.map((r) => ({
         url: `${SITE_URL}/${r.slug}`,
         lastModified: staggeredIso(r.slug, 10),

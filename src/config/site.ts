@@ -66,6 +66,7 @@ export const siteConfig = {
     { label: "Catalogue", href: "/services" },
     { label: "How it works", href: "/#how-it-works" },
     { label: "Blog", href: "/blog" },
+    { label: "Guides", href: "/guides" },
     { label: "News", href: "/news" },
     { label: "Tech", href: "/tech" },
     { label: "FAQ", href: "/#faq" },
@@ -778,6 +779,8 @@ export const siteConfig = {
         title: "Resources & Compare",
         links: [
           { label: "SEO Launch Blog", href: "/blog" },
+          { label: "Publish App Visual Guide", href: "/guides/publish-app-in-playstore" },
+          { label: "All Step-by-Step Guides", href: "/guides" },
           { label: "Play Store News", href: "/news" },
           { label: "Tech Guides", href: "/tech" },
           { label: "Testers Community vs PlayLaunch", href: "/compare/testerscommunity-vs-playlaunch" },

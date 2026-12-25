@@ -150,6 +150,10 @@ export default function HtmlSitemapPage() {
                   <li><Link href="/publish-app-without-14-days-testing" className="hover:underline">Publish Without 14 Days Testing</Link></li>
                   <li><Link href="/organization-console-vs-12-testers" className="hover:underline">Organization Console vs 12 Testers</Link></li>
                   <li><Link href="/tools/12-testers-readiness-checker" className="hover:underline">12-Tester Readiness Checker Tool</Link></li>
+                  <li><Link href="/guides" className="hover:underline">Visual Play Console Guides (/guides)</Link></li>
+                  <li><Link href="/guides/publish-app-in-playstore" className="hover:underline">How to Publish App in Play Store (9-Step Guide)</Link></li>
+                  <li><Link href="/guides/google-play-app-content-data-safety-walkthrough" className="hover:underline">App Content &amp; Data Safety Walkthrough</Link></li>
+                  <li><Link href="/guides/google-play-closed-testing-to-production-walkthrough" className="hover:underline">Closed Testing to Production Walkthrough</Link></li>
                 </ul>
               </div>
 
