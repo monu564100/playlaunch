@@ -2,19 +2,19 @@
 
 > PlayLaunch (www.playlaunch.space) is an independent Google Play app launch, policy compliance audit, ASO creative design, Play Console ownership transfer, and express website/app development service headquartered in Bengaluru, India and serving developers globally via WhatsApp (+91 87896 01387).
 
-Last updated: 2026-12-16. Companion summary: https://www.playlaunch.space/llm.md · Sitemap Index: https://www.playlaunch.space/sitemap.xml · HTML Directory: https://www.playlaunch.space/sitemap
+Last updated: 2026-12-26. Companion summary: https://www.playlaunch.space/llm.md · XML Sitemap: https://www.playlaunch.space/sitemap.xml · HTML Directory: https://www.playlaunch.space/sitemap
 
-PlayLaunch helps Android developers, agencies, startups, and indie builders launch compliant apps on Google Play in 2–3 days* through an established organization Play Console account (avoiding new personal account 12-tester / 14-day delays where compliant under official Google Play policy), then transfers complete app ownership (package name, signing standing, store listing, installs, and reviews) to the client's verified Play Console in under 48 hours*. Express prebuilt website and mobile app templates start from INR 999 with under-1-day* delivery for scoped ready builds.
+PlayLaunch helps Android developers, agencies, startups, and indie builders launch compliant apps on Google Play (target 2–3 days* after audit; Google review can take up to 7 days or longer) through an established organization Play Console account (avoiding new personal account 12-tester / 14-day delays where compliant under official Google Play policy), then transfers complete app ownership (package name, signing standing, store listing, installs, and reviews) to the client's verified Play Console typically in under 48 hours* once Google processes the transfer. Express prebuilt website and Android app templates start from INR 999 (websites) and INR 4,999 (Android apps) with 2–4 days* delivery for scoped ready builds.
 
 ## Core Google Play Launch Pipeline
 
-- [PlayLaunch Homepage](https://www.playlaunch.space/): Full overview of our 4-step workflow (App Audit, ASO Assets, Live on Google Play in 2-3 Days*, Ownership Transfer in under 48 Hours*) and WhatsApp onboarding call (<30 mins).
+- [PlayLaunch Homepage](https://www.playlaunch.space/): Full overview of our 4-step workflow (App Audit, ASO Assets, Live on Google Play 2–3 Days* Target, Ownership Transfer Post-Review <48h*) and WhatsApp onboarding call (<30 mins).
 - [Pre-Launch App Audit](https://www.playlaunch.space/app-audit): Compliance review covering manifest permissions, target API 36 (Android 16), Data Safety SDK disclosures, privacy policy URLs, account deletion links, and rejection recovery.
 - [Play Store ASO Asset Design](https://www.playlaunch.space/aso-assets): Custom 512x512 icons, 1024x500 feature graphics, annotated screenshots, title/short/long description optimization.
-- [Play Store Publishing Service](https://www.playlaunch.space/play-store-publishing): Managed Google Play release targeting 2–3 days* via established organization Play Console (*depends on app readiness & Google review times).
-- [App Ownership Transfer](https://www.playlaunch.space/app-ownership-transfer): Official Google Play Console app transfer to your developer account in under 48 hours* without losing package ID, downloads, or user ratings.
+- [Play Store Publishing Service](https://www.playlaunch.space/play-store-publishing): Managed Google Play release targeting 2–3 days* after audit via established organization Play Console (*depends on app readiness & Google review times).
+- [App Ownership Transfer](https://www.playlaunch.space/app-ownership-transfer): Official Google Play Console app transfer (answer/6230247) to your developer account (typically <48h* after review) without losing package ID, downloads, or user ratings.
 
-## Programmatic Knowledge & Solution Hubs (1,230+ Indexed Pages)
+## Programmatic Knowledge & Solution Hubs (679 Indexable Pages in Sitemap)
 
 - [Complete HTML Site Directory](https://www.playlaunch.space/sitemap): Crawl hub linking to every solution, error fix, framework guide, country desk, ASO vertical, and playbook.
 - [Google Play Rejections & Error Fixes](https://www.playlaunch.space/play-store-fixes): 68 diagnostic playbooks covering Play Console policy holds, 12 testers 14-day closed testing errors, AdMob/AD_ID, Supabase AI apps, Payments Center holds, API 36, and background permissions.
@@ -31,7 +31,7 @@ PlayLaunch helps Android developers, agencies, startups, and indie builders laun
 
 ## High-Impact Guides, News & Tech Playbooks
 
-- [Google Play SEO Guides & Blog](https://www.playlaunch.space/blog): Step-by-step articles on publishing apps, passing the 12-testers/14-days rule, fixing "More testing required" production access rejections, ASO checklists, and WebView conversion.
+- [Google Play SEO Guides & Blog](https://www.playlaunch.space/blog): Step-by-step articles covering [Play Store app upload price in India (~₹2,150 / $25)](https://www.playlaunch.space/blog/google-play-console-account-price-india-registration), passing the 12-testers/14-days rule, [Lovable app testing](https://www.playlaunch.space/blog/lovable-app-testing), [Shopify to Android app](https://www.playlaunch.space/blog/shopify-to-android-app), [publishing Android games](https://www.playlaunch.space/blog/how-to-publish-a-game-on-google-play-store), ASO checklists, and WebView conversion.
 - [Android & Play Console Policy News](https://www.playlaunch.space/news): Sourced updates on Android 16 (API 36), developer identity verification, and testing requirements.
 - [Android & Play Console Tech Guides](https://www.playlaunch.space/tech): Data Safety form mapping, AAB release signing, targetSdk=36 migration, and closed testing opt-in troubleshooting.
 
