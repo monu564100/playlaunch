@@ -82,6 +82,7 @@ function fitDesc(primary: string, fallbackTail?: string): string {
 
 export const PROTECTED_MARKET_SLUGS = new Set<string>([
   "fintech-payments-in-brazil",
+  "fintech-payments-in-south-africa",
   "edtech-coaching-lms-in-vietnam",
   "ecommerce-store-in-india",
   "quick-commerce-grocery-in-india",

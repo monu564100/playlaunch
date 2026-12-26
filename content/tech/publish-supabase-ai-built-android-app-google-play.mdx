@@ -68,6 +68,10 @@ Per [Google Play's Minimum Functionality policy (`answer/9898783`)](https://supp
 - **Support Android Predictive Back:** Wire hardware back gestures (`OnBackPressedDispatcher`) so tapping Back navigates WebView history or shows a clean confirm exit prompt instead of closing abruptly.
 - **Add Native Value:** Include native share intents, system file pickers for uploads, push alerts (`POST_NOTIFICATIONS`), or cached offline UX. Check our complete [Web-to-Android policy conversion checklist](/blog/convert-website-to-android-app-google-play).
 
+## How to Publish a Google AI Studio App to the Play Store
+
+**To publish a Google AI Studio app to Google Play Store, do not bundle raw Gemini API keys inside an Android APK.** Export your generated React or TypeScript web app from Google AI Studio, proxy every `generateContent` API request through a serverless backend (Cloudflare Worker, Next.js route, or Supabase Edge Function), wrap the build cleanly using **Capacitor** or a native Android WebView with back-gesture + offline error states, add an HTTPS Privacy Policy and Delete Account URL, compile a signed **`targetSdk 36` `.aab`**, and upload to Play Console (passing 12 testers / 14 days on Personal consoles or publishing in 2–3 days\* via PlayLaunch's verified Organization Console).
+
 ## Step 2: Configure Supabase Auth, Account Deletion & Data Safety
 
 Under [Google's Account Deletion Policy (`answer/13327111`)](https://support.google.com/googleplay/android-developer/answer/13327111), **every Android app allowing account creation inside the app** (including Supabase Email/Magic Link/OAuth sign-in) must satisfy TWO rules:
@@ -120,7 +124,7 @@ Verify `compileSdk = 36` and `targetSdk = 36` inside Gradle, run a real-device s
 Don't want your newly shipped AI/Supabase launch trapped in a **14-day closed testing cycle** or bounced between Minimum Functionality and Data Safety reviewers? Partner with PlayLaunch:
 - **Day 0 Audit (`/app-audit`):** Full inspection of manifest permissions, WebView quality, Supabase deletion flows, AI prompt disclosures, and demo logins.
 - **Day 1 ASO Kit (`/aso-assets`):** Custom `512x512` app icon, `1024x500` feature banner, annotated phone screenshots, and ASO copy built to convert searchers.
-- **Day 2–3\* Launch (`/play-store-publishing`) + <48h\* Transfer (`/app-ownership-transfer`):** Published cleanly on our verified Organization Play Console and transferred straight to your own verified Play Console once ready.
+- **Day 2–3\* Launch (`/play-store-publishing`) + Post-Review Transfer (`/app-ownership-transfer`):** Published cleanly on our verified Organization Play Console (target **2–3 days\*** after audit; Google review can take up to 7+ days) and transferred straight to your own verified Play Console—typically in **under 48 hours\*** once Google processes the transfer.
 
 Message our engineering team directly now: [Book on WhatsApp (+91 87896 01387)](https://wa.me/918789601387?text=Hi%20PlayLaunch!%20I%20built%20an%20AI%20%2F%20Supabase%20Android%20app%20and%20want%20a%20Day%200%20audit%20and%20fast%20Play%20Store%20launch.).
 
