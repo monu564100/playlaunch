@@ -83,6 +83,7 @@ function fitDesc(primary: string, fallbackTail?: string): string {
 export const PROTECTED_MARKET_SLUGS = new Set<string>([
   "fintech-payments-in-brazil",
   "fintech-payments-in-south-africa",
+  "food-delivery-restaurant-in-egypt",
   "edtech-coaching-lms-in-vietnam",
   "ecommerce-store-in-india",
   "quick-commerce-grocery-in-india",
@@ -585,7 +586,7 @@ function buildFrameworkRecord(fw: FrameworkRecord, idx: number): ProgrammaticPag
         `Shipping ${fwNameArticle} ${fw.name} production build requires verifying both binary compliance (${fw.api36Notes}) and store listing accuracy so Play Protect and human reviewers approve the first release track cleanly.`,
       ][idx % 3],
       [
-        `With PlayLaunch, you hand over your ${fw.name} release \`.aab\` (or repo access) after a <30-min WhatsApp call. We run Day 0 technical compliance auditing, design store ASO icons/banners/screenshots on Day 1, publish live from our established Organization Play Console targeting 2–3 days*, and transfer ownership in under 48 hours*.`,
+        `With PlayLaunch, you hand over your ${fw.name} release \`.aab\` (or repo access) after a <30-min WhatsApp call. We run Day 0 technical compliance auditing, design store ASO icons/banners/screenshots on Day 1, publish live from our established Organization Play Console targeting 2–3 days* (Google review can take up to 7+ days), and transfer ownership typically in under 48 hours* once Google processes it.`,
         `Instead of spending weeks debugging ${fw.commonRejections[0]} alone, our engineers inspect your ${fw.language} manifest and build Gradle settings upfront, pair the bundle with custom store creatives, and guide complete Play Console ownership handover once live.`,
         `PlayLaunch bridges the final mile between \`${fw.buildCommand}\` and an approved public listing: full policy screening, ASO conversion assets, verified Organization Console publishing (2–3 days* target), and <48-hour official app transfer to your account.`,
       ][idx % 3],
@@ -603,6 +604,11 @@ function buildFrameworkRecord(fw: FrameworkRecord, idx: number): ProgrammaticPag
       },
     ],
     relatedLinks: [
+      ...(fw.slug === "lovable-pwa-to-play"
+        ? [{ label: "Lovable App Testing & Play Launch Guide", href: "/blog/lovable-app-testing", tag: "Lovable QA" }]
+        : fw.slug === "shopify-store-to-android"
+          ? [{ label: "Shopify to Android App Integration Guide", href: "/blog/shopify-to-android-app", tag: "Shopify App" }]
+          : []),
       hasCorePlaybooks
         ? { label: `${fw.name} API 36 Playbook`, href: `/playbooks/${fw.slug}-target-api-36`, tag: "Deep Playbook" }
         : { label: "Fix Target API 36 Blocks", href: "/play-store-fixes/target-api-36-upgrade-blocked", tag: "API 36 Fix" },
@@ -997,11 +1003,18 @@ function buildPlaybookPair(fw: FrameworkRecord, stage: DeploymentStage, pairIdx:
         },
         {
           question: `Can you publish my ${fw.name} app first and transfer ownership once my console is ready?`,
-          answer: `Yes—compliant ${fw.name} apps publish live via our verified Organization Console in 2–3 days* and transfer cleanly (package ID, ratings, downloads) in under 48 hours*.`,
+          answer: `Yes—compliant ${fw.name} apps publish live via our verified Organization Console (target 2–3 days* after audit; Google review can take up to 7+ days) and transfer package ID, ratings & downloads typically within 48 hours* once Google processes it.`,
         },
       ],
     ][h % 2],
     relatedLinks: [
+      ...(fw.slug === "lovable-pwa-to-play"
+        ? [{ label: "Lovable App Testing & Play Launch Guide", href: "/blog/lovable-app-testing", tag: "Lovable QA" }]
+        : fw.slug === "shopify-store-to-android"
+          ? [{ label: "Shopify to Android App Guide", href: "/blog/shopify-to-android-app", tag: "Shopify App" }]
+          : ["unity-android-game", "godot-android-export"].includes(fw.slug)
+            ? [{ label: "Publish a Game on Google Play Store", href: "/blog/how-to-publish-a-game-on-google-play-store", tag: "Game Launch" }]
+            : []),
       { label: `All ${fw.name} Deployment Rules`, href: `/deploy/${fw.slug}`, tag: fw.name },
       guideForStage,
       { label: "App Audit Before Submission", href: "/app-audit", tag: "Audit" },

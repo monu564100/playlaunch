@@ -1,0 +1,97 @@
+---
+title: "Lovable App Testing: Google Play 12-Tester & Audit Guide"
+metaTitle: "Lovable App Testing: Pass 12-Tester & Play Review (2027)"
+description: "Lovable app testing guide for Google Play: pass 14-day closed testing with 12 testers, clear Minimum Functionality & Supabase RLS, or launch via Org."
+slug: lovable-app-testing
+primaryKeyword: lovable app testing
+secondaryKeywords:
+  - publish lovable app on google play
+  - lovable android app closed testing 12 testers
+  - lovable supabase play console data safety
+  - lovable pwa to android play store
+category: Closed Testing
+tags:
+  - Lovable
+  - AI Apps
+  - Closed Testing
+  - 12 Testers
+datePublished: "2026-12-26"
+dateModified: "2026-12-26"
+author: PlayLaunch Editorial Team
+heroImage: /images/blog/lovable-app-testing-960.webp
+imageCredit: PlayLaunch Studio Graphic
+imageSourceUrl: https://www.playlaunch.space/blog/lovable-app-testing
+pillar: play-store-policy-compliance
+sources:
+  - title: App testing requirements for new personal developer accounts
+    url: https://support.google.com/googleplay/android-developer/answer/14151465
+    publisher: Google Play Console Help
+  - title: Spam and Minimum Functionality policy
+    url: https://support.google.com/googleplay/android-developer/answer/9898783
+    publisher: Google Play Console Help
+  - title: Understanding Google Play's app account deletion requirements
+    url: https://support.google.com/googleplay/android-developer/answer/13327111
+    publisher: Google Play Console Help
+  - title: Provide information for Google Play's Data safety section
+    url: https://support.google.com/googleplay/android-developer/answer/10787469
+    publisher: Google Play Console Help
+faqs:
+  - question: "What does Lovable app testing involve before Google Play publishing?"
+    answer: "Lovable app testing covers two layers: technical QA of your Capacitor/TWA Android package (Supabase Row-Level Security, offline screens, predictive back navigation, API 36 build compliance) and Google Play's mandatory 14-day closed test with 12 opted-in Android testers if publishing from a personal Play Console opened on or after November 13, 2023."
+  - question: "Why do Lovable Android builds fail Production Access even after 14 days?"
+    answer: "Reviewers reject Lovable wrapper builds when testers install once without multi-day interaction, when Supabase Auth lacks in-app and web account deletion (answer/13327111), when bare web frames violate Minimum Functionality (answer/9898783), or when Data Safety forms omit Supabase and AI API telemetry."
+  - question: "How can I publish a Lovable app on Google Play without waiting 14 days for 12 testers?"
+    answer: "Under Google Play rules (answer/14151465), verified Organization developer consoles are not subject to the personal 14-day 12-tester gate. PlayLaunch audits your Lovable Capacitor/TWA bundle on Day 0, designs ASO creatives, publishes via our established Organization Console targeting 2–3 days* after audit, and transfers full ownership typically under 48h* once Google processes it."
+  - question: "Must I remove AI provider keys before running Lovable app testing in Play Console?"
+    answer: "Yes. Keep OpenAI, Gemini, Anthropic, or Supabase service_role secrets strictly inside Supabase Edge Functions or server APIs—never compiled into client frontend JavaScript bundled inside your .aab."
+---
+
+## TL;DR
+
+**Lovable app testing** for Google Play Store requires validating both your mobile runtime experience (Supabase RLS, offline states, `targetSdk 36`, in-app Account Deletion) and clearing Google's **12 testers for 14 continuous days** closed-testing gate on post-November 2023 personal developer accounts ([`answer/14151465`](https://support.google.com/googleplay/android-developer/answer/14151465)). Need to go live faster? [PlayLaunch audits, packages ASO creatives & launches in 2–3 days\*](/play-store-publishing) via verified Organization Console standing.
+
+## Why Lovable Apps Trigger Extra Scrutiny During Google Play Testing
+
+Generating a working frontend + Supabase backend inside Lovable takes hours, yet shipping that web project to Android exposes four gaps automated scanners and closed-testing reviewers flag immediately:
+
+| Lovable Build Layer | Default Web Behavior | Required Fix Before Play Testing | Reference Guide |
+| --- | --- | --- | --- |
+| **Android Container** | Plain WebView / URL shortcut | Offline retry screen (`ConnectivityManager`), `OnBackPressedDispatcher`, native nav | [Minimum Functionality (`answer/9898783`)](https://support.google.com/googleplay/android-developer/answer/9898783) |
+| **Supabase Auth & Deletion** | Signup / OAuth works in browser | **In-app `Delete Account` action** + public HTTPS web deletion URL | [Account Deletion Policy (`answer/13327111`)](https://support.google.com/googleplay/android-developer/answer/13327111) |
+| **API Secrets & Edge Security** | Frontend fetches AI/Supabase | Move AI keys to Supabase Edge Functions; enforce strict RLS policies | [Supabase & AI Android Guide](/tech/publish-supabase-ai-built-android-app-google-play) |
+| **14-Day Personal Testing Gate** | New personal Play Console | 12+ real Android devices opted in 14 straight days + update iteration | [12 Testers for 14 Days Rules](/blog/12-testers-for-14-days-google-play-guide) |
+
+## Pre-Upload Lovable App Testing Checklist (Run Before Uploading `.aab`)
+
+Before inviting a single Android tester into Play Console's Closed Testing track, verify these six items locally so reviewers never force a 14-day restart:
+
+1. **Test Offline Network Handling:** Turn on Airplane Mode after cold launch. Replace default browser *"Webpage not available"* crashes with a native retry view inside Capacitor or Kotlin.
+2. **Test Multi-Step Auth & Reviewer Demo Account:** If your Lovable app starts with Supabase email OTP, magic links, or Google Sign-In, supply static non-expiring demo credentials under **App content > App access** and test signing in on a physical Android phone.
+3. **Verify Supabase Row-Level Security (RLS):** Inspect every table so authenticated testers cannot read or mutate other testers' rows via `SUPABASE_ANON_KEY` endpoints.
+4. **Confirm Data Safety Parity ([`answer/10787469`](https://support.google.com/googleplay/android-developer/answer/10787469)):** Disclose email addresses, user IDs, crash telemetry, and any user prompts sent to AI Edge Functions cleanly inside Play Console **Data safety**.
+5. **Verify `assetlinks.json` for TWA / OAuth Deep Links:** Copy the **App signing key certificate SHA-256** from Play Console (**Setup > App signing**) into `https://yourdomain.com/.well-known/assetlinks.json` ([Lovable PWA Digital Asset Links Playbook](/playbooks/lovable-pwa-to-play-aab-release-signing)).
+6. **Compile at Android 16 (`targetSdk = 36`):** Confirm Gradle targets API 36 and verify edge-to-edge UI safe areas so bottom toolbars do not collide with Android gesture navigation ([API 36 migration guide](/tech/update-targetsdk-to-api-36-android-16)).
+
+## Closed Testing (14 Days Personal) vs Organization Play Console Launch
+
+| Testing Path | Minimum Timeline | Main Bottleneck for Lovable Builders | Recommended Next Step |
+| --- | --- | --- | --- |
+| **Personal Console Closed Test** | **18–30+ days** | Coordinating 12 physical testers across 14 days + Production Access form (`"More testing required"` denials) | Use [12-Tester Readiness Checker](/tools/12-testers-readiness-checker) |
+| **D-U-N-S Organization Console** | **14–35 days** (if new) | Obtaining free 9-digit D-U-N-S record and corporate address matching | [Personal vs Org Console Guide](/blog/personal-vs-organization-play-console-account) |
+| **PlayLaunch Org Launch + Transfer** | **Target 2–3 days\*** after audit | Requires clean, compliant Lovable build & verified target console for post-launch transfer | [Book 30-min Audit Call](/app-audit) |
+
+Check also the [Lovable Closed Testing 12-Testers Playbook](/playbooks/lovable-pwa-to-play-closed-testing-12-testers) and [WebView Minimum Functionality Playbook](/playbooks/lovable-pwa-to-play-webview-minimum-functionality) for framework-specific Gradle settings.
+
+## Ship Your Lovable Android App With PlayLaunch
+
+Instead of spending weeks debugging Play Console rejections or chasing 12 opt-in devices on a personal console:
+- **Day 0 ([App Audit](/app-audit)):** Engineers audit your Lovable Capacitor/TWA bundle, Supabase Account Deletion flow, RLS/API safety, Data Safety form, and demo credentials.
+- **Day 1 ([ASO Store Kit](/aso-assets)):** Custom `512x512` icon, `1024x500` feature banner, annotated phone screenshots, and ASO listing copy.
+- **Day 2–3\* ([Managed Org Publishing](/play-store-publishing)):** Submitted cleanly via PlayLaunch's verified Organization Play Console (target **2–3 days\*** after audit; Google review can take up to 7+ days).
+- **Post-Review <48h\* ([Official Ownership Transfer](/app-ownership-transfer)):** Once live and your own Play Console is active, full ownership, package ID, and user ratings transfer cleanly—typically in **under 48 hours\*** once Google processes the transfer.
+
+Ready to test and publish your Lovable build cleanly? [Book a 30-Min WhatsApp Review (+91 87896 01387)](https://wa.me/918789601387?text=Hi%20PlayLaunch!%20I%20read%20your%20Lovable%20App%20Testing%20guide%20and%20want%20to%20publish%20my%20app%20on%20Google%20Play.).
+
+<ServiceLinks />
+
+*Timelines depend on app readiness and official Google Play review times.*
