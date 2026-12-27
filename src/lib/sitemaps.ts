@@ -7,6 +7,7 @@ import {
 } from "@/config/intl";
 import { REGION_CONFIGS } from "@/config/regions";
 import { GUIDES_DATA } from "@/config/guides";
+import { KIOSK_SOLUTIONS } from "@/config/kiosk";
 import {
   getProgrammaticCatalog,
   isProgrammaticPageIndexable,
@@ -71,6 +72,13 @@ export function getUrlsForPartition(partition: SitemapPartition): SitemapUrlItem
   if (partition === "core.xml") {
     const urls: SitemapUrlItem[] = [
       { url: `${SITE_URL}/`, lastModified: todayMod, changeFrequency: "weekly", priority: 1.0 },
+      { url: `${SITE_URL}/kiosk`, lastModified: "2026-12-27T00:00:00.000Z", changeFrequency: "weekly", priority: 0.95 },
+      ...KIOSK_SOLUTIONS.map((k) => ({
+        url: `${SITE_URL}/kiosk/${k.slug}`,
+        lastModified: "2026-12-27T00:00:00.000Z",
+        changeFrequency: "weekly" as const,
+        priority: 0.88,
+      })),
       { url: `${SITE_URL}/services`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.95 },
       { url: `${SITE_URL}/sitemap`, lastModified: todayMod, changeFrequency: "weekly", priority: 0.9 },
       { url: `${SITE_URL}/play-store-fixes`, lastModified: freshMod, changeFrequency: "weekly", priority: 0.9 },

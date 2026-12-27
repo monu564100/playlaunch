@@ -51,13 +51,13 @@ export function Navbar() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-7 md:flex"
+            className="hidden items-center gap-4 lg:gap-6 xl:gap-7 lg:flex"
           >
             {siteConfig.navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-[#5B6577] transition-colors hover:text-[#0B1220]"
+                className="whitespace-nowrap text-[13px] xl:text-sm font-medium text-[#5B6577] transition-colors hover:text-[#0B1220]"
               >
                 {item.label}
               </Link>
@@ -81,7 +81,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6EAF2] bg-white text-[#0B1220] transition-colors hover:bg-[#F8FAFC] md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6EAF2] bg-white text-[#0B1220] transition-colors hover:bg-[#F8FAFC] lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" strokeWidth={1.75} />
@@ -96,7 +96,7 @@ export function Navbar() {
       {mobileOpen && (
         <MotionProvider>
           <AnimatePresence>
-            <div className="fixed inset-0 z-50 md:hidden">
+            <div className="fixed inset-0 z-50 lg:hidden">
             <m.div
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}

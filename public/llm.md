@@ -22,6 +22,7 @@
 - **Framework Deployment Guides (28 stacks):** https://www.playlaunch.space/deploy
 - **Framework × Play Console Playbooks (360 guides):** https://www.playlaunch.space/playbooks
 - **Website & App Catalogue (203 INR Builds from ₹999 Web / ₹4,999 Apps):** https://www.playlaunch.space/services
+- **Interactive 3D Storefront & Showroom Kiosk Service India (Live Try-On):** https://www.playlaunch.space/kiosk (with 6 industry blueprints across Retail, Jewellery, Real Estate Galleries, Auto & EV Dealerships, Healthcare & Dental, and Expos/Museums; powered by live 3D demos at `https://viewer.xerod.net/3d-kiosk` & `https://viewer.xerod.net/marketplace`)
 - **Global Country & City Launch Desks (55 markets):** https://www.playlaunch.space/launch-desk
 - **Vertical ASO Blueprints (50 industries):** https://www.playlaunch.space/aso-for
 - **Flagship Country × Vertical Playbooks (17 indexed hubs):** https://www.playlaunch.space/markets

@@ -153,6 +153,12 @@ export default function ServicesCataloguePage() {
                       {p.name}: {p.startingPrice}
                     </a>
                   ))}
+                  <Link
+                    href="/kiosk"
+                    className="rounded-full border border-[#00C07F]/40 bg-[#ECFDF5] px-3 py-1 text-xs font-bold text-[#00754B] hover:bg-[#D1FAE5]"
+                  >
+                    Interactive 3D Showroom Kiosks →
+                  </Link>
                 </div>
               </div>
 

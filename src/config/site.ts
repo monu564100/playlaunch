@@ -65,6 +65,7 @@ export const siteConfig = {
   navigation: [
     { label: "Services", href: "/#services" },
     { label: "Catalogue", href: "/services" },
+    { label: "3D Kiosk", href: "/kiosk" },
     { label: "How it works", href: "/#how-it-works" },
     { label: "Blog", href: "/blog" },
     { label: "Guides", href: "/guides" },
@@ -767,6 +768,9 @@ export const siteConfig = {
       {
         title: "Services",
         links: [
+          { label: "3D Store Kiosks India", href: "/kiosk" },
+          { label: "Retail 3D Showroom Kiosk", href: "/kiosk/retail-showroom-3d-kiosk" },
+          { label: "Real Estate 3D Kiosk", href: "/kiosk/real-estate-3d-walkthrough-kiosk" },
           { label: "Website & App Catalogue", href: "/services" },
           { label: "Quick-Commerce Apps", href: "/services/food-grocery-delivery-apps" },
           { label: "Ecommerce Websites", href: "/services/ecommerce-websites" },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, Globe2, Layers } from "lucide-react";
 import { CATALOGUE_CATEGORIES } from "@/config/catalogue";
+import { KIOSK_SOLUTIONS } from "@/config/kiosk";
 import { REGION_CONFIGS } from "@/config/regions";
 import { INTL_LANGUAGE_SWITCHER } from "@/config/intl";
 import { getProgrammaticCatalog } from "@/config/seo/programmatic";
@@ -29,7 +30,8 @@ export default function HtmlSitemapPage() {
   const tech = getArticlesForSection("tech");
 
   const totalCount =
-    16 +
+    17 +
+    KIOSK_SOLUTIONS.length +
     REGION_CONFIGS.length +
     CATALOGUE_CATEGORIES.length +
     blogs.length +
@@ -145,6 +147,14 @@ export default function HtmlSitemapPage() {
                   <li><Link href="/play-store-publishing" className="hover:underline">Play Store Publishing (2–3 Days*)</Link></li>
                   <li><Link href="/app-ownership-transfer" className="hover:underline">Ownership Transfer (&lt;48h*)</Link></li>
                   <li><Link href="/services" className="hover:underline">200+ Website & App Catalogue</Link></li>
+                  <li><Link href="/kiosk" className="font-bold text-[#00754B] hover:underline">3D Storefront &amp; Showroom Kiosk Service India</Link></li>
+                  {KIOSK_SOLUTIONS.map((k) => (
+                    <li key={k.slug}>
+                      <Link href={`/kiosk/${k.slug}`} className="hover:underline">
+                        {k.shortTitle}
+                      </Link>
+                    </li>
+                  ))}
                   <li><Link href="/compare/testerscommunity-vs-playlaunch" className="hover:underline">Testers Community vs PlayLaunch</Link></li>
                   <li><Link href="/compare/testers-community-alternatives" className="hover:underline">5 Best Testers Community Alternatives</Link></li>
                   <li><Link href="/publish-app-without-14-days-testing" className="hover:underline">Publish Without 14 Days Testing</Link></li>
